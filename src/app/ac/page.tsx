@@ -23,7 +23,9 @@ export default function AcPage() {
             </p>
             <p className="mt-4 text-[16px] text-cream/80">{ar ? "اضغط على أي جزء في الرسم لتعرف ما هو. حرّك الشريط لترى كم فسيلة تُسقى." : "Tap any part of the drawing to see what it is. Move the slider to see how many palms it waters."}</p>
           </div>
-          <AcToPalmHero lang={lang} showMosque />
+          <div className="order-first lg:order-none">
+            <AcToPalmHero lang={lang} showMosque />
+          </div>
         </div>
       </section>
       <div className="mx-auto max-w-5xl px-5 py-12">

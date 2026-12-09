@@ -2,7 +2,7 @@
 
 import { m } from "motion/react";
 import type { Farm, MeterReading } from "@/lib/types";
-import { weeklySeries } from "@/lib/calc";
+import { summarise, weeklySeries } from "@/lib/calc";
 import { ease } from "@/lib/motion";
 
 // Weekly use vs each farm's own normal week, averaged per group.
@@ -25,6 +25,13 @@ export function GroupCompare({ farms, readings, lang }: { farms: Farm[]; reading
   const cmp = groupLine(farms.filter((f) => f.group === "comparison"), readings);
   const n = Math.min(rep.length, cmp.length);
   if (n < 2) return null;
+  // the headline numbers: same metric as /how (last 4 weeks vs normal week, averaged per group)
+  const last4 = (g: Farm["group"]) => {
+    const xs = farms.filter((f) => f.group === g).map((f) => summarise(f, readings).last4wPct).filter((v): v is number => v !== undefined);
+    return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0;
+  };
+  const r4 = last4("report");
+  const c4 = last4("comparison");
   const W = 580, H = 260, L = 70, R = 130, T = 20, B = 40;
   const lo = -0.12, hi = 0.04;
   const x = (i: number) => L + (i / (n - 1)) * (W - L - R);
@@ -55,20 +62,26 @@ export function GroupCompare({ farms, readings, lang }: { farms: Farm[]; reading
           </text>
         ))}
         <m.g initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 1.4 }} style={{ fontFamily: "var(--font-ui)" }}>
-          <text x={W - R + 10} y={y(rep[n - 1]) + 6} fontSize="22" fontWeight="800" fill="#0B7472">
-            {pc(rep[n - 1])}
+          <text x={W - R + 10} y={y(rep[n - 1]) + 5} fontSize="14" fontWeight="800" fill="#0B7472">
+            {ar ? "مع البطاقة" : "with card"}
           </text>
-          <text x={W - R + 10} y={y(rep[n - 1]) + 22} fontSize="12" fill="#0B7472">
-            {ar ? "مزارع البطاقة (متوسط)" : "card farms, average"}
-          </text>
-          <text x={W - R + 10} y={y(cmp[n - 1]) - 10} fontSize="22" fontWeight="800" fill="#1B2559" fillOpacity=".7">
-            {pc(cmp[n - 1])}
-          </text>
-          <text x={W - R + 10} y={y(cmp[n - 1]) + 6} fontSize="12" fill="#1B2559">
+          <text x={W - R + 10} y={y(cmp[n - 1]) + 5} fontSize="14" fontWeight="800" fill="#1B2559" fillOpacity=".75">
             {ar ? "بدون بطاقة" : "no card"}
           </text>
         </m.g>
       </svg>
+      <figcaption className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[15px]" dir={ar ? "rtl" : "ltr"}>
+        <span>{ar ? "آخر 4 أسابيع:" : "Last 4 weeks:"}</span>
+        <span>
+          {ar ? "مع البطاقة" : "with the card"} <b dir="ltr">{pc(r4)}</b>
+        </span>
+        <span>
+          {ar ? "بدون بطاقة" : "no card"} <b dir="ltr">{pc(c4)}</b>
+        </span>
+        <span className="rounded-full bg-turq-text text-white px-3 py-0.5 font-bold">
+          {ar ? "أثر البطاقة" : "effect of the card"} <span dir="ltr">{pc(r4 - c4)}</span>
+        </span>
+      </figcaption>
     </figure>
   );
 }

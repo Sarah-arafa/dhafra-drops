@@ -102,7 +102,7 @@ function TeamShell({ children, ready }: { children: React.ReactNode; ready: bool
       {hasDemo && (
         <p className="mx-auto max-w-6xl w-full px-5 pt-3 text-[15px] text-ink/85 flex items-center gap-2">
           <span className="rounded-full bg-madder text-white text-[12px] font-bold px-2 py-0.5">EXAMPLE DATA</span>
-          Farm 01 and Farm 02 are made up. Remove them in Farms before collecting real proof.
+          All 7 example farms (Farm 01–07) are made up. Remove them in Farms before collecting real proof.
         </p>
       )}
       <main className="flex-1 mx-auto w-full max-w-6xl px-5 py-7">{ready ? children : <div className="min-h-[70vh]" />}</main>

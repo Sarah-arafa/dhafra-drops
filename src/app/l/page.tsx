@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { m } from "motion/react";
 import { LeagueTiers } from "@/components/LeagueTiers";
 import { ReportCard } from "@/components/ReportCard";
+import { TIER_TEXT, tierFor } from "@/components/Plan";
 import { daysBetween, summarise } from "@/lib/calc";
 import { useLang } from "@/lib/i18n";
 import { today, useStore } from "@/lib/store";
@@ -46,7 +47,7 @@ function MyFarm() {
       <header>
         {farm.demo && <span className="inline-block rounded-full bg-madder text-white text-[14px] font-bold px-3 py-1 mb-3">{t("example")}</span>}
         <h1 className="font-display text-[40px] text-indigo leading-tight">{t("myFarm")}</h1>
-        <p className="text-[18px] text-ink/85">{farmName(lang, farm.code)}</p>
+        <p className="text-[18px] text-ink/85">{lang === "ar" ? farmName("ar", farm.code).replace("مزرعة ", "مزرعة رقم ") : farm.code}</p>
       </header>
 
       {ready ? (
@@ -54,8 +55,8 @@ function MyFarm() {
           <ReportCard code={farm.code} weekEnding={sum.latest!.to} usedM3={sum.latestPerWeek!} baseM3={sum.baselinePerWeek!} pct={sum.pctChange!} ownerName={farm.ownerName} lang={lang} shareLabel={lang === "ar" ? "شارك أو احفظ البطاقة" : "Share or save the card"} />
           <p className="text-[20px] leading-relaxed">
             {lang === "ar"
-              ? "هذه بطاقة أسبوعكم. نقارن استهلاك مزرعتكم بأسبوعها المعتاد فقط، وليس بالمزارع الثانية."
-              : "This is your weekly card. We only compare your farm with its own normal week, not with other farms."}
+              ? "هذه بطاقة أسبوعكم. البطاقة تقارن مزرعتكم بأسبوعها المعتاد فقط. وتحت، المزارع في مجموعات بنفس القاعدة، بدون أسماء."
+              : "This is your weekly card. It compares your farm only with its own normal week. Below, farms are grouped by the same rule, with no names."}
           </p>
         </section>
       ) : (
@@ -75,6 +76,13 @@ function MyFarm() {
       <section className="space-y-4">
         <h2 className="font-display text-[32px] text-indigo">{t("leagueTitle")}</h2>
         <p className="text-[18px] text-ink/85">{t("leagueSub")}</p>
+        {sum.pctChange !== undefined && sum.last4wPct !== undefined && (
+          <p className="text-[16px] font-semibold text-indigo">
+            {lang === "ar"
+              ? `هذا الأسبوع: ${TIER_TEXT[tierFor(sum.pctChange)].ar} · آخر 4 أسابيع: ${TIER_TEXT[tierFor(sum.last4wPct)].ar}. الدوري يستخدم آخر 4 أسابيع.`
+              : `This week: ${TIER_TEXT[tierFor(sum.pctChange)].en} · Last 4 weeks: ${TIER_TEXT[tierFor(sum.last4wPct)].en}. The league uses the last 4 weeks.`}
+          </p>
+        )}
         {league.length >= 3 ? (
           <LeagueTiers rows={league} lang={lang} mine={farm.id} />
         ) : (
@@ -91,6 +99,19 @@ function MyFarm() {
           </div>
         )}
       </section>
+      <nav className="flex flex-wrap gap-3 pt-2" aria-label={lang === "ar" ? "التالي" : "Next"}>
+        {(
+          [
+            ["/how", lang === "ar" ? "كيف نعرف أنها تنجح" : "How we know it works", true],
+            ["/ac", lang === "ar" ? "ماء المكيّفات للفسائل" : "AC water for young palms", false],
+            ["/", lang === "ar" ? "العودة للقصة" : "Back to the story", false],
+          ] as const
+        ).map(([href, label, main]) => (
+          <Link key={href} href={href} className={`press inline-flex items-center min-h-12 px-5 rounded-full font-semibold ${main ? "bg-indigo text-cream" : "border-2 border-indigo/30 text-indigo"}`}>
+            {label}
+          </Link>
+        ))}
+      </nav>
     </div>
   );
 }

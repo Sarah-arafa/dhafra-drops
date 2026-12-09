@@ -208,6 +208,8 @@ export function AcToPalmHero({ lang, showMosque = false }: { lang: "en" | "ar"; 
           {part(
             "palm",
             <g style={glow("palm")}>
+              <ellipse cx="408" cy="236" rx="26" ry="6" fill="#B8864E" />
+              <path d="M390 236 q18 -10 36 0 z" fill="#C9975A" />
               <path d="M408 236 C406 214 410 196 408 180" stroke="#7E5530" strokeWidth="8" strokeLinecap="round" fill="none" />
               {[
                 "M408 182 C390 168 370 166 352 176",
@@ -285,8 +287,11 @@ export function AcToPalmHero({ lang, showMosque = false }: { lang: "en" | "ar"; 
           {mosque && <span className="ms-1 rounded-full bg-saffron text-indigo text-[12px] font-bold px-2 py-0.5 align-middle">{ar ? "تقدير" : "estimate"}</span>}
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <label htmlFor="acs" className="!text-cream !mb-0 !text-[15px]">
+          <label htmlFor="acs" className="!text-cream !mb-0 !text-[15px] inline-flex items-center gap-2">
             {ar ? "عدد المكيّفات" : "Number of ACs"}
+            <span className="grid place-items-center h-8 min-w-8 px-2 rounded-full bg-turq text-indigo font-display text-[18px]" dir="ltr">
+              {mosque ? "—" : acs}
+            </span>
           </label>
           <input
             id="acs"
@@ -301,9 +306,6 @@ export function AcToPalmHero({ lang, showMosque = false }: { lang: "en" | "ar"; 
             className="!p-0 !border-0 !bg-transparent flex-1 min-w-40 accent-turq"
             aria-valuetext={`${acs}`}
           />
-          <span className="font-display text-[22px] w-8 text-center" dir="ltr">
-            {mosque ? "—" : acs}
-          </span>
           {showMosque && <button onClick={() => setMosque(!mosque)} className={`press min-h-11 px-4 rounded-full border-2 font-semibold text-[15px] ${mosque ? "bg-saffron text-indigo border-saffron" : "border-cream/50"}`}>
             {ar ? "جامع كبير على الساحل" : "Large coastal mosque"}
           </button>}

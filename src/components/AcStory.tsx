@@ -32,7 +32,7 @@ function Bars({ lang }: { lang: "en" | "ar" }) {
             ] as const
           ).map(([k, v, tone, label]) => (
             <div key={k} className="flex items-center gap-3 text-[14px]">
-              <span className="w-44 shrink-0 text-ink/85">{label}</span>
+              <span className="w-28 sm:w-52 shrink-0 text-ink/85 text-[13px] sm:text-[14px] leading-tight">{label}</span>
               <div className="flex-1 h-6 bg-mist rounded-full overflow-hidden">
                 <m.div
                   className={`h-full rounded-full ${tone}`}
@@ -182,7 +182,7 @@ export function AcFull({ lang, litres, days }: { lang: "en" | "ar"; litres: numb
         <h2 className="font-display text-[32px] text-indigo">{ar ? "لماذا هي فكرة جيدة" : "Why it’s good"}</h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {benefits.map(([title, text], i) => (
-            <m.li key={title} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }} className="rounded-[18px] bg-mist p-5">
+            <m.li key={title} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }} className={`rounded-[18px] bg-mist p-5 ${i === benefits.length - 1 ? "sm:col-span-2" : ""}`}>
               <p className="font-display text-[22px] text-indigo">{title}</p>
               <p className="mt-1 text-[16px] leading-snug">{text}</p>
             </m.li>

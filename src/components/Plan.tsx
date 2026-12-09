@@ -446,12 +446,12 @@ export function SlopeChart({
       )}
       {r !== undefined && (
         <text x={X1 - 6} y={y(r) + 20} textAnchor="end" fontSize="15" fill="#1D6B7B" className="maplabel">
-          reports {Math.round(r * 100)}%
+          with card {r > 0 ? "+" : ""}{Math.round(r * 100)}%
         </text>
       )}
       {c !== undefined && (
         <text x={X1 - 6} y={y(c) - 10} textAnchor="end" fontSize="15" fill="#5F584E" className="maplabel">
-          comparison {Math.round(c * 100)}%
+          no card {c > 0 ? "+" : ""}{Math.round(c * 100)}%
         </text>
       )}
     </svg>

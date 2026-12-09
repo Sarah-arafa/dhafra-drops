@@ -60,7 +60,7 @@ function CardBody({ code, weekEnding, usedM3, baseM3, pct, ownerName, still = fa
         </div>
         <div className="mt-5 flex items-center gap-6">
           <WeekSeal
-            litres={ar ? `${big} ألف` : `${(big * 1000).toLocaleString("en-US")}`}
+            litres={ar ? thousandLitres("ar", big).replace(" لتر", "") : `${(big * 1000).toLocaleString("en-US")}`}
             label={ar ? (over ? "لتر زيادة" : "لتر وفّرتوها") : over ? "litres extra" : "litres saved"}
             size={210}
             animate={!still}
@@ -82,7 +82,22 @@ function CardBody({ code, weekEnding, usedM3, baseM3, pct, ownerName, still = fa
             <p className="font-display text-[30px] leading-none mt-1">{thousandLitres(lang, usedM3)}</p>
           </div>
         </div>
-        <p className="mt-auto text-[19px] font-semibold text-turq-light">{ar ? "كل قطرة نوفّرها تحافظ على ماي الطوي حلو 🌴" : "Every drop saved keeps the well water sweet 🌴"}</p>
+        {/* this week as a share of the normal week */}
+        <div className="mt-6">
+          <div className="relative h-5 rounded-full bg-cream/15 overflow-hidden" dir="ltr">
+            <div className={`absolute inset-y-0 left-0 rounded-full ${over ? "bg-madder" : "bg-turq"}`} style={{ width: `${Math.min(100, (usedM3 / baseM3) * 100)}%` }} />
+          </div>
+          <p className="mt-2 text-[17px] text-cream/90">
+            {ar ? `هالأسبوع = ${Math.round((usedM3 / baseM3) * 100)}٪ من الأسبوع المعتاد` : `This week = ${Math.round((usedM3 / baseM3) * 100)}% of a normal week`}
+          </p>
+        </div>
+        <p className="mt-auto flex items-center gap-2 text-[19px] font-semibold text-turq-light">
+          <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" aria-hidden>
+            <path d="M12 22 C11.5 17 12.5 13 12 9" stroke="#C9A35A" strokeWidth="2" fill="none" strokeLinecap="round" />
+            <path d="M12 9 c-3 -2 -6 -2 -8 0 M12 9 c3 -2 6 -2 8 0 M12 9 c-1 -3 0 -5 2 -7 M12 9 c-3 0 -5 2 -6 4 M12 9 c3 0 5 2 6 4" stroke="#BDEDEC" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+          </svg>
+          {ar ? "كل قطرة نوفّرها تحافظ على ماي الطوي حلو" : "Every drop saved keeps the well water sweet"}
+        </p>
         <p className="text-[14px] text-cream/75 mt-1">{ar ? "التانكر = 10 آلاف لتر · صوّروا العدّاد كل أسبوع في نفس اليوم" : "1 tanker = 10,000 litres · photo the meter on the same day each week"}</p>
       </div>
       <SaduBand />

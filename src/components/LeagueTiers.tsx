@@ -12,7 +12,7 @@ const HINT: Record<Tier, { en: string; ar: string }> = {
   great: { en: "10% or more below usual", ar: "أقل من المعتاد بـ10٪ أو أكثر" },
   good: { en: "between 2% and 10% below usual", ar: "أقل من المعتاد بين 2 و10٪" },
   close: { en: "a small difference from usual", ar: "فرق بسيط عن المعتاد" },
-  room: { en: "above usual over the last 4 weeks", ar: "أكثر من المعتاد في آخر 4 أسابيع" },
+  room: { en: "more than 5% above usual over the last 4 weeks", ar: "أكثر من المعتاد بـ 5٪ في آخر 4 أسابيع" },
 };
 
 function count(n: number, lang: "en" | "ar") {

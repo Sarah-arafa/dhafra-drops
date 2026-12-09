@@ -29,14 +29,14 @@ export default function Story() {
     <>
       {/* 1. the goal in four words + the AC → palm picture */}
       <section className="bg-indigo text-cream overflow-hidden">
-        <div className="mx-auto max-w-6xl px-5 pt-10 pb-12 grid gap-8 lg:grid-cols-[1fr_1.15fr] items-center">
+        <div className="mx-auto max-w-6xl px-5 pt-6 lg:pt-10 pb-12 grid gap-6 lg:gap-8 lg:grid-cols-[1fr_1.15fr] items-center">
           <div>
-            <m.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: ease.out }} className="font-display text-[46px] sm:text-[68px] leading-[1] [text-wrap:balance]">
+            <m.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: ease.out }} className="hidden lg:block font-display text-[68px] leading-[1] [text-wrap:balance]">
               {t("headline")}
             </m.h1>
             <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-madder px-4 py-1.5 text-[16px] font-semibold">
               <span className="font-display text-[22px]" dir="ltr">97%</span>
-              {ar ? "من المياه الجوفية في أبوظبي مالحة أصلاً" : "of Abu Dhabi’s groundwater is already salty"}
+              {ar ? "من المياه الجوفية في أبوظبي مالحة أصلاً (هيئة البيئة)" : "of Abu Dhabi’s groundwater is already saline (EAD)"}
             </p>
             <p className="mt-4 text-[19px] sm:text-[21px] leading-relaxed text-cream/90">{t("sub")}</p>
             <ol className="mt-6 grid gap-2 text-[17px]">
@@ -49,7 +49,7 @@ export default function Story() {
                     <span className={`grid place-items-center h-9 w-9 shrink-0 rounded-full font-display text-[20px] text-indigo ${i ? "bg-turq" : "bg-saffron"}`}>{i + 1}</span>
                     <span>
                       <b>{title}</b>
-                      <span className="block text-cream/85 text-[15px]">{flow}</span>
+                      <span className="block text-cream/85 text-[14px] sm:text-[15px]">{flow}</span>
                     </span>
                   </a>
                 </li>
@@ -64,7 +64,12 @@ export default function Story() {
               </Link>
             </div>
           </div>
-          <AcToPalmHero lang={lang} />
+          <div className="order-first lg:order-none">
+            <h1 className="lg:hidden font-display text-[42px] leading-[1] mb-3 [text-wrap:balance]">
+              {t("headline")}
+            </h1>
+            <AcToPalmHero lang={lang} />
+          </div>
         </div>
         <SaduBand />
       </section>
@@ -188,12 +193,12 @@ export default function Story() {
           <div className="flex-1 min-w-[300px]">
             <p className="text-[15px] font-bold text-turq">{ar ? "الأداة ٢" : "Tool 2"}</p>
             <h2 className="font-display text-[34px]">{ar ? "ماء المكيّفات للفسائل الصغيرة" : "AC water for young palms"}</h2>
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
               {(
                 [
-                  ["~56 L", ar ? "يومياً من مكيّف واحد (مقاس، جدة)" : "a day from one AC (measured, Jeddah)"],
+                  ["~56 L", ar ? "يومياً من مكيّف واحد (متوسط سنة، جدة الرطبة)" : "a day from one AC (yearly average, humid Jeddah)"],
                   ["~51 L", ar ? "يومياً تحتاجها فسيلة صغيرة" : "a day is what a young palm needs"],
-                  ["≈ 1:1", ar ? "مكيّف واحد ≈ فسيلة واحدة" : "one AC ≈ one young palm"],
+                  ["~23–70 L", ar ? "يومياً تقديرنا لبيت مزرعة: داخلي ← ساحلي" : "a day, our estimate for a farmhouse: inland → coast"],
                 ] as const
               ).map(([big, text]) => (
                 <div key={big} className="rounded-[14px] bg-indigo-soft px-4 py-3">
