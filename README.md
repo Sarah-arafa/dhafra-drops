@@ -33,6 +33,20 @@
 - A large coastal mosque gives roughly **600 L/day** on average (estimate). A Liwa farmhouse gives about **23 L/day**.
 - That's why the League carries the impact and the device carries the proof.
 
+## Design (v0.2)
+**"The aquifer as a ledger": an almanac of water.**
+- **Cross-section:** Liwa dune sand, clay and aquifer, with a water table that rises when farms pump less.
+- **Pages:** editorial report pages (Newsreader + IBM Plex, including Arabic).
+- **Drawn elements:** a khoos-plait photo streak, a condensate jar with a moving wave (a drop falls while it's empty), and a young palm in a buried clay pot.
+
+**Honest proof:**
+- The overview shows report farms and comparison farms side by side.
+- Readings without a photo are marked unverified.
+- Message previews are labelled "draft · not sent".
+- Readings with an extra digit or that go backwards are caught before a report reaches the owner.
+
+**Public league link for owners:** `/l?f=<farm id>` is in Arabic, has no operator menu, no names and no readings, and says "your farm is 3rd of 12".
+
 ## What's in this MVP (v0.1)
 | Feature | Status |
 |---|---|

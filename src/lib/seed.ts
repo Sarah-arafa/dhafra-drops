@@ -7,11 +7,11 @@ import type { MeterReading, State } from "./types";
 function demoReadings(farmId: string, start: string, weeklyM3: number[]): MeterReading[] {
   let total = 1000;
   const d0 = new Date(start + "T00:00:00");
-  const out: MeterReading[] = [{ id: `${farmId}-r0`, farmId, date: start, readingM3: total, verified: true }];
+  const out: MeterReading[] = [{ id: `${farmId}-r0`, farmId, date: start, readingM3: total, verified: false }];
   weeklyM3.forEach((w, i) => {
     total += w;
     const d = new Date(d0.getTime() + (i + 1) * 7 * 86_400_000);
-    out.push({ id: `${farmId}-r${i + 1}`, farmId, date: d.toLocaleDateString("en-CA"), readingM3: total, verified: true });
+    out.push({ id: `${farmId}-r${i + 1}`, farmId, date: d.toLocaleDateString("en-CA"), readingM3: total, verified: false });
   });
   return out;
 }
@@ -58,7 +58,7 @@ export function seedState(): State {
       },
     ],
     readings: [
-      ...demoReadings("demo-farm-1", "2026-10-12", [72, 70, 74, 69, 66, 67, 64, 63]),
+      ...demoReadings("demo-farm-1", "2026-10-12", [72, 70.5, 74, 68.4, 67.2, 69.8, 64.1, 65.3]),
       ...demoReadings("demo-farm-2", "2026-10-12", [40, 42, 41, 41, 40, 42, 41, 40]),
     ],
     bonus: [
@@ -71,7 +71,7 @@ export function seedState(): State {
         name: "Home prototype (bucket test)",
         siteType: "home-prototype",
         location: "home",
-        installedOn: new Date().toLocaleDateString("en-CA"),
+        installedOn: "2026-12-09",
       },
     ],
     drops: [],

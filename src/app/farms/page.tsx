@@ -1,67 +1,76 @@
 "use client";
 
 import Link from "next/link";
-import { Button, Card } from "@/components/Shell";
-import { fmt, pct, summarise } from "@/lib/calc";
+import { KhoosStreak, Sparkline } from "@/components/Art";
+import { Btn, SectionTitle } from "@/components/Shell";
+import { fmt, pct, photoStreak, summarise, weeklySeries } from "@/lib/calc";
 import { removeDemo, useStore } from "@/lib/store";
 
 export default function FarmsPage() {
   const s = useStore();
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-date">Farms</h1>
-        <Link href="/farms/new" className="rounded-full bg-water text-white px-5 py-2.5 font-semibold">
+    <div className="space-y-6">
+      <div className="flex items-end justify-between gap-4">
+        <h1 className="font-serif text-[44px] leading-none">Farms</h1>
+        <Link href="/farms/new" className="press inline-flex items-center min-h-12 px-5 rounded-doc bg-aquifer text-lime font-medium">
           Add a farm
         </Link>
       </div>
-      <Card className="p-0 overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead className="text-date/60">
-            <tr>
-              <th className="text-start p-3">Farm</th>
-              <th className="text-start">Area</th>
-              <th className="text-start">Group</th>
-              <th className="text-end">Photos</th>
-              <th className="text-end">Baseline / wk</th>
-              <th className="text-end p-3">Last 4 wks</th>
+      <SectionTitle aside={`${s.farms.length} farms`}>Ledger</SectionTitle>
+      <div className="overflow-x-auto">
+        <table className="w-full text-[15px] min-w-[640px]">
+          <thead>
+            <tr className="text-[12px] uppercase tracking-[0.1em] text-ink/75">
+              <th className="text-start font-medium pb-2">Farm</th>
+              <th className="text-start font-medium pb-2">Group</th>
+              <th className="text-start font-medium pb-2">Weekly photos</th>
+              <th className="text-end font-medium pb-2">Usual / week</th>
+              <th className="text-start font-medium pb-2 ps-6">Trend</th>
+              <th className="text-end font-medium pb-2">Last 4 weeks</th>
             </tr>
           </thead>
           <tbody>
             {s.farms.map((f) => {
               const sum = summarise(f, s.readings);
               return (
-                <tr key={f.id} className="border-t border-date/10">
-                  <td className="p-3">
-                    <Link className="text-water font-semibold" href={`/farms/${f.id}`}>
+                <tr key={f.id} className="border-t border-ink/10">
+                  <td className="py-3.5">
+                    <Link className="font-medium hover:text-aquifer" href={`/farms/${f.id}`}>
                       {f.code}
-                    </Link>{" "}
-                    {f.demo && <span className="text-xs bg-gold/30 rounded px-1.5">DEMO</span>}
+                    </Link>
+                    {f.demo && <span className="ms-2 font-mono text-[11px] tracking-widest text-over">DEMO</span>}
+                    <span className="block text-[13px] text-ink/75">
+                      {f.area} · {f.palmCount ?? "?"} palms
+                    </span>
                   </td>
-                  <td>{f.area}</td>
-                  <td>{f.group}</td>
-                  <td className="text-end">{s.readings.filter((r) => r.farmId === f.id).length}</td>
-                  <td className="text-end">{sum.baselinePerWeek ? `${fmt(sum.baselinePerWeek)} m³` : "–"}</td>
-                  <td className={`text-end p-3 font-semibold ${sum.last4wPct !== undefined && sum.last4wPct < 0 ? "text-palm" : ""}`}>
-                    {sum.last4wPct !== undefined ? pct(sum.last4wPct) : sum.baselineDone ? "–" : "baseline…"}
+                  <td className="text-ink/80">{f.group === "report" ? "Reports" : "Comparison"}</td>
+                  <td>
+                    <KhoosStreak weeks={photoStreak(f, s.readings)} />
+                  </td>
+                  <td className="text-end num">{sum.baselinePerWeek ? `${fmt(sum.baselinePerWeek, 0)} m³` : "—"}</td>
+                  <td className="ps-6">
+                    <Sparkline values={weeklySeries(f, s.readings)} base={sum.baselinePerWeek} className="w-28 h-8" />
+                  </td>
+                  <td className={`text-end num text-[18px] ${sum.last4wPct !== undefined && sum.last4wPct < 0 ? "text-saved" : sum.last4wPct ? "text-over" : "text-ink/75"}`}>
+                    {sum.last4wPct !== undefined ? pct(sum.last4wPct) : sum.baselineDone ? "—" : "starting"}
                   </td>
                 </tr>
               );
             })}
             {!s.farms.length && (
               <tr>
-                <td colSpan={6} className="p-3 text-date/60">
-                  No farms yet.
+                <td colSpan={6} className="py-6 text-ink/75">
+                  No farms yet. Add the first one during your call.
                 </td>
               </tr>
             )}
           </tbody>
         </table>
-      </Card>
+      </div>
       {s.farms.some((f) => f.demo) && (
-        <Button variant="ghost" onClick={() => confirm("Remove the demo farms and their readings?") && removeDemo()}>
+        <Btn variant="quiet" onClick={() => confirm("Remove the demo farms and their readings?") && removeDemo()}>
           Remove demo data
-        </Button>
+        </Btn>
       )}
     </div>
   );

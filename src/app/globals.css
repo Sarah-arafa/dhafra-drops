@@ -2,17 +2,65 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 body {
-  background: #F3F1EA;
-  color: #14262B;
+  background-color: theme("colors.lime.DEFAULT");
+  background-image: var(--grain);
+  color: theme("colors.ink");
+  font-size: 16px;
+}
+
+/* almanac hairline rules */
+.rule {
+  @apply border-t border-ink/15;
+}
+.rule-strong {
+  @apply border-t-2 border-ink;
+}
+
+/* faint ledger grid for chart areas */
+.ledger {
+  background-image: linear-gradient(theme("colors.ink / 6%") 1px, transparent 1px);
+  background-size: 100% 28px;
 }
 
 input,
 select,
 textarea {
-  @apply w-full rounded-xl border border-date/20 bg-white px-3 py-2 outline-none focus:ring-2 focus:ring-palm/40;
+  @apply w-full rounded-doc border border-ink/25 bg-white/80 px-3 py-2.5 text-ink outline-none transition focus:border-aquifer focus:bg-white focus:ring-2 focus:ring-aquifer/15;
+  font-size: 17px;
 }
 
 label {
-  @apply block text-sm font-medium text-date mb-1;
+  @apply block text-[13px] font-medium uppercase tracking-[0.08em] text-ink/75 mb-1.5;
+}
+
+.press {
+  @apply transition-transform duration-150 ease-out active:scale-[.97];
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave,
+  .animate-wave-slow {
+    animation: none;
+  }
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230E3B43' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-inline-end: 34px;
+}
+[dir="rtl"] select {
+  background-position: left 12px center;
 }

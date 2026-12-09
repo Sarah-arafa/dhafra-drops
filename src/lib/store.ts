@@ -7,7 +7,7 @@ import { useSyncExternalStore } from "react";
 import { seedState } from "./seed";
 import type { State } from "./types";
 
-const KEY = "dhafra-drops-v1";
+const KEY = "dhafra-drops-v2";
 const SERVER_STATE = seedState();
 let state: State | null = null;
 const listeners = new Set<() => void>();

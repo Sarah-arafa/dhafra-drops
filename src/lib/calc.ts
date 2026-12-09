@@ -85,3 +85,21 @@ export function leaguePoints(s: FarmSummary, approvedBonus: { type: keyof typeof
 
 export const fmt = (n: number, digits = 1) => n.toLocaleString("en-US", { maximumFractionDigits: digits });
 export const pct = (x: number) => `${x > 0 ? "+" : ""}${Math.round(x * 100)}%`;
+
+/** Weekly use (m³/week) for each interval, oldest first: used for sparklines. */
+export function weeklySeries(farm: Farm, readings: MeterReading[]) {
+  return intervals(farm, readings).map((x) => x.m3PerDay * 7);
+}
+
+/** One flag per week since the first reading: did a meter photo/reading arrive that week? */
+export function photoStreak(farm: Farm, readings: MeterReading[], upTo = new Date().toLocaleDateString("en-CA")) {
+  const rs = readings.filter((r) => r.farmId === farm.id).map((r) => r.date).sort();
+  if (!rs.length) return [];
+  const weeks = Math.max(1, Math.ceil((daysBetween(rs[0], upTo) + 1) / 7));
+  const out = Array<boolean>(weeks).fill(false);
+  rs.forEach((d) => {
+    const w = Math.floor(daysBetween(rs[0], d) / 7);
+    if (w < weeks) out[w] = true;
+  });
+  return out.slice(-12);
+}
