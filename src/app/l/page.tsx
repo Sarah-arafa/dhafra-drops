@@ -51,7 +51,7 @@ function MyFarm() {
 
       {ready ? (
         <section className="grid gap-8 md:grid-cols-[auto_1fr] items-center">
-          <ReportCard code={farm.code} weekEnding={sum.latest!.to} usedM3={sum.latestPerWeek!} baseM3={sum.baselinePerWeek!} pct={sum.pctChange!} ownerName={farm.ownerName} shareLabel={lang === "ar" ? "شارك أو احفظ البطاقة" : "Share or save the card"} />
+          <ReportCard code={farm.code} weekEnding={sum.latest!.to} usedM3={sum.latestPerWeek!} baseM3={sum.baselinePerWeek!} pct={sum.pctChange!} ownerName={farm.ownerName} lang={lang} shareLabel={lang === "ar" ? "شارك أو احفظ البطاقة" : "Share or save the card"} />
           <p className="text-[20px] leading-relaxed">
             {lang === "ar"
               ? "هذه بطاقة أسبوعكم. نقارن استهلاك مزرعتكم بأسبوعها المعتاد فقط، وليس بالمزارع الثانية."

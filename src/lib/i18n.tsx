@@ -18,7 +18,7 @@ const dict = {
   },
   step1: { en: "The farm sends a photo of its water meter", ar: "المزرعة ترسل صورة عدّاد الماء" },
   step2: { en: "We compare it with the farm’s normal week", ar: "نقارنها بأسبوع المزرعة المعتاد" },
-  step3: { en: "The farm gets a card on WhatsApp, in Arabic", ar: "تصل المزرعة بطاقة على واتساب بالعربي" },
+  step3: { en: "The farm gets a simple card on WhatsApp, in English or Arabic", ar: "تصل المزرعة بطاقة بسيطة على واتساب، بالعربي أو الإنجليزي" },
   howTitle: { en: "How it works", ar: "كيف تعمل" },
   exampleCard: { en: "This is the card a farm receives", ar: "هذه البطاقة التي تصل المزرعة" },
   example: { en: "Example", ar: "مثال" },

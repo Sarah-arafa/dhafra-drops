@@ -56,6 +56,7 @@ export default function FarmPage({ params }: { params: Promise<{ id: string }> }
   const farm = s.farms.find((f) => f.id === id);
   const [reading, setReading] = useState({ date: "", value: "", photo: "" });
   const [bonus, setBonus] = useState({ type: "leak_fix" as BonusType, note: "", photo: "" });
+  const [cardLang, setCardLang] = useState<"en" | "ar">("en");
   useEffect(() => setReading((r) => (r.date ? r : { ...r, date: today() })), []);
 
   if (!farm) return <p>Farm not found.</p>;
@@ -224,7 +225,18 @@ export default function FarmPage({ params }: { params: Promise<{ id: string }> }
             This week’s card and messages
           </SheetHeading>
           <div className="grid gap-10 lg:grid-cols-[auto_1fr]">
-            {msg && <ReportCard code={farm.code} weekEnding={msg.weekEnding} usedM3={msg.usedM3} baseM3={msg.baseM3} pct={msg.pct} meter={last?.readingM3} ownerName={farm.ownerName} />}
+            {msg && (
+              <div className="space-y-2">
+                <div className="flex gap-2" role="radiogroup" aria-label="Card language">
+                  {(["en", "ar"] as const).map((l) => (
+                    <button key={l} role="radio" aria-checked={cardLang === l} onClick={() => setCardLang(l)} className={`press min-h-11 px-4 rounded-full border-2 font-semibold ${cardLang === l ? "bg-indigo text-cream border-indigo" : "border-indigo/30 text-indigo"}`}>
+                      {l === "en" ? "English card" : "بطاقة عربية"}
+                    </button>
+                  ))}
+                </div>
+                <ReportCard code={farm.code} weekEnding={msg.weekEnding} usedM3={msg.usedM3} baseM3={msg.baseM3} pct={msg.pct} meter={last?.readingM3} ownerName={farm.ownerName} lang={cardLang} />
+              </div>
+            )}
             <div className="grid gap-8 md:grid-cols-2 content-start">
               {msg ? (
                 <>
