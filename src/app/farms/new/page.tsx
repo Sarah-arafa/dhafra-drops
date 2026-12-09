@@ -30,8 +30,8 @@ export default function NewFarm() {
 
   return (
     <section className="max-w-2xl">
-      <h1 className="font-serif text-[44px] leading-none mb-3">Add a farm</h1>
-      <p className="text-ink/80 mb-6 rule pt-3">
+      <h1 className="maplabel text-[44px] leading-none mb-3">Add a farm</h1>
+      <p className="text-ink/85 mb-6 border-t border-ink/25 pt-3">
         Fill this in during the call. The farm will appear in the league as <b>{nextCode}</b>, never by name.
       </p>
       <form
@@ -113,7 +113,7 @@ export default function NewFarm() {
             </label>
           ))}
         </div>
-        <label className="sm:col-span-2 flex gap-2 items-start font-normal rounded-doc bg-aquifer/5 border border-aquifer/20 p-4 normal-case tracking-normal text-[15px] text-ink/80">
+        <label className="sm:col-span-2 flex gap-2 items-start font-normal rounded-doc bg-[#F6F1E6] border border-ink/25 p-4 normal-case tracking-normal text-[15px] text-ink/80">
           <input type="checkbox" className="w-auto mt-1" checked={f.consent} onChange={(e) => set({ consent: e.target.checked })} />
           <span>
             The owner agreed (by phone or WhatsApp) that Dhafra Drops stores their contact details and meter readings to send weekly reports. Their numbers stay

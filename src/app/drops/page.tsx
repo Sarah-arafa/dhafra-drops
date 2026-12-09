@@ -2,30 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { m } from "motion/react";
-import { Jar, PotPalm } from "@/components/Art";
-import { CountUp } from "@/components/CountUp";
-import { Btn, Figure, SectionTitle } from "@/components/Shell";
+import { Jerrycans, Odometer, Yihlah } from "@/components/Plan";
+import { Btn, SheetHeading } from "@/components/Shell";
 import { fmt } from "@/lib/calc";
 import { ease } from "@/lib/motion";
 import { today, uid, update, useStore } from "@/lib/store";
 import type { DropsDevice } from "@/lib/types";
-
-const OFFSHOOT_L_PER_DAY = 51.3;
-
-function Days({ data }: { data: { date: string; litres: number }[] }) {
-  const max = Math.max(...data.map((d) => d.litres), 0.1);
-  return (
-    <div className="ledger flex items-end gap-1.5 h-44 pt-6 border-b border-ink" role="img" aria-label="Litres per day">
-      {data.map((d, i) => (
-        <div key={d.date} className="flex-1 min-w-0 h-full flex flex-col justify-end items-center gap-1">
-          <span className="num text-[11px] text-ink/75">{fmt(d.litres, 1)}</span>
-          <m.div className="w-full max-w-7 bg-water" style={{ height: `${(d.litres / max) * 78}%`, originY: 1 }} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 0.5, delay: Math.min(i, 10) * 0.03, ease: ease.out }} />
-          <span className="num text-[10px] text-ink/75">{d.date.slice(5).replace("-", "/")}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export default function DropsPage() {
   const s = useStore();
@@ -34,26 +16,28 @@ export default function DropsPage() {
   const logs = s.drops.filter((d) => d.deviceId === device?.id).sort((a, b) => a.date.localeCompare(b.date));
   const lastLog = logs.at(-1);
   const [entry, setEntry] = useState({ date: "", litres: "", hours: "24", note: "" });
-  useEffect(() => setEntry((e) => (e.date ? e : { ...e, date: today() })), []);
   const [dev, setDev] = useState({ name: "", siteType: "majlis" as DropsDevice["siteType"], location: "inland" as DropsDevice["location"] });
+  useEffect(() => setEntry((e) => (e.date ? e : { ...e, date: today() })), []);
 
   const byDay = Object.entries(logs.reduce<Record<string, number>>((acc, d) => ((acc[d.date] = (acc[d.date] ?? 0) + d.litres), acc), {})).map(([date, litres]) => ({ date, litres }));
   const total = logs.reduce((a, d) => a + d.litres, 0);
   const full = logs.filter((d) => !d.hours || d.hours >= 24);
   const avg = full.length ? full.reduce((a, d) => a + d.litres, 0) / full.length : undefined;
-  const offshootDays = total / OFFSHOOT_L_PER_DAY;
+  const max = Math.max(...byDay.map((d) => d.litres), 0.1);
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-14">
       <section className="grid gap-10 md:grid-cols-[auto_1fr] items-center">
-        <div className="flex items-end gap-2 mx-auto">
-          <Jar fill={Math.min(1, total / 50)} className="w-44 h-auto" />
-          <PotPalm stage={offshootDays >= 7 ? 2 : offshootDays >= 1 ? 1 : 0} className="w-28 h-auto" />
+        <div className="plan border border-ink/30 p-6 w-60 mx-auto">
+          <Yihlah fill={Math.min(1, total / 40)} className="w-full h-auto" />
+          <p className="mt-2 text-center maplabel text-[15px]">
+            yihlah · <span lang="ar">يحلة</span>
+          </p>
         </div>
         <div>
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-ink/75">Catch a drop · AC water</p>
-            <select aria-label="Device" className="!w-auto !py-1.5 !text-[15px]" value={device?.id} onChange={(e) => setDeviceId(e.target.value)}>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="font-meter text-[16px] text-dune-ink">SHEET 04 · AC WATER · ماء المكيّفات</p>
+            <select aria-label="Device" className="!w-auto !py-2 !text-[15px]" value={device?.id} onChange={(e) => setDeviceId(e.target.value)}>
               {s.devices.map((d) => (
                 <option key={d.id} value={d.id}>
                   {d.name}
@@ -61,32 +45,29 @@ export default function DropsPage() {
               ))}
             </select>
           </div>
-          <h1 className="font-serif text-[40px] sm:text-[48px] leading-[1.03] tracking-tight mt-3">
-            {total > 0 ? (
-              <>
-                <CountUp to={total} decimals={1} /> litres caught that would have gone down the drain.
-              </>
-            ) : (
-              "Water that would go down the drain, measured litre by litre."
-            )}
-          </h1>
-          <p className="mt-4 text-ink/80 max-w-prose">
-            AC drain → mesh filter → short pipe by gravity → buried clay pot beside a young palm. No tank, no spray, never for drinking.
-          </p>
-          <div className="grid grid-cols-3 gap-x-6 mt-4">
-            <Figure label="Average day">{avg !== undefined ? `${fmt(avg, 1)} L` : "—"}</Figure>
-            <Figure label="Days logged">{byDay.length}</Figure>
-            <Figure label="Offshoot-days" note="~51 L / young palm / day">
-              {fmt(offshootDays, 1)}
-            </Figure>
+          <div className="mt-4 flex flex-wrap items-end gap-x-5 gap-y-2">
+            <span className="text-[64px]">
+              <Odometer value={total} decimals={1} />
+            </span>
+            <span className="maplabel text-[22px] pb-2">litres caught</span>
           </div>
+          <p className="mt-3 text-[18px] max-w-xl leading-snug">
+            Water that drips from an air conditioner and usually goes down the drain. Here it runs by gravity through a filter into a buried clay pot beside a young
+            palm. No tank, no spray, never for drinking.
+          </p>
+          <div className="mt-4">{total > 0 ? <Jerrycans litres={total} /> : <p className="text-ink/80">Empty until the first real bucket measurement.</p>}</div>
+          <p className="mt-2 text-[14px] text-ink/80">
+            1 jerrycan = 20 L · average full day {avg !== undefined ? `${fmt(avg, 1)} L` : "—"} · {byDay.length} days logged
+          </p>
         </div>
       </section>
 
       <section className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
         <div>
-          <SectionTitle>Log today</SectionTitle>
-          <p className="text-ink/80 mb-4">Empty the bucket into a measuring jug, or weigh it: 1 kg = 1 litre.</p>
+          <SheetHeading n="04.1" ar="سجّل اليوم">
+            Log today
+          </SheetHeading>
+          <p className="text-ink/85 mb-4">Empty the bucket into a measuring jug, or weigh it: 1 kg = 1 litre.</p>
           <form
             className="grid gap-4"
             onSubmit={(e) => {
@@ -99,7 +80,7 @@ export default function DropsPage() {
           >
             <div>
               <label htmlFor="litres">Litres</label>
-              <input id="litres" inputMode="decimal" required placeholder={lastLog ? `yesterday: ${lastLog.litres}` : "e.g. 3.5"} className="num !text-[28px] !py-3" value={entry.litres} onChange={(e) => /^\d*\.?\d*$/.test(e.target.value) && setEntry({ ...entry, litres: e.target.value })} />
+              <input id="litres" inputMode="decimal" required placeholder={lastLog ? `last time: ${lastLog.litres}` : "e.g. 3.5"} className="font-meter !text-[32px] !py-2" value={entry.litres} onChange={(e) => /^\d*\.?\d*$/.test(e.target.value) && setEntry({ ...entry, litres: e.target.value })} />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
@@ -108,7 +89,7 @@ export default function DropsPage() {
               </div>
               <div>
                 <label htmlFor="hours">Hours collected</label>
-                <input id="hours" inputMode="decimal" value={entry.hours} onChange={(e) => setEntry({ ...entry, hours: e.target.value })} />
+                <input id="hours" inputMode="decimal" value={entry.hours} onChange={(e) => /^\d*\.?\d*$/.test(e.target.value) && setEntry({ ...entry, hours: e.target.value })} />
               </div>
             </div>
             <div>
@@ -119,17 +100,37 @@ export default function DropsPage() {
           </form>
         </div>
         <div>
-          <SectionTitle aside={<span className="num">{byDay.length} days</span>}>Litres per day</SectionTitle>
-          {byDay.length ? <Days data={byDay.slice(-21)} /> : <p className="text-ink/75">No measurements yet. The first one goes here.</p>}
-          <ul className="mt-4 divide-y divide-ink/10 text-[15px]">
+          <SheetHeading n="04.2" ar="لترات كل يوم" aside={`${byDay.length} days`}>
+            Litres per day
+          </SheetHeading>
+          {byDay.length ? (
+            <div className="flex items-end gap-1.5 h-48 border-b border-ink/60 plan pt-4" role="img" aria-label={`Litres per day: ${fmt(total, 1)} litres over ${byDay.length} days`}>
+              {byDay.slice(-21).map((d, i) => (
+                <div key={d.date} className="flex-1 min-w-0 h-full flex flex-col justify-end items-center gap-1">
+                  <span className="font-meter text-[13px]">{fmt(d.litres, 1)}</span>
+                  <m.div className="w-full max-w-8 bg-water" style={{ height: `${(d.litres / max) * 78}%`, originY: 1 }} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 0.5, delay: Math.min(i, 10) * 0.03, ease: ease.out }} />
+                  <span className="font-meter text-[12px] text-ink/80">{d.date.slice(5).replace("-", "/")}</span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="plan border border-dashed border-ink/40 p-6 text-[16px] text-ink/85 space-y-1">
+              <p className="maplabel text-[20px]">First test: 1 hour at noon</p>
+              <p>Put a bucket under the AC drain at noon, wait one hour, measure it with a jug, and log it with “Hours collected = 1”.</p>
+            </div>
+          )}
+          <ul className="mt-4 divide-y divide-ink/15 border-y border-ink/15 text-[15px]">
             {[...logs].reverse().slice(0, 10).map((d) => (
-              <li key={d.id} className="py-2 flex gap-4">
-                <span className="num w-24">{d.date}</span>
-                <span className="num w-20 text-end">{fmt(d.litres, 2)} L</span>
-                <span className="text-ink/75 flex-1">{d.hours && d.hours < 24 ? `${d.hours} h test` : "full day"}{d.note ? ` · ${d.note}` : ""}</span>
+              <li key={d.id} className="py-1 flex items-center gap-4">
+                <span className="font-meter text-[17px] w-28">{d.date}</span>
+                <span className="font-meter text-[17px] w-20 text-end">{fmt(d.litres, 2)} L</span>
+                <span className="text-ink/80 flex-1">
+                  {d.hours && d.hours < 24 ? `${d.hours} h test` : "full day"}
+                  {d.note ? ` · ${d.note}` : ""}
+                </span>
                 <button
                   aria-label={`Delete log of ${d.date}`}
-                  className="press min-h-11 min-w-11 -my-2 text-ink/75 hover:text-over"
+                  className="press min-h-11 min-w-11 text-ink/75 hover:text-sarooj"
                   onClick={() => confirm(`Delete the log of ${d.date}?`) && update((x) => void (x.drops = x.drops.filter((y) => y.id !== d.id)))}
                 >
                   ✕
@@ -141,8 +142,10 @@ export default function DropsPage() {
       </section>
 
       <section className="max-w-3xl">
-        <SectionTitle>Add a site</SectionTitle>
-        <p className="text-ink/80 mb-4">A mosque bucket test (1 hour at noon, 1 hour after Isha), or a farm majlis connection.</p>
+        <SheetHeading n="04.3" ar="أضف موقعاً">
+          Add a site
+        </SheetHeading>
+        <p className="text-ink/85 mb-4">A mosque bucket test (1 hour at noon, 1 hour after Isha), or a farm majlis connection.</p>
         <form
           className="grid gap-3 sm:grid-cols-[1.4fr_1fr_1fr_auto] items-end"
           onSubmit={(e) => {

@@ -76,28 +76,41 @@ export function farmName(lang: "en" | "ar", code: string) {
   return lang === "ar" ? code.replace(/^Farm/, "مزرعة") : code;
 }
 
-/** Weekly report: greeting, whole numbers, plain units, positive and never accusing. */
-export function ownerMessage(lang: "en" | "ar", o: { code: string; weekEnding: string; usedM3: number; baseM3: number; pct: number }) {
+const hasArabic = (t: string) => /[\u0600-\u06FF]/.test(t);
+
+/** "65 ألف لتر" / "65,000 litres": owners think in thousands of litres, not m³. */
+export function thousandLitres(lang: "en" | "ar", m3: number) {
+  const k = Math.round(m3);
+  if (lang === "ar") return k === 1 ? "ألف لتر" : k === 2 ? "ألفين لتر" : k <= 10 ? `${k} آلاف لتر` : `${k} ألف لتر`;
+  return `${(k * 1000).toLocaleString("en-US")} litres`;
+}
+
+/**
+ * Weekly caption sent with the report card: greeting (by name when we have it), litres in
+ * thousands, Gulf-friendly wording, never accusing, and the local reason to care:
+ * pumping less keeps the well (الطوي) from turning salty.
+ */
+export function ownerMessage(lang: "en" | "ar", o: { code: string; weekEnding: string; usedM3: number; baseM3: number; pct: number; ownerName?: string }) {
   const p = Math.abs(Math.round(o.pct * 100));
-  const used = Math.round(o.usedM3);
-  const base = Math.round(o.baseM3);
   const d = shortDate(lang, o.weekEnding);
   if (lang === "ar") {
+    const hello = o.ownerName && hasArabic(o.ownerName) ? `السلام عليكم ${o.ownerName} 🌴` : "السلام عليكم 🌴";
     const line =
       p === 0
-        ? `استهلكت المزرعة ${used} متر مكعب، مثل المعتاد (${base} متر مكعب).`
+        ? `استهلكتوا ${thousandLitres("ar", o.usedM3)}، مثل المعتاد تقريباً.`
         : o.pct < 0
-          ? `استهلكت المزرعة ${used} متر مكعب، أقل من المعتاد بـ ${p}٪ (المعتاد ${base} متر مكعب). ما شاء الله، أحسنتم! 💧`
-          : `استهلكت المزرعة ${used} متر مكعب، أكثر من المعتاد بـ ${p}٪ (المعتاد ${base} متر مكعب). يُستحسن التأكد من عدم وجود تسريب في الخطوط.`;
-    return `السلام عليكم، تقرير ${farmName("ar", o.code)} الأسبوعي 💧\nالأسبوع المنتهي ${d}:\n${line}\nنرجو إرسال صورة العدّاد الأسبوع الجاي. شاكرين تعاونكم.`;
+          ? `استهلكتوا ${thousandLitres("ar", o.usedM3)}، أقل من المعتاد بـ${p}٪ (المعتاد ${thousandLitres("ar", o.baseM3)}). ما شاء الله، كفيتوا ووفيتوا 💧`
+          : `زاد الاستهلاك ${p}٪ عن المعتاد (${thousandLitres("ar", o.usedM3)}). يمكن فيه تسريب في الخطوط، عسى ما شر.`;
+    return `${hello}\nتقرير مزرعتكم للأسبوع المنتهي في ${d}:\n${line}\nكل قطرة نوفّرها تحافظ على ماي الطوي حلو.\nلا تنسون صورة العدّاد الأسبوع الياي. مشكورين.`;
   }
+  const hello = o.ownerName && !hasArabic(o.ownerName) ? `Hello ${o.ownerName} 🌴` : "Hello 🌴";
   const line =
     p === 0
-      ? `your farm used ${used} cubic metres, the same as usual (${base}).`
+      ? `you used ${thousandLitres("en", o.usedM3)}, about the same as usual.`
       : o.pct < 0
-        ? `your farm used ${used} cubic metres, ${p}% less than usual (${base}). Well done! 💧`
-        : `your farm used ${used} cubic metres, ${p}% more than usual (${base}). It may be worth checking the lines for leaks.`;
-  return `Hello, here is ${o.code}'s weekly report 💧\nWeek ending ${d}: ${line}\nPlease send next week's meter photo. Thank you!`;
+        ? `you used ${thousandLitres("en", o.usedM3)}, ${p}% less than usual (${thousandLitres("en", o.baseM3)}). Well done! 💧`
+        : `use was ${p}% above usual (${thousandLitres("en", o.usedM3)}). It may be worth checking the lines for a leak.`;
+  return `${hello}\nYour farm's report for the week ending ${d}: ${line}\nEvery drop saved keeps the well water sweet.\nPlease send next week's meter photo. Thank you!`;
 }
 
 /** During the 3-week starting period: show progress so the owner keeps sending photos. */

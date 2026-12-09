@@ -33,19 +33,28 @@
 - A large coastal mosque gives roughly **600 L/day** on average (estimate). A Liwa farmhouse gives about **23 L/day**.
 - That's why the League carries the impact and the device carries the proof.
 
-## Design (v0.2)
-**"The aquifer as a ledger": an almanac of water.**
-- **Cross-section:** Liwa dune sand, clay and aquifer, with a water table that rises when farms pump less.
-- **Pages:** editorial report pages (Newsreader + IBM Plex, including Arabic).
-- **Drawn elements:** a khoos-plait photo streak, a condensate jar with a moving wave (a drop falls while it's empty), and a young palm in a buried clay pot.
+## Design (v0.3): "The Farm Plan"
+Liwa from above, drawn like a surveyor's site plan. Rebuilt after the v0.2 "editorial almanac" look was judged generic.
 
-**Honest proof:**
-- The overview shows report farms and comparison farms side by side.
-- Readings without a photo are marked unverified.
-- Message previews are labelled "draft · not sent".
-- Readings with an extra digit or that go backwards are caught before a report reaches the owner.
+**Where the look comes from:**
+- **The plot shape:** Liwa resettlement farms (ENHG bulletins), a windbreak of Prosopis/Tamarix crowns, a grid of date palms and the well house (طوي).
+- **Saved water:** shown as wet soil spreading around the palms.
+- **Colours:** taken from the place: sabkha, dune sand, palm, windbreak. Water cyan is used only for water, and sarooj red only for "more than usual".
+- **Fonts:** Archivo (condensed map labels), Readex Pro (Arabic and Latin) and Handjet (meter odometer digits).
 
-**Public league link for owners:** `/l?f=<farm id>` is in Arabic, has no operator menu, no names and no readings, and says "your farm is 3rd of 12".
+**Design choices backed by research:**
+- **Feedback with approval:** a word and a drawn face, never a frown (Schultz et al. 2007 on the boomerang effect).
+- **Tangible units:** isotype tankers (1 tanker = 10,000 L) and thousands of litres instead of m³.
+- **League in tiers, not ranks:** no last place and no names.
+- **Proof against a comparison group:** a slope chart where the gap between report and comparison farms is the effect.
+- **Weekly report as an image:** an Arabic-first image card (1080×1350 PNG) plus a short caption, since pictures with words work best for older readers.
+- **Local wording:** تانكر, يحلة (the clay jar), and the reason that matters in Liwa: pumping less keeps the well water (ماي الطوي) from turning salty.
+
+**Screens:**
+- **Overview:** the site plan with a survey-zoom opening, dune contours, leader-line callouts and plots still to recruit.
+- **Farm sheet:** odometer → wet soil → tankers drive in → approval, then the WhatsApp card.
+- **League in tiers:** with a public Arabic link at `/l?f=<farm id>` that has no operator menu.
+- **AC water:** a yihlah jar filling up.
 
 ## What's in this MVP (v0.1)
 | Feature | Status |

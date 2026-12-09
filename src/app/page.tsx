@@ -2,154 +2,220 @@
 
 import Link from "next/link";
 import { m } from "motion/react";
-import { Jar, KhoosStreak, PotPalm, Sparkline, Strata } from "@/components/Art";
-import { CountUp } from "@/components/CountUp";
-import { Figure, SectionTitle } from "@/components/Shell";
-import { fmt, pct, photoStreak, summarise, weeklySeries } from "@/lib/calc";
+import { Contours, Jerrycans, Odometer, Plot, SlopeChart, TANKER_M3, TankerRow, Verdict, Yihlah } from "@/components/Plan";
+import { SheetHeading } from "@/components/Shell";
+import { pct, summarise } from "@/lib/calc";
 import { ease } from "@/lib/motion";
 import { useStore } from "@/lib/store";
 
-const OFFSHOOT_L_PER_DAY = 51.3; // Al-Humaid & Kassem 2005: gross need of one date-palm offshoot
+// Farm positions in the flat corridor between the dunes, along Liwa's arc (abstract, not real locations).
+const SPOTS = [
+  { x: 40, y: 60 },
+  { x: 62, y: 50 },
+  { x: 82, y: 62 },
+  { x: 30, y: 82 },
+  { x: 52, y: 82 },
+  { x: 72, y: 84 },
+];
+// empty plots still to recruit (target: 16–20 farms), placed where real farms never go
+const VACANT = [
+  { x: 64, y: 22 },
+  { x: 86, y: 30 },
+  { x: 90, y: 86 },
+  { x: 12, y: 84 },
+];
+
+function NorthArrow() {
+  return (
+    <svg viewBox="0 0 30 44" className="w-6 h-auto" aria-hidden>
+      <path d="M15 4 L23 30 L15 24 L7 30 Z" fill="#2A2420" />
+      <path d="M15 4 L15 24 L7 30 Z" fill="#EDE6D6" stroke="#2A2420" strokeWidth="1" />
+      <text x="15" y="42" textAnchor="middle" fontSize="10" fill="#2A2420" style={{ fontFamily: "var(--font-meter)" }}>
+        N
+      </text>
+    </svg>
+  );
+}
+
+/** Angled leader line from the plot corner to its label, ending in a dot on the plot. */
+function Leader() {
+  return (
+    <svg viewBox="0 0 28 18" className="w-7 h-[18px] shrink-0 -mt-2 rtl:-scale-x-100" aria-hidden>
+      <circle cx="3" cy="3" r="2.2" fill="#2A2420" />
+      <path d="M3 3 L16 15 H28" fill="none" stroke="#2A2420" strokeWidth="1.2" />
+    </svg>
+  );
+}
 
 export default function Overview() {
   const s = useStore();
   const rows = s.farms.map((f) => ({ f, sum: summarise(f, s.readings) }));
-  const avg = (g: "report" | "comparison") => {
-    const v = rows.filter((x) => x.f.group === g).map((x) => x.sum.last4wPct).filter((x): x is number => x !== undefined);
-    return v.length ? v.reduce((a, b) => a + b, 0) / v.length : undefined;
-  };
-  const r = avg("report");
-  const c = avg("comparison");
+  const withPct = (g: "report" | "comparison") =>
+    rows.filter((x) => x.f.group === g && x.sum.last4wPct !== undefined).map((x) => ({ id: x.f.id, pct: x.sum.last4wPct! }));
+  const report = withPct("report");
+  const comparison = withPct("comparison");
+  const avg = (xs: { pct: number }[]) => (xs.length ? xs.reduce((a, b) => a + b.pct, 0) / xs.length : undefined);
+  const r = avg(report);
+  const c = avg(comparison);
   const effect = r !== undefined && c !== undefined ? r - c : undefined;
-  const saved = rows.filter((x) => x.f.group === "report").reduce((a, x) => a + x.sum.savedM3, 0);
+  const savedM3 = Math.max(0, rows.filter((x) => x.f.group === "report").reduce((a, x) => a + x.sum.savedM3, 0));
   const litres = s.drops.reduce((a, d) => a + d.litres, 0);
-  const days = new Set(s.drops.map((d) => d.date)).size;
-  const offshootDays = litres / OFFSHOOT_L_PER_DAY;
+  const unverified = s.readings.filter((x) => !x.photo).length;
+  const toRecruit = Math.max(0, 16 - rows.length);
 
-  const headline =
-    effect === undefined
-      ? "No farm has finished its three-week starting period yet."
-      : effect < 0
-        ? `Farms getting weekly reports used ${Math.abs(Math.round(effect * 100))}% less groundwater than farms that didn’t.`
-        : `Farms getting weekly reports used ${Math.round(effect * 100)}% more groundwater than farms that didn’t.`;
+  const cartouche = (
+    <div className="bg-sabkha border border-ink/60 p-4 lg:max-w-[20rem]">
+      <p className="font-meter text-[16px] text-dune-ink">PLAN 01 · PILOT FARMS · LIWA</p>
+      <h1 id="plan-title" className="maplabel text-[30px] leading-[1.05] mt-1">
+        {effect === undefined ? "Waiting for the first full month of photos" : effect < 0 ? `Reports cut water use by ${Math.abs(Math.round(effect * 100))}%` : `No saving yet (${pct(effect)})`}
+      </h1>
+      <p className="text-[15px] text-ink/85 mt-2 leading-snug">
+        Each plot is a farm in the pilot, seen from above. Blue around the palms = water it pumped less than its own usual week. Hatched plots are comparison
+        farms: they send photos but get no reports.
+      </p>
+    </div>
+  );
 
   return (
-    <div className="space-y-12">
-      {/* lead story */}
-      <section className="grid gap-8 lg:grid-cols-[1.1fr_1fr] items-end">
-        <div>
-          <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-ink/75">Farm Water League · last 4 weeks</p>
-          <m.h1 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: ease.out }} className="font-serif text-[40px] sm:text-[52px] leading-[1.02] tracking-tight mt-3">
-            {headline}
-          </m.h1>
-          <p className="mt-4 text-[17px] text-ink/80 max-w-prose">
-            Each farm is compared with <em>its own</em> usual week, so big and small farms compete fairly. Comparison farms send meter photos but get no reports: the
-            difference between the groups is the effect of Dhafra Drops.
-          </p>
-        </div>
-        <figure>
-          <Strata savedPct={effect !== undefined ? -effect : 0} className="w-full h-auto" />
-          <figcaption className="mt-2 text-[13px] text-ink/75">Illustration: when farms pump less than usual, less is drawn from the aquifer below Liwa.</figcaption>
-        </figure>
-      </section>
+    <div className="space-y-14">
+      {/* SITE PLAN */}
+      <section aria-labelledby="plan-title" className="space-y-3">
+        <div className="lg:hidden">{cartouche}</div>
+        <div className="relative plan border border-ink/40 rounded-doc overflow-hidden aspect-[4/5] sm:aspect-[4/3] lg:aspect-[16/9]">
+          <Contours className="absolute inset-0 w-full h-full" />
+          <div className="hidden lg:block absolute top-4 start-4 z-10">{cartouche}</div>
 
-      <section>
-        <SectionTitle>Save a drop</SectionTitle>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 divide-y md:divide-y-0 divide-ink/10">
-          <Figure label="Farms in the pilot" note={`${rows.filter((x) => x.f.group === "report").length} with reports · ${rows.filter((x) => x.f.group === "comparison").length} comparison`}>
-            <CountUp to={s.farms.length} />
-          </Figure>
-          <Figure label="Meter photos in" note="one per farm per week">
-            <CountUp to={s.readings.length} />
-          </Figure>
-          <Figure label="Groundwater saved" note="report farms, vs their usual">
-            <CountUp to={Math.max(0, saved)} /> <span className="text-[20px] text-ink/75">m³</span>
-          </Figure>
-          <Figure label="Pilot effect" note="report minus comparison">
-            <span className={effect !== undefined && effect < 0 ? "text-saved" : ""}>{effect === undefined ? "—" : pct(effect)}</span>
-          </Figure>
-        </div>
-        {/* the honest comparison, side by side: season affects both groups, the gap is the effect */}
-        <div className="mt-6 grid sm:grid-cols-2 gap-6 rule pt-4">
-          {([["Farms getting reports", r], ["Comparison farms (photos only)", c]] as const).map(([label, v]) => (
-            <div key={label}>
-              <p className="text-[14px] text-ink/80 mb-2">
-                {label}: <span className="num">{v === undefined ? "—" : pct(v)}</span> vs their usual
+          {/* plots still to recruit */}
+          {rows.length > 0 && (
+            <div aria-hidden className="absolute inset-0 pointer-events-none">
+              {VACANT.slice(0, Math.min(4, toRecruit)).map((v, i) => (
+                <div key={i} className="absolute w-[16%] lg:w-[11%] -translate-x-1/2 -translate-y-1/2 opacity-60" style={{ left: `${v.x}%`, top: `${v.y}%` }}>
+                  <Plot kind="vacant" className="w-full h-auto" />
+                </div>
+              ))}
+              <p className="absolute font-meter text-[15px] text-ink/80" style={{ left: `${VACANT[0].x - 6}%`, top: `${VACANT[0].y - 12}%` }}>
+                {toRecruit} plots to recruit
               </p>
-              <div className="relative h-3 bg-ink/10 rounded-full overflow-hidden">
-                <m.div
-                  className={`absolute inset-y-0 start-0 ${v !== undefined && v < 0 ? "bg-water" : "bg-over"}`}
-                  style={{ width: `${Math.min(100, Math.abs(v ?? 0) * 400)}%`, originX: 0 }}
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.6, ease: ease.out }}
-                />
-              </div>
             </div>
-          ))}
-          <p className="sm:col-span-2 text-[14px] text-ink/75">
-            {s.readings.filter((x) => !x.photo).length} of {s.readings.length} readings have no photo yet and count as unverified.
+          )}
+
+          {/* pilot farms: position on a plain element, animation on an inner one (so transforms don't fight) */}
+          <ul>
+            {rows.map(({ f, sum }, i) => {
+              const spot = SPOTS[i % SPOTS.length];
+              const kind = f.group === "comparison" ? "comparison" : sum.last4wPct === undefined ? "starting" : "report";
+              const saved = -(sum.last4wPct ?? 0);
+              const weekly = sum.baselinePerWeek ?? 0;
+              return (
+                <li key={f.id} className="absolute w-[40%] sm:w-[28%] lg:w-[21%] max-w-[260px] -translate-x-1/2 -translate-y-1/2" style={{ left: `${spot.x}%`, top: `${spot.y}%` }}>
+                  <m.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.6 + i * 0.15, duration: 0.4, ease: ease.out }}>
+                    <Link href={`/farms/${f.id}`} className="group block">
+                      <span className="block shadow-[0_8px_16px_-10px_rgba(42,36,32,.5)] group-hover:-translate-y-0.5 transition-transform">
+                        <Plot saved={saved} kind={kind} palms={f.palmCount} delay={2 + i * 0.15} seed={i + 1} className="block w-full h-auto" decorative />
+                      </span>
+                      <span className="flex items-start gap-0.5 mt-1">
+                        <Leader />
+                        <span className="bg-sabkha/95 px-1.5 py-0.5 border border-ink/40">
+                          <span className="maplabel text-[16px] block leading-tight">
+                            {f.code}
+                            {f.demo && <span className="text-sarooj-text"> · demo</span>}
+                          </span>
+                          <span className="text-[13px] text-ink/85 block">
+                            {kind === "comparison"
+                              ? `comparison · ${sum.last4wPct !== undefined ? pct(sum.last4wPct) : "—"}`
+                              : kind === "starting"
+                                ? "starting period"
+                                : `${pct(sum.last4wPct!)} · ${((weekly * saved) / TANKER_M3).toFixed(1)} tanker/wk`}
+                          </span>
+                        </span>
+                      </span>
+                    </Link>
+                  </m.div>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* scale bar + north arrow, as a strip along the bottom edge */}
+          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 px-4 py-2 bg-sabkha/85 border-t border-ink/30" dir="ltr">
+            <div className="flex items-center gap-3">
+              <div className="flex">
+                {[0, 1, 2, 3].map((k) => (
+                  <span key={k} className={`h-2 w-6 border border-ink ${k % 2 ? "bg-sabkha" : "bg-ink"}`} />
+                ))}
+              </div>
+              <span className="font-meter text-[14px]">plots not to scale · 1 tanker = 10 m³</span>
+            </div>
+            <NorthArrow />
+          </div>
+          {!rows.length && <p className="absolute inset-0 grid place-items-center text-ink/80">No farms yet. Add one on sheet 02.</p>}
+        </div>
+      </section>
+
+      {/* THE PROOF */}
+      <section className="grid gap-10 lg:grid-cols-[1.25fr_1fr] items-center">
+        <div>
+          <SheetHeading n="01.1" ar="الدليل">
+            The proof
+          </SheetHeading>
+          <div className="bg-[#F6F1E6] border border-ink/25 p-4">
+            <SlopeChart report={report} comparison={comparison} />
+          </div>
+        </div>
+        <div className="space-y-4">
+          <p className="text-[20px] leading-relaxed">
+            Season and weather change every farm’s water use, so the pilot keeps <b>comparison farms</b> that send photos but get no reports. The gap between the
+            two lines is what the weekly reports did.
+          </p>
+          <p className="text-[15px] text-ink/85 border-s-2 border-dune ps-3">
+            Honest limits: {rows.length} farms show the direction, not statistical proof. {unverified} of {s.readings.length} readings have no photo yet (unverified). A
+            realistic target is about 4%: that is what letters comparing groundwater use achieved with 3,000+ irrigators in Colorado and Kansas.
           </p>
         </div>
       </section>
 
+      {/* SAVED, IN TANKERS */}
       <section>
-        <SectionTitle aside={<Link href="/farms" className="underline underline-offset-4">All farms →</Link>}>Farms this week</SectionTitle>
-        <table className="w-full text-[15px]">
-          <thead>
-            <tr className="text-[12px] uppercase tracking-[0.1em] text-ink/75">
-              <th className="text-start font-medium pb-2">Farm</th>
-              <th className="text-start font-medium pb-2 hidden sm:table-cell">Photos</th>
-              <th className="text-start font-medium pb-2">Weekly use</th>
-              <th className="text-end font-medium pb-2">vs usual</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(({ f, sum }) => (
-              <tr key={f.id} className="border-t border-ink/10">
-                <td className="py-3">
-                  <Link href={`/farms/${f.id}`} className="font-medium hover:text-aquifer">
-                    {f.code}
-                  </Link>
-                  <span className="block text-[13px] text-ink/75">{f.area}</span>
-                </td>
-                <td className="hidden sm:table-cell">
-                  <KhoosStreak weeks={photoStreak(f, s.readings)} />
-                </td>
-                <td>
-                  <Sparkline values={weeklySeries(f, s.readings)} base={sum.baselinePerWeek} className="w-28 h-8" />
-                </td>
-                <td className={`text-end num text-[18px] ${sum.last4wPct !== undefined && sum.last4wPct < 0 ? "text-saved" : sum.last4wPct ? "text-over" : "text-ink/75"}`}>
-                  {sum.last4wPct !== undefined ? pct(sum.last4wPct) : "starting"}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <SheetHeading n="01.2" ar="ما وفّرناه بالتانكرات">
+          Saved so far, in water tankers
+        </SheetHeading>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <p className="font-meter text-[64px] leading-none" dir="ltr">
+            {(savedM3 / TANKER_M3).toFixed(1)}
+          </p>
+          <TankerRow m3={savedM3} max={24} label={`${(savedM3 / TANKER_M3).toFixed(1)} tankers saved`} />
+          {r !== undefined && <Verdict pct={r} />}
+        </div>
+        <p className="mt-2 text-[14px] text-ink/85">{Math.round(savedM3)} m³ less pumped by report farms than their own usual weeks · 1 tanker = 10 m³ = 10,000 litres</p>
       </section>
 
-      <section className="grid gap-8 md:grid-cols-[auto_1fr] items-center">
-        <div className="flex items-end gap-2 mx-auto md:mx-0">
-          <Jar fill={Math.min(1, litres / 50)} waves={1} className="w-32 h-auto" />
-          <PotPalm stage={offshootDays >= 7 ? 2 : offshootDays >= 1 ? 1 : 0} className="w-24 h-auto" />
-        </div>
-        <div>
-          <SectionTitle aside={<Link href="/drops" className="underline underline-offset-4">Log litres →</Link>}>Catch a drop</SectionTitle>
-          <div className="grid grid-cols-3 gap-x-6">
-            <Figure label="Litres caught">
-              <CountUp to={litres} decimals={1} />
-            </Figure>
-            <Figure label="Days measured">
-              <CountUp to={days} />
-            </Figure>
-            <Figure label="Offshoot-days" note="51.3 L / young palm / day (Al-Humaid & Kassem, 2005)">
-              <CountUp to={offshootDays} decimals={1} />
-            </Figure>
+      {/* AC WATER: a full section only once there is real data */}
+      {litres > 0 ? (
+        <section className="grid gap-8 md:grid-cols-[auto_1fr] items-center border-t border-ink/25 pt-10">
+          <Yihlah fill={Math.min(1, litres / 40)} className="w-36 h-auto mx-auto" />
+          <div>
+            <SheetHeading n="01.3" ar="ماء المكيّفات">
+              Catch a drop
+            </SheetHeading>
+            <div className="flex flex-wrap items-end gap-6">
+              <span className="text-[44px]">
+                <Odometer value={litres} decimals={1} />
+              </span>
+              <span className="text-[16px] text-ink/85 pb-1">litres of AC water caught for young palms</span>
+            </div>
+            <div className="mt-3">
+              <Jerrycans litres={litres} />
+            </div>
           </div>
-          {litres === 0 && <p className="mt-2 text-ink/75">The jar is empty until you log a real bucket measurement. Start today: every day counts as proof.</p>}
-          {litres > 0 && <p className="mt-2 text-ink/75">That’s {fmt(offshootDays)} days of water for one young palm, from water that would have gone down the drain.</p>}
-        </div>
-      </section>
+        </section>
+      ) : (
+        <p className="border-t border-ink/25 pt-6 text-[16px] text-ink/85">
+          AC water: nothing logged yet.{" "}
+          <Link href="/drops" className="inline-flex items-center min-h-11 underline underline-offset-4 text-water-deep">
+            Log the first bucket test →
+          </Link>
+        </p>
+      )}
     </div>
   );
 }

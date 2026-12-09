@@ -3,7 +3,7 @@
   "short_name": "Dhafra Drops",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F3F1EA",
-  "theme_color": "#1F6F8B",
+  "background_color": "#EDE6D6",
+  "theme_color": "#4F5E32",
   "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }
