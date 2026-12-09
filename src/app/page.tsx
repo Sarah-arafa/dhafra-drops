@@ -2,220 +2,133 @@
 
 import Link from "next/link";
 import { m } from "motion/react";
-import { Contours, Jerrycans, Odometer, Plot, SlopeChart, TANKER_M3, TankerRow, Verdict, Yihlah } from "@/components/Plan";
-import { SheetHeading } from "@/components/Shell";
-import { pct, summarise } from "@/lib/calc";
+import { SaduBand, StepArt, WeekSeal } from "@/components/Motifs";
+import { TANKER_M3, Yihlah } from "@/components/Plan";
+import { ReportCard } from "@/components/ReportCard";
+import { summarise } from "@/lib/calc";
+import { useLang } from "@/lib/i18n";
 import { ease } from "@/lib/motion";
 import { useStore } from "@/lib/store";
 
-// Farm positions in the flat corridor between the dunes, along Liwa's arc (abstract, not real locations).
-const SPOTS = [
-  { x: 40, y: 60 },
-  { x: 62, y: 50 },
-  { x: 82, y: 62 },
-  { x: 30, y: 82 },
-  { x: 52, y: 82 },
-  { x: 72, y: 84 },
-];
-// empty plots still to recruit (target: 16–20 farms), placed where real farms never go
-const VACANT = [
-  { x: 64, y: 22 },
-  { x: 86, y: 30 },
-  { x: 90, y: 86 },
-  { x: 12, y: 84 },
-];
-
-function NorthArrow() {
-  return (
-    <svg viewBox="0 0 30 44" className="w-6 h-auto" aria-hidden>
-      <path d="M15 4 L23 30 L15 24 L7 30 Z" fill="#2A2420" />
-      <path d="M15 4 L15 24 L7 30 Z" fill="#EDE6D6" stroke="#2A2420" strokeWidth="1" />
-      <text x="15" y="42" textAnchor="middle" fontSize="10" fill="#2A2420" style={{ fontFamily: "var(--font-meter)" }}>
-        N
-      </text>
-    </svg>
-  );
-}
-
-/** Angled leader line from the plot corner to its label, ending in a dot on the plot. */
-function Leader() {
-  return (
-    <svg viewBox="0 0 28 18" className="w-7 h-[18px] shrink-0 -mt-2 rtl:-scale-x-100" aria-hidden>
-      <circle cx="3" cy="3" r="2.2" fill="#2A2420" />
-      <path d="M3 3 L16 15 H28" fill="none" stroke="#2A2420" strokeWidth="1.2" />
-    </svg>
-  );
-}
-
-export default function Overview() {
+export default function Story() {
+  const { t, lang } = useLang();
   const s = useStore();
-  const rows = s.farms.map((f) => ({ f, sum: summarise(f, s.readings) }));
-  const withPct = (g: "report" | "comparison") =>
-    rows.filter((x) => x.f.group === g && x.sum.last4wPct !== undefined).map((x) => ({ id: x.f.id, pct: x.sum.last4wPct! }));
-  const report = withPct("report");
-  const comparison = withPct("comparison");
-  const avg = (xs: { pct: number }[]) => (xs.length ? xs.reduce((a, b) => a + b.pct, 0) / xs.length : undefined);
-  const r = avg(report);
-  const c = avg(comparison);
-  const effect = r !== undefined && c !== undefined ? r - c : undefined;
-  const savedM3 = Math.max(0, rows.filter((x) => x.f.group === "report").reduce((a, x) => a + x.sum.savedM3, 0));
-  const litres = s.drops.reduce((a, d) => a + d.litres, 0);
-  const unverified = s.readings.filter((x) => !x.photo).length;
-  const toRecruit = Math.max(0, 16 - rows.length);
-
-  const cartouche = (
-    <div className="bg-sabkha border border-ink/60 p-4 lg:max-w-[20rem]">
-      <p className="font-meter text-[16px] text-dune-ink">PLAN 01 · PILOT FARMS · LIWA</p>
-      <h1 id="plan-title" className="maplabel text-[30px] leading-[1.05] mt-1">
-        {effect === undefined ? "Waiting for the first full month of photos" : effect < 0 ? `Reports cut water use by ${Math.abs(Math.round(effect * 100))}%` : `No saving yet (${pct(effect)})`}
-      </h1>
-      <p className="text-[15px] text-ink/85 mt-2 leading-snug">
-        Each plot is a farm in the pilot, seen from above. Blue around the palms = water it pumped less than its own usual week. Hatched plots are comparison
-        farms: they send photos but get no reports.
-      </p>
-    </div>
-  );
+  const report = s.farms.filter((f) => f.group === "report");
+  const savedM3 = Math.max(0, report.reduce((a, f) => a + summarise(f, s.readings).savedM3, 0));
+  const exampleOnly = s.farms.length > 0 && s.farms.every((f) => f.demo);
+  const litresAC = s.drops.reduce((a, d) => a + d.litres, 0);
+  // the example card: the first report farm that has a finished week
+  const ex = report.map((f) => ({ f, sum: summarise(f, s.readings) })).find((x) => x.sum.pctChange !== undefined && x.sum.baselinePerWeek && x.sum.latest);
+  const fmtNum = (n: number) => Math.round(n).toLocaleString("en-US");
 
   return (
-    <div className="space-y-14">
-      {/* SITE PLAN */}
-      <section aria-labelledby="plan-title" className="space-y-3">
-        <div className="lg:hidden">{cartouche}</div>
-        <div className="relative plan border border-ink/40 rounded-doc overflow-hidden aspect-[4/5] sm:aspect-[4/3] lg:aspect-[16/9]">
-          <Contours className="absolute inset-0 w-full h-full" />
-          <div className="hidden lg:block absolute top-4 start-4 z-10">{cartouche}</div>
-
-          {/* plots still to recruit */}
-          {rows.length > 0 && (
-            <div aria-hidden className="absolute inset-0 pointer-events-none">
-              {VACANT.slice(0, Math.min(4, toRecruit)).map((v, i) => (
-                <div key={i} className="absolute w-[16%] lg:w-[11%] -translate-x-1/2 -translate-y-1/2 opacity-60" style={{ left: `${v.x}%`, top: `${v.y}%` }}>
-                  <Plot kind="vacant" className="w-full h-auto" />
-                </div>
-              ))}
-              <p className="absolute font-meter text-[15px] text-ink/80" style={{ left: `${VACANT[0].x - 6}%`, top: `${VACANT[0].y - 12}%` }}>
-                {toRecruit} plots to recruit
-              </p>
-            </div>
-          )}
-
-          {/* pilot farms: position on a plain element, animation on an inner one (so transforms don't fight) */}
-          <ul>
-            {rows.map(({ f, sum }, i) => {
-              const spot = SPOTS[i % SPOTS.length];
-              const kind = f.group === "comparison" ? "comparison" : sum.last4wPct === undefined ? "starting" : "report";
-              const saved = -(sum.last4wPct ?? 0);
-              const weekly = sum.baselinePerWeek ?? 0;
-              return (
-                <li key={f.id} className="absolute w-[40%] sm:w-[28%] lg:w-[21%] max-w-[260px] -translate-x-1/2 -translate-y-1/2" style={{ left: `${spot.x}%`, top: `${spot.y}%` }}>
-                  <m.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.6 + i * 0.15, duration: 0.4, ease: ease.out }}>
-                    <Link href={`/farms/${f.id}`} className="group block">
-                      <span className="block shadow-[0_8px_16px_-10px_rgba(42,36,32,.5)] group-hover:-translate-y-0.5 transition-transform">
-                        <Plot saved={saved} kind={kind} palms={f.palmCount} delay={2 + i * 0.15} seed={i + 1} className="block w-full h-auto" decorative />
-                      </span>
-                      <span className="flex items-start gap-0.5 mt-1">
-                        <Leader />
-                        <span className="bg-sabkha/95 px-1.5 py-0.5 border border-ink/40">
-                          <span className="maplabel text-[16px] block leading-tight">
-                            {f.code}
-                            {f.demo && <span className="text-sarooj-text"> · demo</span>}
-                          </span>
-                          <span className="text-[13px] text-ink/85 block">
-                            {kind === "comparison"
-                              ? `comparison · ${sum.last4wPct !== undefined ? pct(sum.last4wPct) : "—"}`
-                              : kind === "starting"
-                                ? "starting period"
-                                : `${pct(sum.last4wPct!)} · ${((weekly * saved) / TANKER_M3).toFixed(1)} tanker/wk`}
-                          </span>
-                        </span>
-                      </span>
-                    </Link>
-                  </m.div>
-                </li>
-              );
-            })}
-          </ul>
-
-          {/* scale bar + north arrow, as a strip along the bottom edge */}
-          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 px-4 py-2 bg-sabkha/85 border-t border-ink/30" dir="ltr">
-            <div className="flex items-center gap-3">
-              <div className="flex">
-                {[0, 1, 2, 3].map((k) => (
-                  <span key={k} className={`h-2 w-6 border border-ink ${k % 2 ? "bg-sabkha" : "bg-ink"}`} />
-                ))}
-              </div>
-              <span className="font-meter text-[14px]">plots not to scale · 1 tanker = 10 m³</span>
-            </div>
-            <NorthArrow />
-          </div>
-          {!rows.length && <p className="absolute inset-0 grid place-items-center text-ink/80">No farms yet. Add one on sheet 02.</p>}
-        </div>
-      </section>
-
-      {/* THE PROOF */}
-      <section className="grid gap-10 lg:grid-cols-[1.25fr_1fr] items-center">
-        <div>
-          <SheetHeading n="01.1" ar="الدليل">
-            The proof
-          </SheetHeading>
-          <div className="bg-[#F6F1E6] border border-ink/25 p-4">
-            <SlopeChart report={report} comparison={comparison} />
-          </div>
-        </div>
-        <div className="space-y-4">
-          <p className="text-[20px] leading-relaxed">
-            Season and weather change every farm’s water use, so the pilot keeps <b>comparison farms</b> that send photos but get no reports. The gap between the
-            two lines is what the weekly reports did.
-          </p>
-          <p className="text-[15px] text-ink/85 border-s-2 border-dune ps-3">
-            Honest limits: {rows.length} farms show the direction, not statistical proof. {unverified} of {s.readings.length} readings have no photo yet (unverified). A
-            realistic target is about 4%: that is what letters comparing groundwater use achieved with 3,000+ irrigators in Colorado and Kansas.
-          </p>
-        </div>
-      </section>
-
-      {/* SAVED, IN TANKERS */}
-      <section>
-        <SheetHeading n="01.2" ar="ما وفّرناه بالتانكرات">
-          Saved so far, in water tankers
-        </SheetHeading>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <p className="font-meter text-[64px] leading-none" dir="ltr">
-            {(savedM3 / TANKER_M3).toFixed(1)}
-          </p>
-          <TankerRow m3={savedM3} max={24} label={`${(savedM3 / TANKER_M3).toFixed(1)} tankers saved`} />
-          {r !== undefined && <Verdict pct={r} />}
-        </div>
-        <p className="mt-2 text-[14px] text-ink/85">{Math.round(savedM3)} m³ less pumped by report farms than their own usual weeks · 1 tanker = 10 m³ = 10,000 litres</p>
-      </section>
-
-      {/* AC WATER: a full section only once there is real data */}
-      {litres > 0 ? (
-        <section className="grid gap-8 md:grid-cols-[auto_1fr] items-center border-t border-ink/25 pt-10">
-          <Yihlah fill={Math.min(1, litres / 40)} className="w-36 h-auto mx-auto" />
+    <>
+      {/* 1. what it is, who it's for, what to tap */}
+      <section className="bg-indigo text-cream">
+        <div className="mx-auto max-w-5xl px-5 pt-10 pb-14 grid gap-10 md:grid-cols-[1.25fr_1fr] items-center">
           <div>
-            <SheetHeading n="01.3" ar="ماء المكيّفات">
-              Catch a drop
-            </SheetHeading>
-            <div className="flex flex-wrap items-end gap-6">
-              <span className="text-[44px]">
-                <Odometer value={litres} decimals={1} />
-              </span>
-              <span className="text-[16px] text-ink/85 pb-1">litres of AC water caught for young palms</span>
+            <m.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: ease.out }} className="font-display text-[44px] sm:text-[58px] leading-[1.02]">
+              {t("headline")}
+            </m.h1>
+            <p className="mt-5 text-[19px] sm:text-[21px] leading-relaxed text-cream/90">{t("sub")}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/l?f=demo-farm-1&demo=1" className="press inline-flex items-center min-h-14 px-7 rounded-full bg-saffron text-indigo font-bold text-[18px]">
+                {t("seeExample")}
+              </Link>
+              <Link href="/how" className="press inline-flex items-center min-h-14 px-6 rounded-full border-2 border-cream/60 font-semibold text-[17px]">
+                {t("howWeKnow")}
+              </Link>
             </div>
-            <div className="mt-3">
-              <Jerrycans litres={litres} />
+          </div>
+          <div className="justify-self-center">
+            <WeekSeal litres={lang === "ar" ? "7 آلاف" : "7,000"} label={lang === "ar" ? "لتر وفّرتها مزرعة" : "litres saved"} size={260} />
+            <p className="text-center text-[15px] text-cream/80 mt-2">{t("example")}</p>
+          </div>
+        </div>
+        <SaduBand />
+      </section>
+
+      {/* 2. how it works in three pictures */}
+      <section className="mx-auto max-w-5xl px-5 py-14">
+        <h2 className="font-display text-[36px] text-indigo">{t("howTitle")}</h2>
+        <ol className="mt-6 grid gap-6 sm:grid-cols-3">
+          {(["step1", "step2", "step3"] as const).map((k, i) => (
+            <m.li key={k} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.35, ease: ease.out }} className="rounded-[18px] bg-mist p-5">
+              <div className="flex items-center gap-3">
+                <span className="grid place-items-center h-12 w-12 rounded-full bg-saffron font-display text-[26px] text-indigo">{i + 1}</span>
+              </div>
+              <div className="mt-3 px-4">
+                <StepArt n={(i + 1) as 1 | 2 | 3} />
+              </div>
+              <p className="mt-3 text-[19px] font-semibold leading-snug">{t(k)}</p>
+            </m.li>
+          ))}
+        </ol>
+        <p className="mt-8 text-[19px] leading-relaxed max-w-3xl border-s-4 border-turq ps-4">{t("why")}</p>
+      </section>
+
+      {/* 3. the actual card a farm receives */}
+      {ex && (
+        <section className="bg-mist">
+          <div className="mx-auto max-w-5xl px-5 py-14 grid gap-8 md:grid-cols-[auto_1fr] items-center">
+            <ReportCard code={ex.f.code} weekEnding={ex.sum.latest!.to} usedM3={ex.sum.latestPerWeek!} baseM3={ex.sum.baselinePerWeek!} pct={ex.sum.pctChange!} ownerName={ex.f.ownerName} />
+            <div>
+              <span className="inline-block rounded-full bg-madder text-white text-[14px] font-bold px-3 py-1">{t("example")}</span>
+              <h2 className="font-display text-[34px] text-indigo mt-3">{t("exampleCard")}</h2>
+              <p className="mt-3 text-[18px] leading-relaxed">
+                {lang === "ar"
+                  ? "رقم واحد كبير، كلمة تشجيع، والمقارنة مع أسبوع المزرعة المعتاد. بدون جداول ولا مصطلحات."
+                  : "One big number, a word of encouragement, and a comparison with the farm’s own normal week. No tables, no jargon."}
+              </p>
             </div>
           </div>
         </section>
-      ) : (
-        <p className="border-t border-ink/25 pt-6 text-[16px] text-ink/85">
-          AC water: nothing logged yet.{" "}
-          <Link href="/drops" className="inline-flex items-center min-h-11 underline underline-offset-4 text-water-deep">
-            Log the first bucket test →
-          </Link>
-        </p>
       )}
-    </div>
+
+      {/* 4. the running total, in things people can picture */}
+      <section className="mx-auto max-w-5xl px-5 py-14 grid gap-8 md:grid-cols-2 items-center">
+        <div>
+          <h2 className="font-display text-[34px] text-indigo">{t("soFar")}</h2>
+          <p className="font-display text-[72px] leading-none text-turq-text mt-3" dir="ltr">
+            {fmtNum(Math.round(savedM3 * 10) * 100)}
+          </p>
+          <p className="text-[20px] mt-1">
+            {t("litres")} · {t("aboutTankers")} <b>{Math.round(savedM3 / TANKER_M3)}</b> {t("tankers")}
+          </p>
+          {exampleOnly && <p className="mt-2 text-[15px] text-madder font-semibold">{t("exampleData")}</p>}
+        </div>
+        <div className="flex flex-wrap gap-2" aria-hidden>
+          {Array.from({ length: Math.max(1, Math.round(savedM3 / TANKER_M3)) }, (_, i) => (
+            <m.svg key={i} viewBox="0 0 76 34" className="h-12 w-auto" initial={{ x: -30, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.12, type: "spring", stiffness: 120, damping: 16 }}>
+              <path d="M10 5h40a8.5 8.5 0 0 1 0 17H10a8.5 8.5 0 0 1 0-17z" fill="#19B3B1" />
+              <path d="M60 9h7l6 7v7H60z" fill="#1B2559" />
+              <path d="M2 23h72" stroke="#1B2559" strokeWidth="2" />
+              {[12, 20, 66].map((cx) => (
+                <circle key={cx} cx={cx} cy="27" r="4" fill="#1B2559" />
+              ))}
+            </m.svg>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. second idea: AC water */}
+      <section className="bg-indigo text-cream">
+        <div className="mx-auto max-w-5xl px-5 py-14 grid gap-8 md:grid-cols-[auto_1fr] items-center">
+          <div className="bg-cream rounded-[18px] p-5 w-48 mx-auto">
+            <Yihlah fill={Math.min(1, litresAC / 40)} className="w-full h-auto" />
+          </div>
+          <div>
+            <h2 className="font-display text-[34px]">{t("acTitle")}</h2>
+            <p className="mt-3 text-[18px] leading-relaxed text-cream/90">{t("acText")}</p>
+            <p className="mt-4 text-[20px]">
+              <span className="font-display text-[44px] text-saffron" dir="ltr">
+                {litresAC.toLocaleString("en-US", { maximumFractionDigits: 1 })}
+              </span>{" "}
+              {t("acSoFar")}
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

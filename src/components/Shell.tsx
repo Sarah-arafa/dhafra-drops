@@ -3,131 +3,143 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LangProvider, useLang } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
 
-const SHEETS = [
-  { href: "/", n: "01", label: "Overview", ar: "نظرة عامة" },
-  { href: "/farms", n: "02", label: "Farms", ar: "المزارع" },
-  { href: "/league", n: "03", label: "League", ar: "الدوري" },
-  { href: "/drops", n: "04", label: "AC water", ar: "ماء المكيّفات" },
-  { href: "/tips", n: "05", label: "Tips", ar: "نصائح" },
+const TEAM = [
+  { href: "/team", label: "Overview" },
+  { href: "/farms", label: "Farms" },
+  { href: "/league", label: "League" },
+  { href: "/drops", label: "AC water" },
+  { href: "/tips", label: "Worker tips" },
 ];
+const isTeam = (p: string) => TEAM.some((t) => (t.href === "/team" ? p.startsWith("/team") : p.startsWith(t.href)));
 
-function isoWeek(d = new Date()) {
-  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
-  return Math.ceil(((t.getTime() - Date.UTC(t.getUTCFullYear(), 0, 1)) / 86400000 + 1) / 7);
-}
-
-function Mark() {
+export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <svg viewBox="0 0 40 30" className="w-10 h-auto" aria-hidden>
-      <rect x="2" y="2" width="36" height="26" fill="none" stroke="#6E7A45" strokeWidth="4" />
-      {[8, 14, 20, 26, 32].map((x) => (
-        <g key={x}>
-          <circle cx={x} cy="8" r="1.9" fill="#4F5E32" />
-          <circle cx={x} cy="22" r="1.9" fill="#4F5E32" />
-        </g>
-      ))}
-      <rect x="7" y="12" width="26" height="6" fill="#2F8FA3" />
-    </svg>
+    <span className="flex items-center gap-2.5">
+      <svg viewBox="0 0 64 64" className="w-10 h-10 shrink-0" aria-hidden>
+        <rect width="64" height="64" rx="14" fill={light ? "#FFF4DC" : "#1B2559"} />
+        <path d="M32 10C25 21 19 28 19 36a13 13 0 0 0 26 0c0-8-6-15-13-26z" fill="#19B3B1" />
+        <path d="M26 38a6 6 0 0 0 6 6" stroke={light ? "#1B2559" : "#FFF4DC"} strokeWidth="3" fill="none" strokeLinecap="round" />
+      </svg>
+      <span className="leading-none">
+        <span className={`block font-display text-[24px] ${light ? "text-cream" : "text-indigo"}`}>Dhafra Drops</span>
+        <span className={`block font-display text-[18px] mt-0.5 ${light ? "text-cream/90" : "text-indigo/90"}`} lang="ar">
+          قطرات الظفرة
+        </span>
+      </span>
+    </span>
   );
 }
 
-export function Shell({ children }: { children: React.ReactNode }) {
-  const path = usePathname();
-  const s = useStore();
-  const hasDemo = s.farms.some((f) => f.demo);
-  const [week, setWeek] = useState("");
-  const [ready, setReady] = useState(false); // data lives in this browser: don't flash seed data before it loads
-  useEffect(() => {
-    setWeek(String(isoWeek()).padStart(2, "0"));
-    setReady(true);
-  }, []);
-
-  // /l is the public league link shared with farm owners: no operator chrome at all
-  if (path.startsWith("/l")) return <main className="min-h-dvh plan">{ready ? children : null}</main>;
-
-  const current = SHEETS.find((x) => (x.href === "/" ? path === "/" : path.startsWith(x.href))) ?? SHEETS[0];
-
+function LangToggle() {
+  const { lang, setLang } = useLang();
   return (
-    <div className="min-h-dvh flex flex-col">
-      <header className="mx-auto w-full max-w-6xl px-5 pt-5">
-        <div className="flex flex-wrap items-stretch justify-between gap-4">
-          <Link href="/" className="flex items-center gap-3">
-            <Mark />
-            <span className="leading-none">
-              <span className="block maplabel text-[28px] tracking-tight">Dhafra Drops</span>
-              <span className="block text-[17px] font-medium mt-1" lang="ar" dir="rtl">
-                قطرات الظفرة
-              </span>
-            </span>
+    <button onClick={() => setLang(lang === "en" ? "ar" : "en")} className="press min-h-11 px-4 rounded-full border-2 border-cream/60 text-cream font-semibold" aria-label={lang === "en" ? "التبديل إلى العربية" : "Switch to English"}>
+      {lang === "en" ? "عربي" : "English"}
+    </button>
+  );
+}
+
+function PublicShell({ children, ready }: { children: React.ReactNode; ready: boolean }) {
+  const { lang, t } = useLang();
+  return (
+    <div dir={lang === "ar" ? "rtl" : "ltr"} lang={lang} className="min-h-dvh flex flex-col">
+      <header className="bg-indigo">
+        <div className="mx-auto max-w-5xl px-5 py-4 flex items-center justify-between gap-4">
+          <Link href="/">
+            <Logo light />
           </Link>
-          {/* drawing title block */}
-          <dl className="grid grid-cols-2 sm:grid-cols-3 border border-ink/70 text-[13px] leading-tight self-start" dir="ltr">
-            {[
-              ["Sheet", `${current.n} / 05`],
-              ["Area", "Al Dhafra"],
-              ["Week", week || "—"],
-            ].map(([k, v]) => (
-              <div key={k} className={`px-3 py-1.5 border-e border-ink/30 last:border-e-0 ${k === "Area" ? "hidden sm:block" : ""}`}>
-                <dt className="maplabel text-ink/75 text-[12px]">{k}</dt>
-                <dd className="font-meter text-[18px]">{v}</dd>
-              </div>
-            ))}
-          </dl>
+          <LangToggle />
         </div>
-        <nav className="mt-4 flex gap-1 overflow-x-auto border-b border-ink/25 [mask-image:linear-gradient(90deg,#000_88%,transparent)] sm:[mask-image:none]" aria-label="Sheets">
-          {SHEETS.map((x) => {
-            const on = x === current;
-            return (
-              <Link
-                key={x.href}
-                href={x.href}
-                aria-current={on ? "page" : undefined}
-                className={`group relative flex items-baseline gap-2 whitespace-nowrap min-h-11 px-3 pt-2.5 pb-2 -mb-px border border-b-0 rounded-t-[3px] ${on ? "bg-[#F6F1E6] border-ink/25 text-ink" : "border-transparent text-ink/75 hover:text-ink"}`}
-              >
-                <span className="font-meter text-[15px] text-dune-ink">{x.n}</span>
-                <span className="maplabel text-[17px]">{x.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-        {hasDemo && (
-          <p className="mt-2 text-[14px] text-ink/80 flex items-center gap-2">
-            <span className="maplabel text-[12px] text-sabkha bg-sarooj-text px-1.5 py-0.5 rounded-doc">DEMO</span>
-            Farm 01 and Farm 02 are made-up examples. Remove them on sheet 02 before collecting real proof.
-          </p>
-        )}
       </header>
-      <main className="flex-1 mx-auto w-full max-w-6xl px-5 py-7">{ready ? children : <div className="min-h-[70vh]" />}</main>
-      <footer className="mx-auto w-full max-w-6xl px-5 pb-8 flex justify-between text-[13px] text-ink/75 border-t border-ink/20 pt-3">
-        <span>Save a drop, catch a drop · <span lang="ar">وفّر الماي، يدوم الطوي</span></span>
-        <span className="font-meter text-[15px]">v0.3</span>
+      <main className="flex-1">{ready ? children : <div className="min-h-[70vh]" />}</main>
+      <footer className="bg-indigo-deep text-cream/85">
+        <div className="mx-auto max-w-5xl px-5 py-6 flex flex-wrap items-center justify-between gap-3 text-[15px]">
+          <span>{t("name")} · {lang === "ar" ? "الظفرة، أبوظبي" : "Al Dhafra, Abu Dhabi"}</span>
+          <Link href="/team" className="inline-flex items-center min-h-11 underline underline-offset-4">
+            {t("team")} {lang === "ar" ? "←" : "→"}
+          </Link>
+        </div>
       </footer>
     </div>
   );
 }
 
-export function Btn({ variant = "primary", className = "", ...p }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "quiet" }) {
-  const style = variant === "primary" ? "bg-palm text-sabkha hover:bg-[#435029]" : "border border-ink/40 text-ink hover:bg-ink/5";
-  return <button {...p} className={`press inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-doc font-medium disabled:opacity-40 disabled:pointer-events-none ${style} ${className}`} />;
+function TeamShell({ children, ready }: { children: React.ReactNode; ready: boolean }) {
+  const path = usePathname();
+  const s = useStore();
+  const hasDemo = s.farms.some((f) => f.demo);
+  return (
+    <div className="min-h-dvh flex flex-col bg-white">
+      <header className="bg-indigo text-cream">
+        <div className="mx-auto max-w-6xl px-5 pt-4 flex flex-wrap items-center justify-between gap-3">
+          <Link href="/team" className="flex items-center gap-3">
+            <Logo light />
+            <span className="rounded-full bg-saffron text-indigo text-[13px] font-bold px-2.5 py-1">TEAM</span>
+          </Link>
+          <Link href="/" className="inline-flex items-center min-h-11 text-[15px] underline underline-offset-4">
+            ← Public page
+          </Link>
+        </div>
+        <nav className="mx-auto max-w-6xl px-5 mt-3 flex gap-1 overflow-x-auto" aria-label="Team">
+          {TEAM.map((x) => {
+            const on = x.href === "/team" ? path === "/team" : path.startsWith(x.href);
+            return (
+              <Link
+                key={x.href}
+                href={x.href}
+                aria-current={on ? "page" : undefined}
+                className={`whitespace-nowrap inline-flex items-center min-h-12 px-4 rounded-t-[8px] font-semibold ${on ? "bg-white text-indigo" : "text-cream/85 hover:text-cream"}`}
+              >
+                {x.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </header>
+      {hasDemo && (
+        <p className="mx-auto max-w-6xl w-full px-5 pt-3 text-[15px] text-ink/85 flex items-center gap-2">
+          <span className="rounded-full bg-madder text-white text-[12px] font-bold px-2 py-0.5">EXAMPLE DATA</span>
+          Farm 01 and Farm 02 are made up. Remove them in Farms before collecting real proof.
+        </p>
+      )}
+      <main className="flex-1 mx-auto w-full max-w-6xl px-5 py-7">{ready ? children : <div className="min-h-[70vh]" />}</main>
+    </div>
+  );
 }
 
-/** Sheet heading: a plan-style label with a north-arrow tick instead of a generic H2. */
-export function SheetHeading({ n, children, aside, ar }: { n?: string; children: React.ReactNode; aside?: React.ReactNode; ar?: string }) {
+export function Shell({ children }: { children: React.ReactNode }) {
+  const path = usePathname();
+  const [ready, setReady] = useState(false); // data lives in this browser: don't flash seed data before it loads
+  useEffect(() => setReady(true), []);
+  if (isTeam(path)) return <TeamShell ready={ready}>{children}</TeamShell>;
   return (
-    <div className="flex items-end justify-between gap-4 mb-4">
+    <LangProvider>
+      <PublicShell ready={ready}>{children}</PublicShell>
+    </LangProvider>
+  );
+}
+
+export function Btn({ variant = "primary", className = "", ...p }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "quiet" }) {
+  const style = variant === "primary" ? "bg-indigo text-cream hover:bg-indigo-soft" : "border-2 border-indigo/30 text-indigo hover:bg-mist";
+  return <button {...p} className={`press inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-full font-semibold disabled:opacity-40 disabled:pointer-events-none ${style} ${className}`} />;
+}
+
+/** Section heading in the team console. */
+export function SheetHeading({ children, aside, ar }: { n?: string; children: React.ReactNode; aside?: React.ReactNode; ar?: string }) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-4 mb-4">
       <h2 className="flex items-baseline gap-3">
-        {n && <span className="font-meter text-[18px] text-dune-ink">{n}</span>}
-        <span className="maplabel text-[26px] leading-none">{children}</span>
+        <span className="font-display text-[30px] leading-none text-indigo">{children}</span>
         {ar && (
-          <span className="text-[17px] text-ink/80" lang="ar">
+          <span className="font-display text-[22px] text-indigo/80" lang="ar">
             {ar}
           </span>
         )}
       </h2>
-      {aside && <div className="text-[14px] text-ink/80">{aside}</div>}
+      {aside && <div className="text-[15px] text-ink/85">{aside}</div>}
     </div>
   );
 }

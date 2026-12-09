@@ -33,35 +33,30 @@
 - A large coastal mosque gives roughly **600 L/day** on average (estimate). A Liwa farmhouse gives about **23 L/day**.
 - That's why the League carries the impact and the device carries the proof.
 
-## Design (v0.3): "The Farm Plan"
-Liwa from above, drawn like a surveyor's site plan. Rebuilt after the v0.2 "editorial almanac" look was judged generic.
+## Design (v0.4): clear first, then beautiful
+Rebuilt after user feedback: "I don't understand anything that's happening."
 
-**Where the look comes from:**
-- **The plot shape:** Liwa resettlement farms (ENHG bulletins), a windbreak of Prosopis/Tamarix crowns, a grid of date palms and the well house (طوي).
-- **Saved water:** shown as wet soil spreading around the palms.
-- **Colours:** taken from the place: sabkha, dune sand, palm, windbreak. Water cyan is used only for water, and sarooj red only for "more than usual".
-- **Fonts:** Archivo (condensed map labels), Readex Pro (Arabic and Latin) and Handjet (meter odometer digits).
+**Structure:** anyone who opens the site understands it in seconds, without explanation.
 
-**Design choices backed by research:**
-- **Feedback with approval:** a word and a drawn face, never a frown (Schultz et al. 2007 on the boomerang effect).
-- **Tangible units:** isotype tankers (1 tanker = 10,000 L) and thousands of litres instead of m³.
-- **League in tiers, not ranks:** no last place and no names.
-- **Proof against a comparison group:** a slope chart where the gap between report and comparison farms is the effect.
-- **Weekly report as an image:** an Arabic-first image card (1080×1350 PNG) plus a short caption, since pictures with words work best for older readers.
-- **Local wording:** تانكر, يحلة (the clay jar), and the reason that matters in Liwa: pumping less keeps the well water (ماي الطوي) from turning salty.
+| Page | Who it's for | What it shows |
+|---|---|---|
+| `/` | Judges and visitors | What it is (date farms saving water), 3 steps in pictures, the actual weekly card, and the saved total in tankers |
+| `/l?f=<farm>` | Farm owners (opened from WhatsApp) | Their own card first, then how farms are doing, in groups, with no names |
+| `/how` | Judges | Why we can say the reports (not the weather) cut water use, in plain words, with honest limits |
+| `/team` … | The operator | A weekly to-do (farms that owe a photo, cards ready to send), farms, league, AC water, tips |
 
-**Screens:**
-- **Overview:** the site plan with a survey-zoom opening, dune contours, leader-line callouts and plots still to recruit.
-- **Farm sheet:** odometer → wet soil → tankers drive in → approval, then the WhatsApp card.
-- **League in tiers:** with a public Arabic link at `/l?f=<farm id>` that has no operator menu.
-- **AC water:** a yihlah jar filling up.
+**Look ("Majlis Stamp", sibling of Dhafra Pass):**
+- **Colours:** night indigo, saffron for the number, turquoise for water saved, madder for "more than usual", and Al Sadu bands.
+- **The card:** the weekly card is a wax "week seal".
+- **Fonts:** Rakkas and Alexandria (Arabic + Latin).
+- **What's gone:** no beige, no grid paper, no survey jargon.
 
 ## What's in this MVP (v0.1)
 | Feature | Status |
 |---|---|
 | Farm sign-up with consent, worker language, pilot group | ✅ |
 | Weekly meter readings (+ photo) → baseline → % change | ✅ |
-| Ready-to-send owner messages (EN + AR) + worker tip (EN, AR; Urdu/Hindi drafts) → WhatsApp | ✅ |
+| Ready-to-send owner messages (EN + AR) + worker tip (EN, AR; Urdu draft) → WhatsApp | ✅ |
 | Anonymous league ranked by % saved (EN/AR) | ✅ |
 | Bonus actions with photo evidence and approval → points | ✅ |
 | Monthly palm-health photos | ✅ |

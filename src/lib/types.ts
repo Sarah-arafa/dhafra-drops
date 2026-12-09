@@ -1,6 +1,6 @@
 // Data model for Dhafra Drops. Mirrors the planned Supabase tables.
 
-export type Language = "en" | "ar" | "ur" | "hi" | "ml" | "bn";
+export type Language = "en" | "ar" | "ur" | "ml" | "bn";
 
 export interface Farm {
   id: string;

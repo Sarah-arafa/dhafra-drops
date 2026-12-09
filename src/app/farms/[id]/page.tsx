@@ -94,7 +94,7 @@ export default function FarmPage({ params }: { params: Promise<{ id: string }> }
   const streak = photoStreak(farm, s.readings);
   const statement = msg
     ? `Used ${Math.round(msg.usedM3)} m³ in the week to ${msg.weekEnding}: ${msg.pct < 0 ? `${Math.abs(Math.round(msg.pct * 100))}% less than` : msg.pct > 0 ? `${Math.round(msg.pct * 100)}% more than` : "the same as"} its usual ${Math.round(msg.baseM3)} m³.`
-    : `Starting period: week ${Math.max(weeksIn, 1)} of ${farm.baselineWeeks}. The first comparison comes after ${farm.baselineWeeks} weeks of meter photos.`;
+    : `First 3 weeks: week ${Math.max(weeksIn, 1)} of ${farm.baselineWeeks}. The first comparison comes after ${farm.baselineWeeks} weeks of meter photos.`;
 
   return (
     <div className="space-y-14">
@@ -109,7 +109,7 @@ export default function FarmPage({ params }: { params: Promise<{ id: string }> }
         </div>
         <div>
           <p className="font-meter text-[16px] text-dune-ink">
-            FARM SHEET · {farm.group === "report" ? "GETS WEEKLY REPORTS" : "COMPARISON FARM"}
+            {farm.group === "report" ? "Gets weekly cards" : "No cards (comparison farm)"}
             {farm.demo && <span className="ms-2 maplabel text-[12px] text-sabkha bg-sarooj-text px-1.5 py-0.5 rounded-doc">DEMO</span>}
           </p>
           <h1 className="maplabel text-[56px] leading-none mt-2">{farm.code}</h1>
@@ -153,7 +153,7 @@ export default function FarmPage({ params }: { params: Promise<{ id: string }> }
       {msg && (
         <section>
           <SheetHeading n="02.1" ar="بالصهاريج">
-            Last week, in water tankers
+            Last week, in water tankers (1 tanker = 10,000 litres)
           </SheetHeading>
           <div className="grid grid-cols-[7rem_1fr] gap-y-4 items-center">
             <span className="maplabel text-[17px] text-ink/80">Usual</span>
@@ -203,13 +203,13 @@ export default function FarmPage({ params }: { params: Promise<{ id: string }> }
               </div>
             );
           })()}
-          <p className="mt-2 text-[14px] text-ink/80">Grey = starting period (sets the usual week) · blue = below usual · hatched red = above usual · m³ per week.</p>
+          <p className="mt-2 text-[14px] text-ink/80">Grey = first 3 weeks (sets the farm’s normal week) · turquoise = less than normal · hatched red = more than normal · thousands of litres per week.</p>
         </section>
       )}
 
       {/* messages */}
       {farm.group === "report" && (
-        <section>
+        <section id="messages" className="scroll-mt-6">
           <SheetHeading
             n="02.3"
             ar="رسائل هذا الأسبوع"
@@ -221,7 +221,7 @@ export default function FarmPage({ params }: { params: Promise<{ id: string }> }
               )
             }
           >
-            This week’s messages
+            This week’s card and messages
           </SheetHeading>
           <div className="grid gap-10 lg:grid-cols-[auto_1fr]">
             {msg && <ReportCard code={farm.code} weekEnding={msg.weekEnding} usedM3={msg.usedM3} baseM3={msg.baseM3} pct={msg.pct} meter={last?.readingM3} ownerName={farm.ownerName} />}
@@ -249,7 +249,7 @@ export default function FarmPage({ params }: { params: Promise<{ id: string }> }
       )}
 
       {/* readings */}
-      <section>
+      <section id="readings" className="scroll-mt-6">
         <SheetHeading n="02.4" ar="قراءات العدّاد" aside={`${readings.length} photos`}>
           Meter readings
         </SheetHeading>
@@ -314,7 +314,7 @@ export default function FarmPage({ params }: { params: Promise<{ id: string }> }
                 <tr key={r.id} className="border-b border-ink/15">
                   <td className="py-2 font-meter text-[17px]">
                     {r.date}
-                    {i?.inBaseline && <span className="ms-2 font-sans text-[12px] text-ink/75">starting period</span>}
+                    {i?.inBaseline && <span className="ms-2 font-sans text-[12px] text-ink/75">first 3 weeks</span>}
                   </td>
                   <td className="text-end font-meter text-[17px]">{fmt(r.readingM3, 1)}</td>
                   <td className="text-end font-meter text-[17px]">{i ? `${fmt(i.m3, 0)} m³ / ${i.days} d` : "—"}</td>
@@ -325,7 +325,7 @@ export default function FarmPage({ params }: { params: Promise<{ id: string }> }
                         view
                       </a>
                     ) : (
-                      <span className="text-sarooj-text text-[13px]">unverified</span>
+                      <span className="text-sarooj-text text-[13px]">no photo yet</span>
                     )}
                   </td>
                   <td className="text-end">
@@ -347,7 +347,7 @@ export default function FarmPage({ params }: { params: Promise<{ id: string }> }
       <div className="grid gap-12 md:grid-cols-2">
         <section>
           <SheetHeading n="02.5" ar="أعمال إضافية">
-            Bonus actions
+            Extra good actions
           </SheetHeading>
           <ul className="divide-y divide-ink/15 mb-5 border-y border-ink/15">
             {myBonus.map((b) => (

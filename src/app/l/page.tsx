@@ -1,56 +1,104 @@
 "use client";
 
 import { Suspense } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { m } from "motion/react";
 import { LeagueTiers } from "@/components/LeagueTiers";
-import { TIER_TEXT, tierFor } from "@/components/Plan";
-import { summarise } from "@/lib/calc";
-import { useStore } from "@/lib/store";
+import { ReportCard } from "@/components/ReportCard";
+import { daysBetween, summarise } from "@/lib/calc";
+import { useLang } from "@/lib/i18n";
+import { today, useStore } from "@/lib/store";
+import { farmName } from "@/lib/tips";
 
-// PUBLIC league link for farm owners: Arabic, no operator menu, no names, no readings.
-// ?f=<farm id> highlights the owner's own plot. Demo farms are hidden unless ?demo=1.
+// "My farm": the page a farm owner opens from the WhatsApp card. Their own week first,
+// then how farms are doing (anonymous, in groups). No names, no meter numbers of others.
+// ?f=<farm id> picks the farm. Example farms only show with ?demo=1.
 
-function League() {
+function MyFarm() {
+  const { t, lang } = useLang();
   const s = useStore();
   const q = useSearchParams();
-  const mine = q.get("f");
+  const id = q.get("f");
   const showDemo = q.get("demo") === "1";
-  const rows = s.farms
+  const farm = s.farms.find((f) => f.id === id && (showDemo || !f.demo));
+  const league = s.farms
     .filter((f) => f.leagueOptIn && f.group === "report" && (showDemo || !f.demo))
     .map((f) => ({ f, pct: summarise(f, s.readings).last4wPct }))
     .filter((r): r is { f: typeof r.f; pct: number } => r.pct !== undefined);
-  const me = rows.find((r) => r.f.id === mine);
+
+  if (!farm)
+    return (
+      <div className="mx-auto max-w-3xl px-5 py-14 space-y-4">
+        <h1 className="font-display text-[36px] text-indigo">{t("myFarm")}</h1>
+        <p className="text-[19px]">{lang === "ar" ? "افتح الرابط الذي وصلك على واتساب لترى مزرعتك." : "Open the link you received on WhatsApp to see your farm."}</p>
+        <Link href="/" className="underline text-turq-text">{t("back")}</Link>
+      </div>
+    );
+
+  const sum = summarise(farm, s.readings);
+  const photos = s.readings.filter((r) => r.farmId === farm.id).sort((a, b) => a.date.localeCompare(b.date));
+  const weeksIn = photos.length ? Math.min(farm.baselineWeeks, Math.floor(daysBetween(photos[0].date, today()) / 7) + 1) : 0;
+  const ready = sum.pctChange !== undefined && sum.baselinePerWeek && sum.latest;
 
   return (
-    <div dir="rtl" lang="ar" className="mx-auto max-w-4xl px-5 py-8 space-y-6">
-      <header className="flex items-end justify-between gap-4 border-b border-ink/40 pb-4">
-        <div>
-          <p className="text-[16px] text-ink/80">قطرات الظفرة · الظفرة</p>
-          <h1 className="text-[36px] font-semibold leading-tight">دوري مياه المزارع</h1>
-        </div>
+    <div className="mx-auto max-w-4xl px-5 py-10 space-y-12">
+      <header>
+        {farm.demo && <span className="inline-block rounded-full bg-madder text-white text-[14px] font-bold px-3 py-1 mb-3">{t("example")}</span>}
+        <h1 className="font-display text-[40px] text-indigo leading-tight">{t("myFarm")}</h1>
+        <p className="text-[18px] text-ink/85">{farmName(lang, farm.code)}</p>
       </header>
-      {me && (
-        <p className="text-[24px] leading-snug">
-          مزرعتك في مستوى <b className={tierFor(me.pct) === "great" || tierFor(me.pct) === "good" ? "text-palm" : ""}>«{TIER_TEXT[tierFor(me.pct)].ar}»</b>
-          {me.pct < 0 && (
-            <>
-              {" "}
-              ووفّرت <span className="font-meter text-[30px]">{Math.round(-me.pct * 100)}٪</span> من المعتاد
-            </>
-          )}
-        </p>
+
+      {ready ? (
+        <section className="grid gap-8 md:grid-cols-[auto_1fr] items-center">
+          <ReportCard code={farm.code} weekEnding={sum.latest!.to} usedM3={sum.latestPerWeek!} baseM3={sum.baselinePerWeek!} pct={sum.pctChange!} ownerName={farm.ownerName} shareLabel={lang === "ar" ? "شارك أو احفظ البطاقة" : "Share or save the card"} />
+          <p className="text-[20px] leading-relaxed">
+            {lang === "ar"
+              ? "هذه بطاقة أسبوعكم. نقارن استهلاك مزرعتكم بأسبوعها المعتاد فقط، وليس بالمزارع الثانية."
+              : "This is your weekly card. We only compare your farm with its own normal week, not with other farms."}
+          </p>
+        </section>
+      ) : (
+        <section className="rounded-[18px] bg-mist p-6 space-y-4">
+          <h2 className="font-display text-[28px] text-indigo">{t("learning")}</h2>
+          <div className="flex gap-2" aria-label={`${weeksIn} / ${farm.baselineWeeks}`}>
+            {Array.from({ length: farm.baselineWeeks }, (_, i) => (
+              <m.span key={i} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: i * 0.1 }} className={`h-4 flex-1 rounded-full origin-left ${i < weeksIn ? "bg-turq" : "bg-ink/15"}`} />
+            ))}
+          </div>
+          <p className="text-[19px]">
+            <b dir="ltr">{weeksIn}</b> {t("photosOf")} <b dir="ltr">{farm.baselineWeeks}</b>. {t("firstReport")}
+          </p>
+        </section>
       )}
-      <p className="text-[18px] text-ink/85 leading-relaxed">نرتّب المزارع حسب توفيرها مقارنة بمعتادها في آخر 4 أسابيع. ما نعرض أسماء ولا قراءات عدّادات.</p>
-      {rows.length ? <LeagueTiers rows={rows} lang="ar" mine={mine} /> : <p className="text-[18px] text-ink/80">لم تُكمل أي مزرعة فترة البداية (3 أسابيع) بعد. نراكم قريباً 🌴</p>}
-      <p className="text-[15px] text-ink/85">يُحدَّث كل أسبوع · وفّر الماي، يدوم الطوي 🌴</p>
+
+      <section className="space-y-4">
+        <h2 className="font-display text-[32px] text-indigo">{t("leagueTitle")}</h2>
+        <p className="text-[18px] text-ink/85">{t("leagueSub")}</p>
+        {league.length >= 3 ? (
+          <LeagueTiers rows={league} lang={lang} mine={farm.id} />
+        ) : (
+          <div className="rounded-[18px] border-2 border-dashed border-indigo/30 p-6">
+            <p className="text-[19px] font-semibold">{t("leagueOpens")}</p>
+            <div className="mt-3 flex gap-2">
+              {[0, 1, 2].map((i) => (
+                <span key={i} className={`h-10 w-14 rounded-[8px] ${i < league.length ? "bg-turq" : "border-2 border-dashed border-indigo/30"}`} />
+              ))}
+            </div>
+            <p className="mt-2 text-[16px] text-ink/85" dir="ltr">
+              {league.length} / 3
+            </p>
+          </div>
+        )}
+      </section>
     </div>
   );
 }
 
-export default function PublicLeague() {
+export default function Page() {
   return (
     <Suspense>
-      <League />
+      <MyFarm />
     </Suspense>
   );
 }

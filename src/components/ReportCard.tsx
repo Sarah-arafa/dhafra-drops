@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { getFontEmbedCSS, toBlob } from "html-to-image";
-import { Plot, TankerRow, TIER_TEXT, tankerWords, tierFor } from "./Plan";
+import { TIER_TEXT, tankerWords, tierFor } from "./Plan";
+import { SaduBand, WeekSeal } from "./Motifs";
 import { farmName, shortDate, thousandLitres } from "@/lib/tips";
 
 /**
@@ -22,56 +23,51 @@ type CardProps = {
 };
 
 /** The card itself at its true 540×675 size. `still` = no animation (used for the export copy). */
-function CardBody({ code, weekEnding, usedM3, baseM3, pct, meter, ownerName, still = false }: CardProps & { still?: boolean }) {
+function CardBody({ code, weekEnding, usedM3, baseM3, pct, ownerName, still = false }: CardProps & { still?: boolean }) {
   const savedM3 = baseM3 - usedM3;
   const tier = tierFor(pct);
+  const over = savedM3 < -0.5;
   const farm = ownerName && /[\u0600-\u06FF]/.test(ownerName) ? `مزرعة ${ownerName}` : farmName("ar", code).replace("مزرعة ", "مزرعة رقم ");
-  const headline =
-    savedM3 > 0.5
-      ? `وفّرت مزرعتك هالأسبوع ${thousandLitres("ar", savedM3)}، تقريباً ${tankerWords(savedM3, "ar")}`
-      : savedM3 < -0.5
-        ? `استهلكت المزرعة هالأسبوع ${thousandLitres("ar", -savedM3)} زيادة عن المعتاد`
-        : "استهلاك المزرعة هالأسبوع قريب من المعتاد";
+  const big = Math.round(Math.abs(savedM3)); // thousands of litres
+  const headline = over ? "زاد استهلاك المزرعة هالأسبوع" : savedM3 > 0.5 ? `تقريباً ${tankerWords(savedM3, "ar")} من الماء` : "استهلاك المزرعة قريب من المعتاد";
   return (
-    <div dir="rtl" lang="ar" className="plan relative w-[540px] h-[675px] bg-sabkha text-ink p-9 flex flex-col">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-[24px] font-semibold leading-tight">{farm}</p>
-          <p className="text-[16px] text-ink/80 mt-1">الأسبوع المنتهي في {shortDate("ar", weekEnding)}</p>
+    <div dir="rtl" lang="ar" className="relative w-[540px] h-[675px] bg-indigo text-cream flex flex-col overflow-hidden">
+      <SaduBand />
+      <div className="flex-1 px-9 pt-7 pb-6 flex flex-col">
+        <div className="flex items-start justify-between">
+          <div>
+            <p className="font-display text-[30px] leading-tight">{farm}</p>
+            <p className="text-[17px] text-cream/85 mt-1">الأسبوع المنتهي في {shortDate("ar", weekEnding)}</p>
+          </div>
+          <p className="font-display text-[20px] text-cream/90">قطرات الظفرة</p>
         </div>
-        <p className="text-[16px] font-semibold text-ink/80">قطرات الظفرة</p>
-      </div>
-      <p className="mt-7 text-[36px] leading-[1.25] font-semibold">{headline}</p>
-      <p className={`mt-3 text-[28px] font-semibold ${tier === "great" || tier === "good" ? "text-palm" : "text-ink/85"}`}>
-        {TIER_TEXT[tier].ar}
-        {tier === "great" ? " · ما شاء الله" : tier === "good" ? " · أحسنتم" : ""}
-      </p>
-      <div className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 items-center">
-        <span className="text-[17px] text-ink/80">المعتاد</span>
-        <TankerRow m3={baseM3} ghost max={9} label="المعتاد" still={still} />
-        <span className="text-[17px] text-ink/80">هالأسبوع</span>
-        <TankerRow m3={usedM3} max={9} label="هذا الأسبوع" still={still} />
-      </div>
-      <div className="mt-auto flex items-end justify-between gap-5">
-        <div className="text-[16px] text-ink/85 leading-relaxed">
-          <p>التانكر = 10 آلاف لتر</p>
-          <p>
-            المعتاد {thousandLitres("ar", baseM3)} · هالأسبوع {thousandLitres("ar", usedM3)}
-          </p>
-          {meter !== undefined && (
-            <p>
-              قراءة العدّاد <span dir="ltr" className="font-meter text-[22px]">{meter}</span>
-            </p>
-          )}
-          <p className="mt-2 font-semibold text-water-deep">كل قطرة نوفّرها تحافظ على ماي الطوي حلو</p>
+        <div className="mt-5 flex items-center gap-6">
+          <WeekSeal litres={`${big} ألف`} label={over ? "لتر زيادة" : "لتر وفّرتوها"} size={210} animate={!still} over={over} />
+          <div className="flex-1">
+            <p className={`font-display text-[36px] leading-tight ${over ? "text-cream" : "text-saffron"}`}>{TIER_TEXT[tier].ar}</p>
+            <p className="text-[22px] leading-snug mt-2">{headline}</p>
+            {!over && savedM3 > 0.5 && <p className="text-[18px] text-cream/85 mt-1">ما شاء الله، أحسنتم</p>}
+          </div>
         </div>
-        <Plot saved={-pct} className="w-[200px] h-auto shrink-0" decorative still={still} />
+        <div className="mt-6 grid grid-cols-2 gap-3 text-center">
+          <div className="rounded-[10px] border-2 border-dashed border-cream/50 py-3">
+            <p className="text-[16px] text-cream/85">المعتاد</p>
+            <p className="font-display text-[34px] leading-none mt-1">{thousandLitres("ar", baseM3)}</p>
+          </div>
+          <div className={`rounded-[10px] py-3 ${over ? "bg-madder" : "bg-turq text-indigo"}`}>
+            <p className="text-[16px] opacity-90">هالأسبوع</p>
+            <p className="font-display text-[34px] leading-none mt-1">{thousandLitres("ar", usedM3)}</p>
+          </div>
+        </div>
+        <p className="mt-auto text-[19px] font-semibold text-turq-light">كل قطرة نوفّرها تحافظ على ماي الطوي حلو 🌴</p>
+        <p className="text-[14px] text-cream/75 mt-1">التانكر = 10 آلاف لتر · صوّروا العدّاد كل أسبوع في نفس اليوم</p>
       </div>
+      <SaduBand />
     </div>
   );
 }
 
-export function ReportCard(props: CardProps) {
+export function ReportCard({ shareLabel = "Share or save card (PNG)", ...props }: CardProps & { shareLabel?: string }) {
   const exportRef = useRef<HTMLDivElement>(null);
   const fontCss = useRef<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -83,7 +79,7 @@ export function ReportCard(props: CardProps) {
     try {
       await document.fonts.ready;
       fontCss.current ??= await getFontEmbedCSS(node);
-      const opts = { width: 540, height: 675, canvasWidth: 1080, canvasHeight: 1350, pixelRatio: 1, fontEmbedCSS: fontCss.current, backgroundColor: "#EDE6D6" };
+      const opts = { width: 540, height: 675, canvasWidth: 1080, canvasHeight: 1350, pixelRatio: 1, fontEmbedCSS: fontCss.current, backgroundColor: "#1B2559" };
       // Safari sometimes drops fonts/SVG on the first draw: render twice, keep the second
       await toBlob(node, opts);
       const blob = await toBlob(node, opts);
@@ -119,11 +115,11 @@ export function ReportCard(props: CardProps) {
           <CardBody {...props} still />
         </div>
       </div>
-      <button onClick={share} disabled={busy} className="press inline-flex items-center gap-2 min-h-11 px-4 rounded-doc bg-palm text-sabkha font-medium disabled:opacity-50">
+      <button onClick={share} disabled={busy} className="press inline-flex items-center gap-2 min-h-11 px-5 rounded-full bg-indigo text-cream font-semibold disabled:opacity-50">
         <svg viewBox="0 0 20 20" className="w-4 h-4" aria-hidden>
           <path d="M10 2v11m0 0l-4-4m4 4l4-4M3 17h14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
-        {busy ? "Preparing…" : "Share or save card (PNG)"}
+        {busy ? "…" : shareLabel}
       </button>
     </div>
   );

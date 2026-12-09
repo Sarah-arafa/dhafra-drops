@@ -19,7 +19,7 @@ export default function FarmsPage() {
           </Link>
         }
       >
-        Farms in the pilot
+        Farms
       </SheetHeading>
       <ul className="grid gap-px bg-ink/20 border border-ink/20 sm:grid-cols-2 lg:grid-cols-3">
         {s.farms.map((f) => {
