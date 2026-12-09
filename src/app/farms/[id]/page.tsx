@@ -252,7 +252,7 @@ export default function FarmPage({ params }: { params: Promise<{ id: string }> }
               <Bubble
                 label={`Worker tip · ${lang?.label}${lang?.status === "draft" ? " (draft: check with a native speaker)" : lang?.status === "missing" ? " (English until translated)" : ""}`}
                 text={tip}
-                rtl={["ar", "ur"].includes(farm.workerLanguage)}
+                rtl={farm.workerLanguage === "ar"}
                 to={workerWa}
               />
             </div>

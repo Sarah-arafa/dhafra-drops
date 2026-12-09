@@ -1,15 +1,11 @@
 import type { Language } from "./types";
 
-// Worker tips, one per week, rotating. English and Arabic written for this MVP;
-// Urdu is a draft that MUST be checked by a native speaker before use.
-// Missing languages fall back to English.
+// Worker tips, one per week, rotating, in English and Arabic.
+// (English is used if a tip has no Arabic.)
 
 export const LANGUAGES: { code: Language; label: string; status: "ready" | "draft" | "missing" }[] = [
   { code: "en", label: "English", status: "ready" },
   { code: "ar", label: "العربية", status: "ready" },
-  { code: "ur", label: "اردو", status: "draft" },
-  { code: "ml", label: "മലയാളം", status: "missing" },
-  { code: "bn", label: "বাংলা", status: "missing" },
 ];
 
 type Tip = Partial<Record<Language, string>> & { en: string; source?: string };
@@ -18,34 +14,28 @@ export const TIPS: Tip[] = [
   {
     en: "Water early in the morning or after sunset. Less water is lost to the sun and wind.",
     ar: "اسقِ النخل الصبح بدري أو بعد المغرب، حتى لا يتبخر الماء من الشمس والهواء.",
-    ur: "صبح سویرے یا غروبِ آفتاب کے بعد پانی دیں۔ دھوپ اور ہوا سے کم پانی ضائع ہوتا ہے۔",
   },
   {
     en: "Walk along the pipes once a week. Fix any leak or broken dripper you find.",
     ar: "امشِ مع خطوط الري مرة كل أسبوع، وأصلح أي تسريب أو نقّاطة مكسورة.",
-    ur: "ہفتے میں ایک بار پائپوں کے ساتھ چلیں۔ جو بھی رساؤ یا ٹوٹا ڈرپر ملے، اسے ٹھیک کریں۔",
   },
   {
     en: "Keep the water at least 1 metre from the palm trunk. A wet trunk base weakens the palm.",
     ar: "أبقِ الماء على بُعد متر واحد على الأقل من جذع النخلة؛ فبلل قاعدة الجذع يُضعف النخلة.",
-    ur: "پانی کھجور کے تنے سے کم از کم 1 میٹر دور رکھیں۔ تنے کی گیلی جڑ کھجور کو کمزور کرتی ہے۔",
     source: "Abu Dhabi Farmers' Services Centre advice, reported by Gulf News",
   },
   {
     en: "Cover open water tanks. Sun and wind take water from an open tank every day.",
     ar: "غطِّ خزانات المياه المكشوفة؛ فالشمس والرياح تأخذان من الماء كل يوم.",
-    ur: "کھلے پانی کے ٹینک ڈھانپ دیں۔ دھوپ اور ہوا ہر روز کھلے ٹینک سے پانی اڑا لیتی ہیں۔",
   },
   {
     en: "If one palm gets too little water, fix its dripper. Don't run the whole line longer.",
     ar: "إذا نخلة ما يوصلها ماء كفاية، أصلح نقّاطتها بدل ما تطوّل مدة السقي على الخط كله.",
-    ur: "دیکھیں کہ ہر ڈرپر ایک جیسا پانی دے۔ ایک کھجور کو ٹھیک کرنے کے لیے دوسری پر پانی چلتا نہ چھوڑیں۔",
     source: "Abu Dhabi Farmers' Services Centre advice, reported by Gulf News",
   },
   {
     en: "In winter palms need much less water than in summer. Shorten the watering time.",
     ar: "في الشتاء تحتاج النخلة ماءً أقل بكثير من الصيف، فقلّل مدة السقي.",
-    ur: "سردیوں میں کھجور کو گرمیوں سے بہت کم پانی چاہیے۔ پانی دینے کا وقت کم کریں۔",
     source: "Liwa evapotranspiration in Dec–Jan is about a third of June (Open-Meteo 2024)",
   },
 ];

@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { m } from "motion/react";
 import { SaduBand, StepArt, WeekSeal } from "@/components/Motifs";
-import { TANKER_M3, TIER_TEXT, Yihlah } from "@/components/Plan";
+import { AcSummary } from "@/components/AcStory";
+import { TANKER_M3, TIER_TEXT } from "@/components/Plan";
 import { TIPS } from "@/lib/tips";
 import { ReportCard } from "@/components/ReportCard";
 import { summarise } from "@/lib/calc";
@@ -57,7 +58,7 @@ export default function Story() {
             [
               ["#report", lang === "ar" ? "تقرير أسبوعي لكل مزرعة" : "A weekly water report for each farm", "bg-turq text-indigo"],
               ["#league", lang === "ar" ? "دوري ودّي بين المزارع" : "A friendly league between farms", "bg-saffron text-indigo"],
-              ["#ac", lang === "ar" ? "ماء المكيّفات للفسائل" : "AC water for young palms", "bg-indigo text-cream"],
+              ["/ac", lang === "ar" ? "ماء المكيّفات للفسائل" : "AC water for young palms", "bg-indigo text-cream"],
               ["#tips", lang === "ar" ? "نصائح للعمّال بلغتهم" : "Tips for workers in their language", "bg-palm text-cream"],
               ["/how", lang === "ar" ? "دليل أنها تنجح" : "Proof that it works", "bg-madder text-white"],
             ] as const
@@ -169,40 +170,10 @@ export default function Story() {
         </div>
       </section>
 
-      {/* AC water: the device */}
+      {/* AC water: short version, full story on /ac */}
       <section id="ac" className="bg-indigo text-cream scroll-mt-4">
-        <div className="mx-auto max-w-5xl px-5 py-14 space-y-8">
-          <div className="grid gap-8 md:grid-cols-[auto_1fr] items-center">
-            <div className="bg-cream rounded-[18px] p-5 w-48 mx-auto">
-              <Yihlah fill={Math.min(1, litresAC / 40)} className="w-full h-auto" />
-            </div>
-            <div>
-              <h2 className="font-display text-[34px]">{t("acTitle")}</h2>
-              <p className="mt-3 text-[18px] leading-relaxed text-cream/90">{t("acText")}</p>
-              <p className="mt-4 text-[20px]">
-                <span className="font-display text-[44px] text-saffron" dir="ltr">
-                  {litresAC.toLocaleString("en-US", { maximumFractionDigits: 1 })}
-                </span>{" "}
-                {t("acSoFar")}
-              </p>
-            </div>
-          </div>
-          <ol className="grid gap-3 sm:grid-cols-4">
-            {(lang === "ar"
-              ? ["أنبوب تصريف المكيّف", "فلتر شبكي بسيط", "أنبوب قصير بالجاذبية، بدون خزان", "يحلة مدفونة بجانب فسيلة"]
-              : ["The AC’s drain pipe", "A simple mesh filter", "A short pipe by gravity, no tank", "A clay pot buried next to a young palm"]
-            ).map((step, i) => (
-              <li key={i} className="rounded-[14px] bg-indigo-soft p-4">
-                <span className="grid place-items-center h-10 w-10 rounded-full bg-turq text-indigo font-display text-[22px]">{i + 1}</span>
-                <p className="mt-2 text-[17px] font-semibold leading-snug">{step}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="text-[16px] text-cream/85">
-            {lang === "ar"
-              ? "نقيس كل يوم: دلو تحت أنبوب المكيّف، ثم إبريق قياس. الماء للري فقط، ليس للشرب."
-              : "Measured every day: a bucket under the AC pipe, then a measuring jug. For watering plants only, never for drinking."}
-          </p>
+        <div className="mx-auto max-w-5xl px-5 py-14">
+          <AcSummary lang={lang} litres={litresAC} />
         </div>
       </section>
 
@@ -221,11 +192,6 @@ export default function Story() {
               <p className="text-[17px]" dir="rtl" lang="ar">
                 {tip.ar}
               </p>
-              {tip.ur && (
-                <p className="text-[16px] text-ink/85" dir="rtl" lang="ur">
-                  {tip.ur}
-                </p>
-              )}
             </article>
           ))}
         </div>

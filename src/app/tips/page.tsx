@@ -17,7 +17,7 @@ export default function TipsPage() {
             <span className="font-meter text-[34px] leading-none text-dune-ink">{String(i + 1).padStart(2, "0")}</span>
             <div className="space-y-2.5">
               {LANGUAGES.map((l) => (
-                <p key={l.code} dir={["ar", "ur"].includes(l.code) ? "rtl" : "ltr"} className={`text-[16px] ${tip[l.code] ? "" : "text-ink/75"}`}>
+                <p key={l.code} dir={l.code === "ar" ? "rtl" : "ltr"} className={`text-[16px] ${tip[l.code] ? "" : "text-ink/75"}`}>
                   <span className="inline-block min-w-16 maplabel text-[13px] text-water-deep me-2" dir="ltr">
                     {l.code}
                     {l.status === "draft" ? "·draft" : ""}

@@ -26,7 +26,7 @@ export function seedState(): State {
         ownerName: "Demo owner A",
         ownerContact: "—",
         workerContact: "—",
-        workerLanguage: "ur",
+        workerLanguage: "ar",
         area: "Liwa (demo)",
         palmCount: 100,
         hasMeter: true,

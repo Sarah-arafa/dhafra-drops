@@ -56,7 +56,7 @@ Rebuilt after user feedback: "I don't understand anything that's happening."
 |---|---|
 | Farm sign-up with consent, worker language, pilot group | ✅ |
 | Weekly meter readings (+ photo) → baseline → % change | ✅ |
-| Ready-to-send owner messages (EN + AR) + worker tip (EN, AR; Urdu draft) → WhatsApp | ✅ |
+| Ready-to-send owner messages (EN + AR) + worker tip (EN, AR) → WhatsApp | ✅ |
 | Anonymous league ranked by % saved (EN/AR) | ✅ |
 | Bonus actions with photo evidence and approval → points | ✅ |
 | Monthly palm-health photos | ✅ |
