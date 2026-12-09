@@ -31,10 +31,14 @@ export default function Story() {
       <section className="bg-indigo text-cream overflow-hidden">
         <div className="mx-auto max-w-6xl px-5 pt-10 pb-12 grid gap-8 lg:grid-cols-[1fr_1.15fr] items-center">
           <div>
-            <m.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: ease.out }} className="font-display text-[50px] sm:text-[68px] leading-[1]">
+            <m.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: ease.out }} className="font-display text-[46px] sm:text-[68px] leading-[1] [text-wrap:balance]">
               {t("headline")}
             </m.h1>
-            <p className="mt-5 text-[19px] sm:text-[21px] leading-relaxed text-cream/90">{t("sub")}</p>
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-madder px-4 py-1.5 text-[16px] font-semibold">
+              <span className="font-display text-[22px]" dir="ltr">97%</span>
+              {ar ? "من المياه الجوفية في أبوظبي مالحة أصلاً" : "of Abu Dhabi’s groundwater is already salty"}
+            </p>
+            <p className="mt-4 text-[19px] sm:text-[21px] leading-relaxed text-cream/90">{t("sub")}</p>
             <ol className="mt-6 grid gap-2 text-[17px]">
               {[
                 [ar ? "بطاقة أسبوعية" : "Weekly card", ar ? "صورة العدّاد ← بطاقة على واتساب ← ضخ أقل" : "meter photo → card on WhatsApp → less pumping", "#report"],
@@ -118,7 +122,9 @@ export default function Story() {
           {exampleOnly && <p className="mt-2 text-[15px] text-madder font-semibold">{t("exampleData")}</p>}
         </div>
         <div>
-          <h3 className="font-display text-[28px] text-indigo">{t("soFar")}</h3>
+          <h3 className="font-display text-[28px] text-indigo">
+            {t("soFar")} {exampleOnly && <span className="align-middle ms-1 rounded-full bg-madder text-white text-[13px] font-sans font-bold px-2.5 py-0.5">{t("example")}</span>}
+          </h3>
           <p className="font-display text-[68px] leading-none text-turq-text mt-2" dir="ltr">
             {(Math.round(savedM3) * 1000).toLocaleString("en-US")}
           </p>
@@ -179,12 +185,25 @@ export default function Story() {
       {/* 6. AC water: the full story lives on /ac */}
       <section id="ac" className="bg-indigo text-cream scroll-mt-4">
         <div className="mx-auto max-w-6xl px-5 py-12 flex flex-wrap items-center justify-between gap-6">
-          <div className="max-w-2xl">
+          <div className="flex-1 min-w-[300px]">
             <p className="text-[15px] font-bold text-turq">{ar ? "الأداة ٢" : "Tool 2"}</p>
             <h2 className="font-display text-[34px]">{ar ? "ماء المكيّفات للفسائل الصغيرة" : "AC water for young palms"}</h2>
-            <p className="mt-2 text-[18px] text-cream/90">
-              {ar ? "المشكلة، كم ماء نحصل عليه، أين تنجح، وحدودها بصراحة." : "The problem, how much water it gives, where it works best, and its honest limits."}
-            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {(
+                [
+                  ["~56 L", ar ? "يومياً من مكيّف واحد (مقاس، جدة)" : "a day from one AC (measured, Jeddah)"],
+                  ["~51 L", ar ? "يومياً تحتاجها فسيلة صغيرة" : "a day is what a young palm needs"],
+                  ["≈ 1:1", ar ? "مكيّف واحد ≈ فسيلة واحدة" : "one AC ≈ one young palm"],
+                ] as const
+              ).map(([big, text]) => (
+                <div key={big} className="rounded-[14px] bg-indigo-soft px-4 py-3">
+                  <p className="font-display text-[30px] leading-none text-turq" dir="ltr">
+                    {big}
+                  </p>
+                  <p className="text-[14px] mt-1 text-cream/90">{text}</p>
+                </div>
+              ))}
+            </div>
           </div>
           <Link href="/ac" className="press inline-flex items-center min-h-[52px] px-6 rounded-full bg-saffron text-indigo font-bold text-[17px]">
             {ar ? "القصة الكاملة بالأرقام ←" : "The full story, with numbers →"}

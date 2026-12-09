@@ -25,7 +25,7 @@ export function GroupCompare({ farms, readings, lang }: { farms: Farm[]; reading
   const cmp = groupLine(farms.filter((f) => f.group === "comparison"), readings);
   const n = Math.min(rep.length, cmp.length);
   if (n < 2) return null;
-  const W = 560, H = 260, L = 50, R = 120, T = 20, B = 40;
+  const W = 580, H = 260, L = 70, R = 130, T = 20, B = 40;
   const lo = -0.12, hi = 0.04;
   const x = (i: number) => L + (i / (n - 1)) * (W - L - R);
   const y = (v: number) => T + ((hi - v) / (hi - lo)) * (H - T - B);
@@ -39,12 +39,12 @@ export function GroupCompare({ farms, readings, lang }: { farms: Farm[]; reading
           <g key={v}>
             <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="#1B2559" strokeOpacity={v === 0 ? 0.5 : 0.1} strokeDasharray={v === 0 ? "6 5" : undefined} />
             <text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize="12" fill="#141B3D" style={{ fontFamily: "var(--font-ui)" }}>
-              {pc(v)}
+              {v === 0 ? (ar ? "المعتاد" : "usual") : pc(v)}
             </text>
           </g>
         ))}
-        <text x={L + 4} y={y(0) - 6} fontSize="12" fill="#141B3D" style={{ fontFamily: "var(--font-ui)" }}>
-          {ar ? "الأسبوع المعتاد" : "their normal week"}
+        <text x={14} y={y(-0.04)} transform={`rotate(-90 14 ${y(-0.04)})`} textAnchor="middle" fontSize="12" fontWeight="700" fill="#0B7472" style={{ fontFamily: "var(--font-ui)" }}>
+          {ar ? "ماء أقل ←" : "← less water"}
         </text>
         <m.path d={area} fill="#F2A900" initial={{ opacity: 0 }} whileInView={{ opacity: 0.22 }} viewport={{ once: true }} transition={{ delay: 1.3, duration: 0.6 }} />
         <m.path d={path(cmp)} fill="none" stroke="#1B2559" strokeOpacity=".45" strokeWidth="4" strokeLinecap="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.1, ease: ease.out }} />
@@ -59,13 +59,13 @@ export function GroupCompare({ farms, readings, lang }: { farms: Farm[]; reading
             {pc(rep[n - 1])}
           </text>
           <text x={W - R + 10} y={y(rep[n - 1]) + 22} fontSize="12" fill="#0B7472">
-            {ar ? "مع البطاقة" : "with the card"}
+            {ar ? "مزارع البطاقة (متوسط)" : "card farms, average"}
           </text>
           <text x={W - R + 10} y={y(cmp[n - 1]) - 10} fontSize="22" fontWeight="800" fill="#1B2559" fillOpacity=".7">
             {pc(cmp[n - 1])}
           </text>
           <text x={W - R + 10} y={y(cmp[n - 1]) + 6} fontSize="12" fill="#1B2559">
-            {ar ? "بدون بطاقة" : "without"}
+            {ar ? "بدون بطاقة" : "no card"}
           </text>
         </m.g>
       </svg>

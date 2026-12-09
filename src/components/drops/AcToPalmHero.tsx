@@ -48,7 +48,7 @@ function Droplet({ i, reduce }: { i: number; reduce: boolean }) {
   );
 }
 
-export function AcToPalmHero({ lang }: { lang: "en" | "ar" }) {
+export function AcToPalmHero({ lang, showMosque = false }: { lang: "en" | "ar"; showMosque?: boolean }) {
   const ar = lang === "ar";
   const reduce = !!useReducedMotion();
   const [active, setActive] = useState<Part | null>(null);
@@ -304,14 +304,14 @@ export function AcToPalmHero({ lang }: { lang: "en" | "ar" }) {
           <span className="font-display text-[22px] w-8 text-center" dir="ltr">
             {mosque ? "—" : acs}
           </span>
-          <button onClick={() => setMosque(!mosque)} className={`press min-h-11 px-4 rounded-full border-2 font-semibold text-[15px] ${mosque ? "bg-saffron text-indigo border-saffron" : "border-cream/50"}`}>
+          {showMosque && <button onClick={() => setMosque(!mosque)} className={`press min-h-11 px-4 rounded-full border-2 font-semibold text-[15px] ${mosque ? "bg-saffron text-indigo border-saffron" : "border-cream/50"}`}>
             {ar ? "جامع كبير على الساحل" : "Large coastal mosque"}
-          </button>
+          </button>}
         </div>
         <p className="text-[13px] text-cream/80">
           {ar
-            ? "56 لتر مقاسة في مناخ رطب (جدة). في ليوا الداخلية الهواء أجف، فالكمية أقل. تقدير الجامع من نموذجنا على طقس الظفرة."
-            : "56 L was measured in a humid climate (Jeddah). Inland Liwa air is drier, so expect less. The mosque figure is our estimate from Al Dhafra weather."}
+            ? `56 لتر مقاسة في مناخ رطب (جدة). في ليوا الداخلية الهواء أجف، فالكمية أقل.${showMosque ? " تقدير الجامع من نموذجنا على طقس الظفرة." : ""}`
+            : `56 L was measured in a humid climate (Jeddah). Inland Liwa air is drier, so expect less.${showMosque ? " The mosque figure is our estimate from Al Dhafra weather." : ""}`}
         </p>
       </div>
     </div>

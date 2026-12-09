@@ -148,7 +148,7 @@ export function seedState(): State {
       },
     ],
     readings: [
-      ...demoReadings("demo-farm-1", "2026-10-12", [72, 70.5, 74, 68.4, 67.2, 69.8, 64.1, 65.3]),
+      ...demoReadings("demo-farm-1", "2026-10-12", [72, 70.5, 74, 68.4, 67.2, 69.8, 64.1, 64]),
       ...demoReadings("demo-farm-2", "2026-10-12", [40, 42, 41, 41, 40, 42, 41, 40]),
       ...demoReadings("demo-farm-3", "2026-10-12", [55, 56, 54, 53, 52, 51, 52, 50]),
       ...demoReadings("demo-farm-4", "2026-10-12", [90, 88, 91, 89, 90, 88, 87, 86]),
