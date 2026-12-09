@@ -41,7 +41,7 @@ export default function How() {
         </li>
         <li>
           <b>{ar ? "٣. نقيس بالصور، لا بالكلام." : "3. We measure from photos, not from what people say."}</b>{" "}
-          {ar ? "كل رقم يأتي من صورة عدّاد مؤرّخة." : "Every number comes from a dated meter photo."}
+          {ar ? "مع المزارع الحقيقية، كل رقم يأتي من صورة عدّاد مؤرّخة. المزارع النموذجية هنا بدون صور." : "With real farms, every number comes from a dated meter photo. The example farms shown here have none."}
         </li>
       </ol>
 

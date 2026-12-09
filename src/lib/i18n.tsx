@@ -7,10 +7,10 @@ export type Lang = "en" | "ar";
 // Public pages only (story, my farm, how it works). The team console stays English.
 const dict = {
   name: { en: "Dhafra Drops", ar: "قطرات الظفرة" },
-  headline: { en: "Date farms saving water, one week at a time", ar: "مزارع النخيل توفّر الماء، أسبوعاً بأسبوع" },
+  headline: { en: "Less pumping. Fresher wells.", ar: "ضخ أقل، آبار أعذب." },
   sub: {
-    en: "Al Dhafra farms send a photo of their water meter on WhatsApp. Each week they get a simple card back: did the farm use less water than usual?",
-    ar: "ترسل مزارع الظفرة صورة عدّاد الماء على واتساب، وتصلها كل أسبوع بطاقة بسيطة: هل استهلكت المزرعة ماءً أقل من المعتاد؟",
+    en: "Two simple tools for Al Dhafra’s date farms: a weekly water card on WhatsApp, and free air-conditioner water for young palms.",
+    ar: "أداتان بسيطتان لمزارع النخيل في الظفرة: بطاقة ماء أسبوعية على واتساب، وماء المكيّفات المجاني للفسائل الصغيرة.",
   },
   why: {
     en: "Farms here water date palms from wells. Pumping too much makes the well water salty. Every litre saved keeps it sweet.",
