@@ -62,6 +62,9 @@ export default function Story() {
               <Link href="/how" className="press inline-flex items-center min-h-[52px] px-5 rounded-full border-2 border-cream/60 font-semibold text-[16px]">
                 {t("howWeKnow")}
               </Link>
+              <Link href="/partners" className="press inline-flex items-center min-h-[52px] px-5 rounded-full bg-palm text-cream font-semibold text-[16px]">
+                {ar ? "عندك مزرعة؟ انضم للتجربة" : "Own a farm? Join the pilot"}
+              </Link>
             </div>
           </div>
           <div className="order-first lg:order-none">

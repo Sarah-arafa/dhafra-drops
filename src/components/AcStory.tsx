@@ -122,14 +122,14 @@ export function AcFull({ lang, litres, days }: { lang: "en" | "ar"; litres: numb
   const benefits = ar
     ? [
         ["ماء مجاني موجود أصلاً", "المكيّف يصنعه في كل الأحوال. لا ضخ ولا تحلية."],
-        ["بدون خزانات ولا تناكر", "الجاذبية وأنبوب قصير فقط. التكلفة تقريباً 380–470 درهم للموقع (تقدير من أسعار التجزئة)."],
+        ["بدون خزانات ولا تناكر", "الجاذبية وأنبوب قصير فقط. التكلفة تقريباً 380–470 درهم للموقع (تقدير من أسعار التجزئة). خلال التجربة نحضر الطقم بأنفسنا."],
         ["أقل ضخّ من البئر", "كل لتر نستخدمه للفسيلة لتر يبقى في الطوي، والضخ الزائد هو ما يملّح ماي الآبار."],
         ["ماء نظيف وقليل الملوحة", "مناسب لري الفسائل الصغيرة (يُفضّل خلطه مع ماء الري العادي في التربة)."],
         ["توفير يمكن رؤيته", "عدّاد يُظهر اللترات، فيرى الناس الفائدة بأعينهم."],
       ]
     : [
         ["Free water that already exists", "The AC makes it anyway. No pumping, no desalination."],
-        ["No tanks, no trucks", "Just gravity and a short pipe. About AED 380–470 per site (estimate from UAE retail prices)."],
+        ["No tanks, no trucks", "Just gravity and a short pipe. About AED 380–470 per site (estimate from UAE retail prices). During the pilot, we bring the kit."],
         ["Less pumping from the well", "Every litre a young palm gets from the AC stays in the well. Over-pumping is what makes well water salty."],
         ["Clean, low-salt water", "Good for young palms (best mixed with normal irrigation water in the soil)."],
         ["A saving people can see", "A meter shows the litres, so the community sees the benefit."],

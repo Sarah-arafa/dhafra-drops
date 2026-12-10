@@ -4,6 +4,26 @@
 
 **Save a drop, catch a drop.** Helps Al Dhafra's farms pump less groundwater. Farms save water through weekly private feedback and a friendly league, and catch free water from their ACs for young palms. Every litre is measured.
 
+## Submission checklist
+
+| Required | Where |
+|---|---|
+| Working MVP (code) | this repo · run it below · live link: _add after Vercel deploy_ |
+| Demo video (≤ 3 min) | [`video/`](video/) |
+| Pitch deck (≤ 8 slides) | [`pitch/`](pitch/) |
+| What already exists, and how we differ | [`docs/EXISTING_SOLUTIONS.md`](docs/EXISTING_SOLUTIONS.md) |
+| Proof of partnership (optional bonus) | [`partnership/`](partnership/) |
+| Proof it works in real life | [`proof/`](proof/) |
+
+## Onboarding a real partner (for cold calls)
+
+1. Call, then send the link `/partners?lang=ar` (one page: what it is, free, what you commit to, how to stop, privacy).
+2. They tap **Join**: `/join → farm, AC test host or nursery`. Three short questions and one consent tick.
+3. The last button opens WhatsApp with a ready bilingual message (their answers + a one-line non-binding agreement) addressed to the builder. That sent message is the partnership proof.
+4. The farm role never asks for a farm name or phone number.
+
+Set the WhatsApp number in `.env.local` (see `.env.example`). Without it, the join page shows the message with a **Copy** button instead.
+
 ## What we protect, and what threatens it
 - **We protect** Al Dhafra's groundwater and soil.
 - **The threat** is over-pumping and salt build-up.

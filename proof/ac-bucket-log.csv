@@ -1,0 +1,2 @@
+date,start_time,minutes,site_type,area,ac_size_tons,outdoor_temp_c,litres,litres_per_hour,photo_file,notes
+2026-12-11,12:00,60,home,Abu Dhabi,1.5,27,,,,EXAMPLE ROW – delete after the first real test

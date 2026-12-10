@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { BUILDER } from "@/lib/contact";
 import { usePathname } from "next/navigation";
 import { LangProvider, useLang } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
@@ -57,10 +58,18 @@ function PublicShell({ children, ready }: { children: React.ReactNode; ready: bo
       <main className="flex-1">{ready ? children : <div className="min-h-[70vh]" />}</main>
       <footer className="bg-indigo-deep text-cream/85">
         <div className="mx-auto max-w-5xl px-5 py-6 flex flex-wrap items-center justify-between gap-3 text-[15px]">
-          <span>{t("name")} · {lang === "ar" ? "الظفرة، أبوظبي" : "Al Dhafra, Abu Dhabi"}</span>
-          <Link href="/team" className="inline-flex items-center min-h-11 underline underline-offset-4">
-            {t("team")} {lang === "ar" ? "←" : "→"}
-          </Link>
+          <span>
+            {t("name")} · {lang === "ar" ? "الظفرة، أبوظبي" : "Al Dhafra, Abu Dhabi"}
+            <span className="block text-[13px] text-cream/70 mt-1">{BUILDER[lang]}</span>
+          </span>
+          <span className="flex flex-wrap gap-x-5">
+            <Link href="/partners" className="inline-flex items-center min-h-11 underline underline-offset-4">
+              {lang === "ar" ? "لأصحاب المزارع" : "For farm owners"}
+            </Link>
+            <Link href="/join" className="inline-flex items-center min-h-11 underline underline-offset-4 font-semibold text-saffron">
+              {lang === "ar" ? "انضم للتجربة" : "Join the pilot"}
+            </Link>
+          </span>
         </div>
       </footer>
     </div>

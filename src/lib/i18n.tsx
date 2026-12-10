@@ -58,8 +58,9 @@ export function LangProvider({ children, force }: { children: React.ReactNode; f
   useEffect(() => {
     if (force) return;
     try {
+      const param = new URLSearchParams(location.search).get("lang");
       const saved = localStorage.getItem("drops-lang");
-      const choice = saved ?? (navigator.language?.toLowerCase().startsWith("ar") ? "ar" : "en");
+      const choice = param ?? saved ?? (navigator.language?.toLowerCase().startsWith("ar") ? "ar" : "en");
       if (choice === "ar" || choice === "en") setLangState(choice);
     } catch {}
   }, [force]);
