@@ -15,7 +15,7 @@ import { BUSY_MOSQUE, PER_AC } from "@/lib/rotation";
 // One page, three tabs: see it → questions → join. As few words as possible: the scene explains, taps reveal the rest.
 // Every number here is sourced in the collapsed "Sources" list (src/components/MosqueStory.tsx) and docs/research/wudu-water.md.
 export default function Story() {
-  const { t, lang } = useLang();
+  const { lang } = useLang();
   const ar = lang === "ar";
   const s = useStore();
   const litres = s.drops.reduce((a, d) => a + d.litres, 0);
@@ -37,8 +37,8 @@ export default function Story() {
       <section id="see" className="bg-indigo text-cream overflow-hidden scroll-mt-12">
         <div className="mx-auto max-w-6xl px-5 pt-8 pb-12">
           <div className="text-center max-w-3xl mx-auto">
-            <h1 className={ar ? "font-sans font-bold text-[42px] sm:text-[54px] leading-[1.25]" : "font-display text-[46px] sm:text-[66px] leading-[1] [text-wrap:balance]"}>{t("headline")}</h1>
-            <p className="mt-3 text-[19px] sm:text-[21px] text-cream/90">{T("Wudu water → filter → valve → trees, one side at a time.", "ماء الوضوء ← مصفاة ← محبس ← الأشجار، جهة بعد جهة.")}</p>
+            <h1 className={ar ? "font-sans font-bold text-[36px] sm:text-[48px] leading-[1.3]" : "font-display text-[40px] sm:text-[58px] leading-[1.05] [text-wrap:balance]"}>{T("Mosque wudu water, reused to grow trees.", "ماء وضوء المسجد، يُعاد استخدامه لزراعة الأشجار.")}</h1>
+            <p className="mt-3 text-[18px] sm:text-[20px] text-cream/85">{T("Watch how it works ↓", "شاهد كيف يعمل ↓")}</p>
           </div>
           <div className="mt-6 max-w-4xl mx-auto">
             <MosqueWaterHero lang={lang} />
