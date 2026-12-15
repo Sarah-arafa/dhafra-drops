@@ -9,8 +9,8 @@ const dict = {
   name: { en: "Dhafra Drops", ar: "قطرات الظفرة" },
   headline: { en: "Less pumping. Fresher wells.", ar: "ضخ أقل، آبار أعذب." },
   sub: {
-    en: "Two simple tools for Al Dhafra’s date farms: a weekly water card on WhatsApp, and free air-conditioner water for young palms.",
-    ar: "أداتان بسيطتان لمزارع النخيل في الظفرة: بطاقة ماء أسبوعية على واتساب، وماء المكيّفات المجاني للفسائل الصغيرة.",
+    en: "Two simple tools for Al Dhafra: a weekly water card for date farms on WhatsApp, and free water at the mosque (wudu and AC) for young palms.",
+    ar: "أداتان بسيطتان للظفرة: بطاقة ماء أسبوعية لمزارع النخيل على واتساب، وماء مجاني من المسجد (الوضوء والمكيّفات) للفسائل الصغيرة.",
   },
   why: {
     en: "Farms here water date palms from wells. Pumping too much makes the well water salty. Every litre saved keeps it sweet.",

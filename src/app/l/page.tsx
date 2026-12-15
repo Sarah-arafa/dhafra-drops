@@ -103,7 +103,7 @@ function MyFarm() {
         {(
           [
             ["/how", lang === "ar" ? "كيف نعرف أنها تنجح" : "How we know it works", true],
-            ["/ac", lang === "ar" ? "ماء المكيّفات للفسائل" : "AC water for young palms", false],
+            ["/mosque", lang === "ar" ? "ماء مجاني من المسجد" : "Free water at the mosque", false],
             ["/", lang === "ar" ? "العودة للقصة" : "Back to the story", false],
           ] as const
         ).map(([href, label, main]) => (

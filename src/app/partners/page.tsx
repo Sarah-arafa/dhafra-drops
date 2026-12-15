@@ -16,7 +16,7 @@ export default function Partners() {
         ["ماذا أستفيد؟", "بطاقة بالعربي، ونصيحة قصيرة للعامل، ومعرفة أدق باستهلاك مزرعتك. بعض المزارع تصلها البطاقات في نهاية الأسبوعين، حتى نعرف إن كانت البطاقة هي السبب أم الطقس."],
         ["الخصوصية", "اسم مزرعتك ورقمك لا يُنشران أبداً. تظهر المزرعة برمز فقط (مثل «مزرعة 03»). لا نشارك أرقامك مع أي جهة حكومية أو شركة. تستطيع طلب حذف كل شيء."],
         ["كيف أتوقف؟", "أرسل «أوقف» على واتساب. هذا كل شيء."],
-        ["ماء المكيّفات", "إذا عندك مكيّفات، نقيس ماء التصريف لمدة ساعة واحدة. نحضر السطل والمكيال، ولا نصوّر أشخاصاً."],
+        ["ماء المسجد والمكيّفات", "إذا عندك مجلس أو بيت مزرعة فيه مكيّفات، نقيس ماء التصريف لمدة ساعة. نحضر السطل والمكيال، ولا نصوّر أشخاصاً. أما المساجد فنعمل فيها فقط بموافقة الأوقاف."],
         ["من يدير المشروع؟", BUILDER.ar],
       ]
     : [
@@ -26,7 +26,7 @@ export default function Partners() {
         ["What do I get?", "A card in Arabic or English, a short tip for your worker, and a clearer picture of your farm’s water use. Some farms get their cards at the end of the two weeks, so we can tell whether the card or the weather made the difference."],
         ["Privacy", "Your farm’s name and your number are never published. The farm appears only as a code (like “Farm 03”). We never share your numbers with any government body or company. You can ask for everything to be deleted."],
         ["How do I stop?", "Send “STOP” on WhatsApp. That’s it."],
-        ["AC water", "If you have air conditioners, we measure their drain water for one hour. We bring the bucket and jug, and never photograph people."],
+        ["Mosque and AC water", "If your majlis or farmhouse has air conditioners, we measure their drain water for one hour. We bring the bucket and jug, and never photograph people. At mosques we only work with Awqaf’s approval."],
         ["Who runs it?", BUILDER.en],
       ];
   const ask = waLink(ar ? "السلام عليكم، عندي سؤال عن قطرات الظفرة." : "Hello, I have a question about Dhafra Drops.");

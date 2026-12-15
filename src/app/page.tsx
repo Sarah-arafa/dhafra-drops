@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { m } from "motion/react";
 import { SaduBand, StepArt } from "@/components/Motifs";
-import { AcToPalmHero } from "@/components/drops/AcToPalmHero";
+import { MosqueWaterHero } from "@/components/drops/MosqueWaterHero";
 import { GroupCompare } from "@/components/drops/GroupCompare";
 import { WellSection } from "@/components/drops/WellSection";
 import { TANKER_M3, TIER_TEXT } from "@/components/Plan";
@@ -42,7 +42,7 @@ export default function Story() {
             <ol className="mt-6 grid gap-2 text-[17px]">
               {[
                 [ar ? "بطاقة أسبوعية" : "Weekly card", ar ? "صورة العدّاد ← بطاقة على واتساب ← ضخ أقل" : "meter photo → card on WhatsApp → less pumping", "#report"],
-                [ar ? "ماء المكيّفات" : "AC water", ar ? "المكيّف ← أنبوب ← يحلة ← فسيلة" : "AC → pipe → clay pot → young palm", "/ac"],
+                [ar ? "ماء المسجد" : "Mosque water", ar ? "ماء الوضوء والمكيّف ← فلتر ← يحلة ← فسيلة" : "wudu + AC water → filter → clay pot → young palm", "/mosque"],
               ].map(([title, flow, href], i) => (
                 <li key={href}>
                   <a href={href} className="press flex items-center gap-3 rounded-[14px] bg-indigo-soft px-4 py-3">
@@ -71,7 +71,7 @@ export default function Story() {
             <h1 className="lg:hidden font-display text-[42px] leading-[1] mb-3 [text-wrap:balance]">
               {t("headline")}
             </h1>
-            <AcToPalmHero lang={lang} />
+            <MosqueWaterHero lang={lang} />
           </div>
         </div>
         <SaduBand />
@@ -190,18 +190,19 @@ export default function Story() {
         </div>
       </section>
 
-      {/* 6. AC water: the full story lives on /ac */}
+      {/* 6. Free water at the mosque: the full story lives on /mosque */}
       <section id="ac" className="bg-indigo text-cream scroll-mt-4">
         <div className="mx-auto max-w-6xl px-5 py-12 flex flex-wrap items-center justify-between gap-6">
           <div className="flex-1 min-w-[300px]">
             <p className="text-[15px] font-bold text-turq">{ar ? "الأداة ٢" : "Tool 2"}</p>
-            <h2 className="font-display text-[34px]">{ar ? "ماء المكيّفات للفسائل الصغيرة" : "AC water for young palms"}</h2>
+            <h2 className="font-display text-[34px]">{ar ? "ماء مجاني من المسجد" : "Free water at the mosque"}</h2>
+            <p className="mt-2 text-[18px] text-cream/90">{ar ? "ماء الوضوء، ومعه ماء المكيّفات، يسقي فسائل وأشجار غاف قرب المسجد بدل أن يذهب للمجاري." : "Wudu water, plus AC drip, waters young palms and Ghaf trees beside the mosque instead of going down the drain."}</p>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               {(
                 [
-                  ["~56 L", ar ? "يومياً من مكيّف واحد (متوسط سنة، جدة الرطبة)" : "a day from one AC (yearly average, humid Jeddah)"],
-                  ["~51 L", ar ? "يومياً تحتاجها فسيلة صغيرة" : "a day is what a young palm needs"],
-                  ["~23–70 L", ar ? "يومياً تقديرنا لبيت مزرعة: داخلي ← ساحلي" : "a day, our estimate for a farmhouse: inland → coast"],
+                  ["~5 L", ar ? "لكل وضوء (مقاس: 3–7 لتر)" : "per wudu (measured: 3–7 L)"],
+                  ["1,500–2,000 L", ar ? "يومياً من مسجد مزدحم واحد (مقاس، الرياض)" : "a day from one busy mosque (measured, Riyadh)"],
+                  ["≈ 30–40", ar ? "فسيلة صغيرة يمكن سقيها (تقدير)" : "young palms it could water (estimate)"],
                 ] as const
               ).map(([big, text]) => (
                 <div key={big} className="rounded-[14px] bg-indigo-soft px-4 py-3">
@@ -213,7 +214,7 @@ export default function Story() {
               ))}
             </div>
           </div>
-          <Link href="/ac" className="press inline-flex items-center min-h-[52px] px-6 rounded-full bg-saffron text-indigo font-bold text-[17px]">
+          <Link href="/mosque" className="press inline-flex items-center min-h-[52px] px-6 rounded-full bg-saffron text-indigo font-bold text-[17px]">
             {ar ? "القصة الكاملة بالأرقام ←" : "The full story, with numbers →"}
           </Link>
         </div>

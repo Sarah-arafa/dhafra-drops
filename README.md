@@ -2,7 +2,7 @@
 
 **Tatweer Hackathon 2026 · Track 1: Environment – "Protecting Al Dhafra's water and nature" · Al Dhafra Region, Abu Dhabi**
 
-**Save a drop, catch a drop.** Helps Al Dhafra's farms pump less groundwater. Farms save water through weekly private feedback and a friendly league, and catch free water from their ACs for young palms. Every litre is measured.
+**Save a drop, catch a drop.** Helps Al Dhafra's farms pump less groundwater. Farms save water through weekly private feedback and a friendly league, and catch free water at the mosque (wudu water, plus AC drip) for young palms and Ghaf trees. Every litre is measured.
 
 ## Submission checklist
 
@@ -18,7 +18,7 @@
 ## Onboarding a real partner (for cold calls)
 
 1. Call, then send the link `/partners?lang=ar` (one page: what it is, free, what you commit to, how to stop, privacy).
-2. They tap **Join**: `/join → farm, AC test host or nursery`. Three short questions and one consent tick.
+2. They tap **Join**: `/join → farm, mosque/AC water host or nursery`. Three short questions and one consent tick.
 3. The last button opens WhatsApp with a ready bilingual message (their answers + a one-line non-binding agreement) addressed to the builder. That sent message is the partnership proof.
 4. The farm role never asks for a farm name or phone number.
 
@@ -38,17 +38,18 @@ Set the WhatsApp number in `.env.local` (see `.env.example`). Without it, the jo
 - Opt-in farms appear in an anonymous **league ranked by % saved**. A monthly palm-health photo makes sure nobody "saves" by letting palms suffer.
 - Bonus points for fixing leaks, covering open tanks, and connecting a Drops device.
 
-**2. Drops device (catch a drop)**, the visible hardware proof:
-- AC drain → simple filter → short pipe (gravity) → buried clay pot or drip line next to **offshoots and young palms**.
-- No tank, no trucks, no spray, never for drinking.
+**2. Free water at the mosque (catch a drop)**, the visible hardware proof (`/mosque`):
+- **Wudu (ablution) water** from the mosque's wudu-area drain, **plus AC drip** on the same line → settling box → simple filter → underground pipe → buried clay pot (yihlah) next to **young palms and Ghaf trees** in a bed lower than the drain (or a small pump).
+- Measured ~3–7 L per wudu; one busy mosque produced 1,500–2,000 L/day in Riyadh, about 30 times one AC unit (see `docs/research/wudu-water.md`).
+- No chemicals, no spray, water stays underground, never for drinking. Mosque pilots only with Awqaf approval.
 - Every litre is logged.
 
 ## Evidence this kind of approach works
 - Yearly letters comparing farms' groundwater use cut use by **4.05 %** across 3,000+ irrigators (Colorado and Kansas RCT) ([AJAE 2024](https://econpapers.repec.org/RePEc:wly:ajagec:v:106:y:2024:i:2:p:946-966)).
 - Our 90-day pilot compares **report farms against comparison farms**. The dashboard shows that difference as the "pilot effect".
 
-## Honest numbers on AC water (see `docs/research/`)
-- AC condensate is a **supplement**, not a fix.
+## Honest numbers on mosque and AC water (see `docs/research/`)
+- Wudu water is the main source; AC condensate is a small **bonus**, not a fix.
 - Coastal Mirfa and Ruwais make far more than inland Liwa, where May–July air is dry.
 - A large coastal mosque gives roughly **600 L/day** on average (estimate). A Liwa farmhouse gives about **23 L/day**.
 - That's why the League carries the impact and the device carries the proof.

@@ -17,7 +17,7 @@ const FIELDS: Record<string, Field[]> = {
     { key: "who", en: "Who will send the photo?", ar: "من سيرسل الصورة؟", options: [{ en: "Me", ar: "أنا" }, { en: "My worker", ar: "العامل" }] },
   ],
   ac: [
-    { key: "place", en: "Type of place", ar: "نوع المكان", options: [{ en: "Majlis", ar: "مجلس" }, { en: "Café / restaurant", ar: "مقهى / مطعم" }, { en: "Hotel", ar: "فندق" }, { en: "Farmhouse", ar: "بيت مزرعة" }, { en: "Other", ar: "أخرى" }], required: true },
+    { key: "place", en: "Type of place", ar: "نوع المكان", options: [{ en: "Mosque (we ask Awqaf first)", ar: "مسجد (نطلب إذن الأوقاف أولاً)" }, { en: "Majlis", ar: "مجلس" }, { en: "Café / restaurant", ar: "مقهى / مطعم" }, { en: "Hotel", ar: "فندق" }, { en: "Farmhouse", ar: "بيت مزرعة" }, { en: "Other", ar: "أخرى" }], required: true },
     { key: "area", en: "Area", ar: "المنطقة", placeholder: { en: "e.g. Mirfa, Madinat Zayed", ar: "مثلاً المرفأ، مدينة زايد" }, required: true },
     { key: "day", en: "Best day and time for one hour", ar: "أنسب يوم ووقت لمدة ساعة", placeholder: { en: "e.g. Sunday 12–1", ar: "مثلاً الأحد 12–1" } },
   ],
@@ -40,9 +40,9 @@ const COMMIT: Record<string, { en: string; ar: string; label: { en: string; ar: 
     ar: "البئر بدون عدّاد ماء. نرحّب بالحديث عن اختبار ماء المكيّف أو طرق أخرى للمشاركة. غير ملزم.",
   },
   ac: {
-    label: { en: "AC water test", ar: "اختبار ماء المكيّف" },
-    en: "We agree to a one-hour measurement of the water from one outdoor AC drain. Only the bucket is photographed, never people. The place is not named publicly without our permission.",
-    ar: "نوافق على قياس ماء تصريف مكيّف خارجي واحد لمدة ساعة. يُصوَّر السطل فقط وليس الأشخاص. لا يُذكر اسم المكان علناً بدون إذننا.",
+    label: { en: "Mosque / AC water test", ar: "اختبار ماء المسجد / المكيّف" },
+    en: "We agree to a one-hour measurement of the water from one wudu-area or AC drain. Only the bucket is photographed, never people. The place is not named publicly without our permission. For a mosque, nothing happens until Awqaf approves.",
+    ar: "نوافق على قياس ماء تصريف مكان الوضوء أو المكيّف لمدة ساعة. يُصوَّر السطل فقط وليس الأشخاص. لا يُذكر اسم المكان علناً بدون إذننا. وللمسجد لا يبدأ شيء قبل موافقة الأوقاف.",
   },
   nursery: {
     label: { en: "Nursery", ar: "مشتل" },
@@ -155,7 +155,7 @@ export default function JoinRole({ params }: { params: Promise<{ role: string }>
               </button>
             </div>
           )}
-          <Link href={role === "farm" && !noMeter ? `/l?f=demo-farm-1&demo=1` : "/ac"} className="press flex items-center justify-center min-h-14 rounded-full bg-saffron text-indigo font-bold text-[17px]">
+          <Link href={role === "farm" && !noMeter ? `/l?f=demo-farm-1&demo=1` : "/mosque"} className="press flex items-center justify-center min-h-14 rounded-full bg-saffron text-indigo font-bold text-[17px]">
             {role === "farm" && !noMeter
               ? ar
                 ? "شاهد شكل البطاقة التي ستصلك"
@@ -165,8 +165,8 @@ export default function JoinRole({ params }: { params: Promise<{ role: string }>
                   ? "شاهد فكرة اليحلة بجانب الفسيلة"
                   : "See the clay-pot idea next to a young palm"
                 : ar
-                  ? "كيف يعمل ماء المكيّفات"
-                  : "How AC water works"}
+                  ? "كيف يعمل ماء المسجد"
+                  : "How mosque water works"}
           </Link>
           {href && (
             <a href={href} target="_blank" rel="noopener" className="inline-flex items-center min-h-11 underline underline-offset-4">

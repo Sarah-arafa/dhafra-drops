@@ -9,7 +9,7 @@ const ui = Alexandria({ variable: "--font-ui", subsets: ["latin", "arabic"] });
 
 export const metadata: Metadata = {
   title: "قطرات الظفرة · Dhafra Drops",
-  description: "ضخ أقل، آبار أعذب: بطاقة ماء أسبوعية لمزارع الظفرة على واتساب، وماء المكيّفات للفسائل. Less pumping, fresher wells: a weekly water card for Al Dhafra farms.",
+  description: "ضخ أقل، آبار أعذب: بطاقة ماء أسبوعية لمزارع الظفرة على واتساب، وماء الوضوء والمكيّفات من المسجد للفسائل. Less pumping, fresher wells: a weekly water card for Al Dhafra farms.",
   openGraph: {
     title: "قطرات الظفرة · Dhafra Drops",
     description: "انضم للتجربة مجاناً · Join the free pilot: one meter photo a week, a simple card back.",

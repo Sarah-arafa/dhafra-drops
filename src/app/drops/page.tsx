@@ -36,7 +36,7 @@ export default function DropsPage() {
         </div>
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="font-meter text-[16px] text-dune-ink">AC water · ماء المكيّفات</p>
+            <p className="font-meter text-[16px] text-dune-ink">Mosque &amp; AC water · ماء المسجد والمكيّفات</p>
             <select aria-label="Device" className="!w-auto !py-2 !text-[15px]" value={device?.id} onChange={(e) => setDeviceId(e.target.value)}>
               {s.devices.map((d) => (
                 <option key={d.id} value={d.id}>

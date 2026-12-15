@@ -10,6 +10,7 @@
 | Home energy reports (Opower) | US utilities, ~600k homes [8] | Neighbour comparison letters; about 2% less energy used | Built for homes and electricity |
 | Water social-norm letters | Cobb County, Georgia [9] | Neighbour comparisons cut household water use, most among heavy users | Built for city households |
 | Peer comparison letters to irrigators | Colorado and Kansas, 3,000+ irrigators [10] | Annual letters cut groundwater pumping by about 4%, at under $1.31 per acre-foot | Annual, by post, US crops. Not weekly, not WhatsApp, not date palms |
+| Mosque ablution (wudu) water reuse | Oman 2006 (Wudhu Water Works), Dubai Khalifa Al Tajer green mosque (~2014), Bahrain pilots (~2020), Qatar Awqaf pilots (2025–26), Riyadh mosque (2026) [17–21] | Collects ablution water, treats it (filter, often chlorine, pumps) and reuses it for irrigation or toilets. Riyadh drip-irrigates 117 trees | Mostly costly systems in large or new mosques. We found no published wudu-water pilot at Abu Dhabi mosques (Abu Dhabi Awqaf work so far is on low-flow taps [22]) |
 | AC condensate reuse | Abu Dhabi hospital, hotel studies [11–12, 14] | Treated condensate for landscaping. Supply peaks May–Sep and falls short in winter | Buildings and pumps, not farms or young palms |
 | Pitcher / olla (clay pot) irrigation | Arid regions worldwide [15–16] | Reported 60–70% water savings; seedling survival 96.5% vs 62% with hand watering in one working paper | Mostly vegetables and seedlings, and the evidence is often not peer reviewed. Not tested on palm offshoots in the UAE as far as we found |
 
@@ -18,7 +19,7 @@
 - **Comparison farms built in.** Matched farms that do not get the card let us measure the effect honestly, as the Colorado/Kansas trial did.
 - **Friendly tiers, no shaming.** A league of tiers rewards improvement. This matters because the US studies found smaller or uneven effects among low users [8, 10].
 - **No sensors needed.** We start from the well meter readings farms already have or can easily get, with no soil probes required.
-- **Condensate + yihlah together.** AC drip water flows by gravity to a buried clay pot beside a young palm, with no pump or power. Its summer peak matches the hottest weeks for offshoots.
+- **Mosque water + yihlah together.** Wudu water (the main source, about 30 times one AC) plus AC drip go through a settling box and simple filter to buried clay pots beside young palms and Ghaf trees: no chemicals, gravity or a small pump, water kept underground. A low-tech version for small Al Dhafra mosques, proposed as a first pilot with Awqaf.
 - **Local language and crop.** Arabic-first and made for date palms in Al Dhafra.
 
 ## What we borrow from it
@@ -45,3 +46,9 @@
 16. https://extension.arizona.edu/sites/extension.arizona.edu/files/pubs/az1911-2021.pdf
 
 *Not verified:* we found no confirmed AC-condensate project at a UAE mosque or at Masdar City, so we do not claim one exists.
+17. Oman Wudhu Water Works (Al Hail, 2006): https://vufind.lboro.ac.uk/PrimoRecord/cdi_proquest_miscellaneous_14781805
+18. Khalifa Al Tajer green mosque, Dubai: https://www.khaleejtimes.com/nation/general/dh20-million-green-mosque-opens-in-dubai
+19. Bahrain green rules for new mosques: https://www.zawya.com/en/business/green-rules-for-new-mosques-in-bahrain-njdarx3d
+20. Qatar Awqaf ablution-water pilots (2025): https://thepeninsulaqatar.com/article/23/06/2025/awqaf-ministry-launches-pilot-projects-to-recycle-ablution-water-in-two-mosques
+21. Riyadh mosque ablution-water reuse (Sustainability, 2026): https://www.mdpi.com/2071-1050/18/23/12048
+22. RTI International, Water use in Abu Dhabi mosques (2020): https://www.rti.org/rti-press-publication/water-use-mosques

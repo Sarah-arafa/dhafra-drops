@@ -11,7 +11,7 @@ const TEAM = [
   { href: "/team", label: "Overview" },
   { href: "/farms", label: "Farms" },
   { href: "/league", label: "League" },
-  { href: "/drops", label: "AC water" },
+  { href: "/drops", label: "Mosque & AC water" },
   { href: "/tips", label: "Worker tips" },
 ];
 const isTeam = (p: string) => TEAM.some((t) => (t.href === "/team" ? p.startsWith("/team") : p.startsWith(t.href)));

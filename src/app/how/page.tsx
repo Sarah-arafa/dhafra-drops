@@ -72,7 +72,7 @@ export default function How() {
         {(
           [
             ["/l?f=demo-farm-1&demo=1", ar ? "شاهد أسبوع مزرعة نموذجية" : "See an example farm’s week", true],
-            ["/ac", ar ? "ماء المكيّفات للفسائل" : "AC water for young palms", false],
+            ["/mosque", ar ? "ماء مجاني من المسجد" : "Free water at the mosque", false],
             ["/", ar ? "العودة للقصة" : "Back to the story", false],
           ] as const
         ).map(([href, label, main]) => (
