@@ -14,8 +14,8 @@ export default function OG() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", color: "#FFF4DC" }}>
           <div style={{ fontSize: 92, fontWeight: 800 }}>Dhafra Drops</div>
-          <div style={{ fontSize: 50, marginTop: 14, color: "#F2A900" }}>Less pumping. Fresher wells.</div>
-          <div style={{ fontSize: 32, marginTop: 26, color: "#BDEDEC" }}>Free pilot for Al Dhafra date farms</div>
+          <div style={{ fontSize: 50, marginTop: 14, color: "#F2A900" }}>Every wudu waters a tree.</div>
+          <div style={{ fontSize: 32, marginTop: 26, color: "#BDEDEC" }}>Free pilot for Al Dhafra mosques</div>
         </div>
       </div>
     ),

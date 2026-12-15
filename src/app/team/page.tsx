@@ -70,7 +70,7 @@ export default function TeamHome() {
 
       <section className="grid gap-4 sm:grid-cols-2">
         <Link href="/drops" className="press block rounded-[18px] bg-mist p-5">
-          <p className="font-display text-[26px] text-indigo">Mosque &amp; AC water</p>
+          <p className="font-display text-[26px] text-indigo">Mosque water</p>
           <p className="text-[17px] mt-1">{litres ? `${litres.toLocaleString("en-US", { maximumFractionDigits: 1 })} litres logged` : "Nothing logged yet: do a 1-hour bucket test"} →</p>
         </Link>
         <Link href="/" className="press block rounded-[18px] bg-mist p-5">

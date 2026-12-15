@@ -65,6 +65,7 @@ export interface DropsReading {
   date: string;
   litres: number;
   hours?: number; // collection period, if not a full day (e.g. 1-hour bucket test)
+  zone?: "A" | "B" | "C" | "farm"; // which side of the mosque got this water (smart meter or the caretaker's log)
   note?: string;
 }
 

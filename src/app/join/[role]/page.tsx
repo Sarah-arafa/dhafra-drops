@@ -10,49 +10,50 @@ type Field = { key: string; en: string; ar: string; options?: { en: string; ar: 
 
 // No farm names, no phone numbers: the area and a few answers are enough to start.
 const FIELDS: Record<string, Field[]> = {
+  mosque: [
+    { key: "who", en: "You are", ar: "أنت", options: [{ en: "Imam", ar: "إمام" }, { en: "Muezzin / caretaker", ar: "مؤذن / قائم على المسجد" }, { en: "Worshipper / neighbour", ar: "مصلٍّ / جار" }, { en: "Other", ar: "أخرى" }], required: true },
+    { key: "area", en: "Area", ar: "المنطقة", placeholder: { en: "e.g. Madinat Zayed, Liwa, Mirfa", ar: "مثلاً مدينة زايد، ليوا، المرفأ" }, required: true },
+    { key: "size", en: "About how many people pray Dhuhr there?", ar: "كم مصلٍّ تقريباً في صلاة الظهر؟", options: [{ en: "under 30", ar: "أقل من 30" }, { en: "30–100", ar: "30–100" }, { en: "over 100", ar: "أكثر من 100" }] },
+    { key: "land", en: "Is there open ground around the mosque?", ar: "هل توجد أرض مفتوحة حول المسجد؟", options: [{ en: "Yes", ar: "نعم" }, { en: "A little", ar: "قليلاً" }, { en: "No", ar: "لا" }] },
+    { key: "farm", en: "Is there a farm right next to it?", ar: "هل توجد مزرعة ملاصقة له؟", options: [{ en: "Yes", ar: "نعم" }, { en: "No", ar: "لا" }] },
+  ],
   farm: [
     { key: "area", en: "Area", ar: "المنطقة", options: [{ en: "Liwa", ar: "ليوا" }, { en: "Madinat Zayed", ar: "مدينة زايد" }, { en: "Ghayathi", ar: "غياثي" }, { en: "Other", ar: "أخرى" }], required: true },
-    { key: "palms", en: "About how many palms?", ar: "كم نخلة تقريباً؟", options: [{ en: "under 100", ar: "أقل من 100" }, { en: "100–500", ar: "100–500" }, { en: "over 500", ar: "أكثر من 500" }] },
-    { key: "meter", en: "Does the well have a water meter?", ar: "هل على البئر عدّاد ماء؟", options: [{ en: "Yes", ar: "نعم" }, { en: "No", ar: "لا" }, { en: "Not sure", ar: "لست متأكداً" }], required: true },
-    { key: "who", en: "Who will send the photo?", ar: "من سيرسل الصورة؟", options: [{ en: "Me", ar: "أنا" }, { en: "My worker", ar: "العامل" }] },
-  ],
-  ac: [
-    { key: "place", en: "Type of place", ar: "نوع المكان", options: [{ en: "Mosque (we ask Awqaf first)", ar: "مسجد (نطلب إذن الأوقاف أولاً)" }, { en: "Majlis", ar: "مجلس" }, { en: "Café / restaurant", ar: "مقهى / مطعم" }, { en: "Hotel", ar: "فندق" }, { en: "Farmhouse", ar: "بيت مزرعة" }, { en: "Other", ar: "أخرى" }], required: true },
-    { key: "area", en: "Area", ar: "المنطقة", placeholder: { en: "e.g. Mirfa, Madinat Zayed", ar: "مثلاً المرفأ، مدينة زايد" }, required: true },
-    { key: "day", en: "Best day and time for one hour", ar: "أنسب يوم ووقت لمدة ساعة", placeholder: { en: "e.g. Sunday 12–1", ar: "مثلاً الأحد 12–1" } },
+    { key: "distance", en: "How far is the mosque?", ar: "كم يبعد المسجد؟", options: [{ en: "Next door", ar: "ملاصق" }, { en: "Under 300 m", ar: "أقل من 300 متر" }, { en: "Further", ar: "أبعد" }], required: true },
+    { key: "road", en: "Is there a road between you?", ar: "هل يوجد شارع بينكم؟", options: [{ en: "No", ar: "لا" }, { en: "Yes", ar: "نعم" }] },
+    { key: "young", en: "Do you have young palms or shade trees to water?", ar: "هل عندك فسائل صغيرة أو أشجار ظل للسقي؟", options: [{ en: "Yes", ar: "نعم" }, { en: "No", ar: "لا" }] },
   ],
   nursery: [
     { key: "name", en: "Nursery name", ar: "اسم المشتل", required: true },
     { key: "area", en: "Area", ar: "المنطقة", required: true },
-    { key: "palms", en: "Do you sell young palms?", ar: "هل تبيعون فسائل نخيل؟", options: [{ en: "Yes", ar: "نعم" }, { en: "No", ar: "لا" }] },
+    { key: "plants", en: "What can you supply?", ar: "ماذا تستطيعون توفيره؟", options: [{ en: "Young palms", ar: "فسائل نخيل" }, { en: "Ghaf saplings", ar: "شتلات غاف" }, { en: "Both", ar: "الاثنان" }] },
   ],
 };
 
 const COMMIT: Record<string, { en: string; ar: string; label: { en: string; ar: string } }> = {
+  mosque: {
+    label: { en: "Mosque", ar: "مسجد" },
+    en: "We are happy in principle (non-binding) for the wudu water at our mosque to be measured for one hour, once Awqaf approves. Only the bucket and meter are photographed, never people. The mosque is not named publicly without our permission.",
+    ar: "نرحّب مبدئياً (غير ملزم) بقياس ماء الوضوء في مسجدنا لمدة ساعة، بعد موافقة الأوقاف. يُصوَّر السطل والعدّاد فقط وليس الأشخاص. لا يُذكر اسم المسجد علناً بدون إذننا.",
+  },
   farm: {
-    label: { en: "Date farm", ar: "مزرعة نخيل" },
-    en: "I agree that my farm sends one photo of its water meter each week for two weeks. The farm’s name and my number are never published; the farm appears only as a code. I can stop and ask for deletion anytime.",
-    ar: "أوافق أن ترسل مزرعتي صورة عدّاد الماء مرة في الأسبوع لمدة أسبوعين. اسم المزرعة ورقمي لا يُنشران أبداً، وتظهر المزرعة برمز فقط. أستطيع التوقف وطلب الحذف في أي وقت.",
-  },
-  farmNoMeter: {
-    label: { en: "Date farm (no meter)", ar: "مزرعة نخيل (بدون عدّاد)" },
-    en: "Our well has no water meter. We are happy to talk about the AC water test or other ways to take part. Non-binding.",
-    ar: "البئر بدون عدّاد ماء. نرحّب بالحديث عن اختبار ماء المكيّف أو طرق أخرى للمشاركة. غير ملزم.",
-  },
-  ac: {
-    label: { en: "Mosque / AC water test", ar: "اختبار ماء المسجد / المكيّف" },
-    en: "We agree to a one-hour measurement of the water from one wudu-area or AC drain. Only the bucket is photographed, never people. The place is not named publicly without our permission. For a mosque, nothing happens until Awqaf approves.",
-    ar: "نوافق على قياس ماء تصريف مكان الوضوء أو المكيّف لمدة ساعة. يُصوَّر السطل فقط وليس الأشخاص. لا يُذكر اسم المكان علناً بدون إذننا. وللمسجد لا يبدأ شيء قبل موافقة الأوقاف.",
+    label: { en: "Farm next to a mosque", ar: "مزرعة بجانب مسجد" },
+    en: "We are interested in principle (non-binding) in receiving a share of the nearby mosque’s wudu water for our young palms or shade trees, if Awqaf approves. The farm’s name and my number are never published.",
+    ar: "نرحّب مبدئياً (غير ملزم) بأخذ حصة من ماء الوضوء في المسجد القريب لفسائلنا أو أشجار الظل، إذا وافقت الأوقاف. اسم المزرعة ورقمي لا يُنشران أبداً.",
   },
   nursery: {
     label: { en: "Nursery", ar: "مشتل" },
-    en: "We agree in principle (non-binding) to show a clay-pot (yihlah) kit next to our young palms for one week. We can stop anytime.",
-    ar: "نوافق مبدئياً (غير ملزم) على عرض طقم اليحلة بجانب الفسائل لمدة أسبوع. يمكننا التوقف في أي وقت.",
+    en: "We are interested in principle (non-binding) in supplying young palms or Ghaf saplings for the first pilot mosque. We can stop anytime.",
+    ar: "نرحّب مبدئياً (غير ملزم) بتوفير فسائل نخيل أو شتلات غاف لأول مسجد في التجربة. يمكننا التوقف في أي وقت.",
   },
 };
 
+// links sent before the mosque became the main idea
+const ALIAS: Record<string, string> = { ac: "mosque" };
+
 export default function JoinRole({ params }: { params: Promise<{ role: string }> }) {
-  const { role } = use(params);
+  const { role: raw } = use(params);
+  const role = ALIAS[raw] ?? raw;
   const { lang } = useLang();
   const ar = lang === "ar";
   const meta = ROLES.find((r) => r.id === role);
@@ -62,8 +63,7 @@ export default function JoinRole({ params }: { params: Promise<{ role: string }>
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
   if (!meta || !fields) return <p className="py-16 text-center">{ar ? "الصفحة غير موجودة." : "Page not found."}</p>;
-  const noMeter = role === "farm" && (v.meter ?? "").startsWith("No");
-  const c = noMeter ? COMMIT.farmNoMeter : COMMIT[role];
+  const c = COMMIT[role];
   const ready = ok && fields.every((f) => !f.required || (v[f.key] ?? "").trim());
   const lines = fields.filter((f) => (v[f.key] ?? "").trim()).map((f) => `${f.en} / ${f.ar}: ${v[f.key]}`);
   const message = [`Dhafra Drops pilot — ${c.label.en} / تجربة قطرات الظفرة — ${c.label.ar}`, "", ...lines, "", c.ar, c.en].join("\n");
@@ -110,15 +110,10 @@ export default function JoinRole({ params }: { params: Promise<{ role: string }>
               )}
             </fieldset>
           ))}
-          {noMeter && (
-            <p className="rounded-[12px] bg-saffron/20 p-3 text-[16px]">
-              {ar ? "لا بأس! سنتواصل معك لنرى إن كان اختبار ماء المكيّف أنسب لمزرعتك." : "No problem! We’ll talk about whether the AC water test suits your farm better."}
-            </p>
-          )}
           <div className="rounded-[16px] bg-mist p-4">
             <p className="font-semibold">{ar ? "ما توافق عليه:" : "What you agree to:"}</p>
             <p className="mt-1 text-[16px] leading-relaxed">{c[lang]}</p>
-            {role === "ac" && <p className="mt-2 text-[15px] font-semibold text-palm">{ar ? "نحضر السطل والمكيال بأنفسنا. لا تكلفة عليك." : "We bring the bucket and measuring jug. No cost to you."}</p>}
+            {role === "mosque" && <p className="mt-2 text-[15px] font-semibold text-palm">{ar ? "نحضر السطل والعدّاد بأنفسنا. لا تكلفة على المسجد." : "We bring the bucket and meter. No cost to the mosque."}</p>}
           </div>
           <label className="flex items-start gap-3 text-[16px]">
             <input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} className="mt-1 h-6 w-6 accent-[#1B2559]" />
@@ -155,18 +150,8 @@ export default function JoinRole({ params }: { params: Promise<{ role: string }>
               </button>
             </div>
           )}
-          <Link href={role === "farm" && !noMeter ? `/l?f=demo-farm-1&demo=1` : "/mosque"} className="press flex items-center justify-center min-h-14 rounded-full bg-saffron text-indigo font-bold text-[17px]">
-            {role === "farm" && !noMeter
-              ? ar
-                ? "شاهد شكل البطاقة التي ستصلك"
-                : "See the card you’ll receive"
-              : role === "nursery"
-                ? ar
-                  ? "شاهد فكرة اليحلة بجانب الفسيلة"
-                  : "See the clay-pot idea next to a young palm"
-                : ar
-                  ? "كيف يعمل ماء المسجد"
-                  : "How mosque water works"}
+          <Link href="/mosque" className="press flex items-center justify-center min-h-14 rounded-full bg-saffron text-indigo font-bold text-[17px]">
+            {ar ? "كيف يسقي ماء الوضوء الأشجار" : "How wudu water waters trees"}
           </Link>
           {href && (
             <a href={href} target="_blank" rel="noopener" className="inline-flex items-center min-h-11 underline underline-offset-4">

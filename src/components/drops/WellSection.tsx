@@ -87,7 +87,7 @@ export function WellSection({ lang }: { lang: "en" | "ar" }) {
         </div>
         <p className="mt-2 text-[13px] text-ink/70">EAD Climate Change Adaptation Plan, via Gulf Today (2025)</p>
         <p className="mt-4 text-[19px] leading-relaxed">
-          {ar ? "مزارع النخيل في الظفرة تسقي من الآبار. هدفنا بسيط: ضخ أقل، فيبقى الماء أعذب لفترة أطول." : "Al Dhafra’s date farms water from wells. Our goal is simple: pump less, so the water stays fresh for longer."}
+          {ar ? "الأشجار والمزارع في الظفرة تُسقى من الآبار أو بماء محلّى غالٍ. كل لتر من ماء الوضوء يسقي شجرة هو لتر لا يُضخ من البئر." : "Trees and farms in Al Dhafra are watered from wells or with costly desalinated water. Every litre of wudu water that waters a tree is a litre not pumped from a well."}
         </p>
       </div>
     </div>

@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { m } from "motion/react";
-import { Jerrycans, Odometer, Yihlah } from "@/components/Plan";
+import { Jerrycans, Odometer } from "@/components/Plan";
 import { Btn, SheetHeading } from "@/components/Shell";
 import { fmt } from "@/lib/calc";
 import { ease } from "@/lib/motion";
 import { today, uid, update, useStore } from "@/lib/store";
-import type { DropsDevice } from "@/lib/types";
+import type { DropsDevice, DropsReading } from "@/lib/types";
+import { ZONE_NAME, youngPalms } from "@/lib/rotation";
 
 export default function DropsPage() {
   const s = useStore();
@@ -15,8 +16,8 @@ export default function DropsPage() {
   const device = s.devices.find((d) => d.id === deviceId) ?? s.devices[0];
   const logs = s.drops.filter((d) => d.deviceId === device?.id).sort((a, b) => a.date.localeCompare(b.date));
   const lastLog = logs.at(-1);
-  const [entry, setEntry] = useState({ date: "", litres: "", hours: "24", note: "" });
-  const [dev, setDev] = useState({ name: "", siteType: "majlis" as DropsDevice["siteType"], location: "inland" as DropsDevice["location"] });
+  const [entry, setEntry] = useState({ date: "", litres: "", hours: "24", note: "", zone: "" as "" | NonNullable<DropsReading["zone"]> });
+  const [dev, setDev] = useState({ name: "", siteType: "mosque" as DropsDevice["siteType"], location: "inland" as DropsDevice["location"] });
   useEffect(() => setEntry((e) => (e.date ? e : { ...e, date: today() })), []);
 
   const byDay = Object.entries(logs.reduce<Record<string, number>>((acc, d) => ((acc[d.date] = (acc[d.date] ?? 0) + d.litres), acc), {})).map(([date, litres]) => ({ date, litres }));
@@ -24,19 +25,32 @@ export default function DropsPage() {
   const full = logs.filter((d) => !d.hours || d.hours >= 24);
   const avg = full.length ? full.reduce((a, d) => a + d.litres, 0) / full.length : undefined;
   const max = Math.max(...byDay.map((d) => d.litres), 0.1);
+  const zones = (["A", "B", "C", "farm"] as const).map((z) => ({ z, litres: logs.filter((d) => d.zone === z).reduce((a, d) => a + d.litres, 0) }));
+  const zoneMax = Math.max(...zones.map((x) => x.litres), 0.1);
 
   return (
     <div className="space-y-14">
       <section className="grid gap-10 md:grid-cols-[auto_1fr] items-center">
         <div className="plan border border-ink/30 p-6 w-60 mx-auto">
-          <Yihlah fill={Math.min(1, total / 40)} className="w-full h-auto" />
-          <p className="mt-2 text-center maplabel text-[15px]">
-            yihlah · <span lang="ar">يحلة</span>
-          </p>
+          <p className="maplabel text-[18px] mb-3">Litres per side · لكل جهة</p>
+          <ul className="space-y-2">
+            {zones.map(({ z, litres }) => (
+              <li key={z} className="text-[15px]">
+                <span className="flex justify-between">
+                  <span>{ZONE_NAME[z].en}</span>
+                  <span className="font-meter">{fmt(litres, 0)} L</span>
+                </span>
+                <span className="block h-3 bg-ink/10">
+                  <span className="block h-full bg-water" style={{ width: `${(litres / zoneMax) * 100}%` }} />
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[13px] text-ink/80">≈ {youngPalms(total / Math.max(1, byDay.length))} young palms a day on average</p>
         </div>
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="font-meter text-[16px] text-dune-ink">Mosque &amp; AC water · ماء المسجد والمكيّفات</p>
+            <p className="font-meter text-[16px] text-dune-ink">Mosque water · ماء الوضوء</p>
             <select aria-label="Device" className="!w-auto !py-2 !text-[15px]" value={device?.id} onChange={(e) => setDeviceId(e.target.value)}>
               {s.devices.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -52,8 +66,8 @@ export default function DropsPage() {
             <span className="maplabel text-[22px] pb-2">litres caught</span>
           </div>
           <p className="mt-3 text-[18px] max-w-xl leading-snug">
-            Water that drips from an air conditioner and usually goes down the drain. Here it runs by gravity through a filter into a buried clay pot beside a young
-            palm. No tank, no spray, never for drinking.
+            Wudu water that usually goes down the drain. Here it passes a trap box, then a valve sends it to each side of the mosque in turn, through a buried pipe
+            with holes under the trees. No tank, no spray, never for drinking.
           </p>
           <div className="mt-4">{total > 0 ? <Jerrycans litres={total} /> : <p className="text-ink/80">Empty until the first real bucket measurement.</p>}</div>
           <p className="mt-2 text-[14px] text-ink/80">
@@ -74,7 +88,7 @@ export default function DropsPage() {
               e.preventDefault();
               const litres = parseFloat(entry.litres);
               if (!device || !entry.date || !Number.isFinite(litres) || litres < 0) return;
-              update((d) => void d.drops.push({ id: uid(), deviceId: device.id, date: entry.date, litres, hours: parseFloat(entry.hours) || undefined, note: entry.note || undefined }));
+              update((d) => void d.drops.push({ id: uid(), deviceId: device.id, date: entry.date, litres, hours: parseFloat(entry.hours) || undefined, note: entry.note || undefined, zone: entry.zone || undefined }));
               setEntry({ ...entry, litres: "", note: "" });
             }}
           >
@@ -93,8 +107,19 @@ export default function DropsPage() {
               </div>
             </div>
             <div>
+              <label htmlFor="zone">Which side got it</label>
+              <select id="zone" value={entry.zone} onChange={(e) => setEntry({ ...entry, zone: e.target.value as typeof entry.zone })}>
+                <option value="">Not split yet (bucket test)</option>
+                {(["A", "B", "C", "farm"] as const).map((z) => (
+                  <option key={z} value={z}>
+                    {ZONE_NAME[z].en}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
               <label htmlFor="note">Note</label>
-              <input id="note" placeholder="AC on all day? Hot or humid?" value={entry.note} onChange={(e) => setEntry({ ...entry, note: e.target.value })} />
+              <input id="note" placeholder="Friday? How many at Dhuhr?" value={entry.note} onChange={(e) => setEntry({ ...entry, note: e.target.value })} />
             </div>
             <Btn type="submit">Log litres</Btn>
           </form>
@@ -115,8 +140,8 @@ export default function DropsPage() {
             </div>
           ) : (
             <div className="plan border border-dashed border-ink/40 p-6 text-[16px] text-ink/85 space-y-1">
-              <p className="maplabel text-[20px]">First test: 1 hour at noon</p>
-              <p>Put a bucket under the AC drain at noon, wait one hour, measure it with a jug, and log it with “Hours collected = 1”.</p>
+              <p className="maplabel text-[20px]">First test: 1 hour after Dhuhr</p>
+              <p>With Awqaf’s approval, put a bucket (or a meter) on the wudu drain for one hour after Dhuhr, count the worshippers, and log it with “Hours collected = 1”.</p>
             </div>
           )}
           <ul className="mt-4 divide-y divide-ink/15 border-y border-ink/15 text-[15px]">
@@ -126,6 +151,7 @@ export default function DropsPage() {
                 <span className="font-meter text-[17px] w-20 text-end">{fmt(d.litres, 2)} L</span>
                 <span className="text-ink/80 flex-1">
                   {d.hours && d.hours < 24 ? `${d.hours} h test` : "full day"}
+                  {d.zone ? ` · ${ZONE_NAME[d.zone].en}` : ""}
                   {d.note ? ` · ${d.note}` : ""}
                 </span>
                 <button
@@ -145,7 +171,7 @@ export default function DropsPage() {
         <SheetHeading n="04.3" ar="أضف موقعاً">
           Add a site
         </SheetHeading>
-        <p className="text-ink/85 mb-4">A mosque bucket test (1 hour at noon, 1 hour after Isha), or a farm majlis connection.</p>
+        <p className="text-ink/85 mb-4">A mosque (1 hour after Dhuhr, 1 hour after Isha), or a farm next to a mosque.</p>
         <form
           className="grid gap-3 sm:grid-cols-[1.4fr_1fr_1fr_auto] items-end"
           onSubmit={(e) => {
@@ -153,7 +179,7 @@ export default function DropsPage() {
             const id = uid();
             update((d) => void d.devices.push({ id, ...dev, installedOn: today() }));
             setDeviceId(id);
-            setDev({ name: "", siteType: "majlis", location: "inland" });
+            setDev({ name: "", siteType: "mosque", location: "inland" });
           }}
         >
           <div>
@@ -163,7 +189,7 @@ export default function DropsPage() {
           <div>
             <label htmlFor="dt">Type</label>
             <select id="dt" value={dev.siteType} onChange={(e) => setDev({ ...dev, siteType: e.target.value as DropsDevice["siteType"] })}>
-              {["majlis", "farmhouse", "mosque", "school", "home-prototype"].map((x) => (
+              {["mosque", "farmhouse", "majlis", "school", "home-prototype"].map((x) => (
                 <option key={x}>{x}</option>
               ))}
             </select>

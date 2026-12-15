@@ -2,8 +2,10 @@
 
 import { m } from "motion/react";
 import { ease } from "@/lib/motion";
+import { GROWN_PALM } from "@/lib/rotation";
 
-// "Free water at the mosque": wudu (ablution) water first, AC drip as a bonus, both to buried clay pots by young trees.
+// "Every wudu waters a tree": wudu (ablution) water → trap box → a valve that takes turns → buried pipes with holes under the trees
+// around the mosque (and the farm next door). AC drip can join as a small bonus.
 // Every number is labelled MEASURED (published study) or ESTIMATE (our arithmetic). Sources are listed at the end.
 
 const PALM = 51.3; // young date palm, litres/day (Al-Humaid & Kassem 2005)
@@ -78,15 +80,15 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
     ? [
         ["ماء موجود أصلاً", "يُستخدم للوضوء خمس مرات يومياً ثم يذهب للمجاري. لا ضخ من البئر ولا تحلية."],
         ["أكثر بكثير من المكيّف", "مسجد مزدحم واحد قد ينتج ماءً يكفي عشرات الفسائل، وتصريف المكيّف إضافة صغيرة على نفس الأنبوب."],
-        ["بسيط وقليل التكلفة", "صندوق ترسيب وفلتر وأنبوب ويحلة. بدون مواد كيميائية، وبالجاذبية إن أمكن."],
-        ["نظيف وآمن", "لا يدخل فيه ماء المراحيض. ويبقى تحت الأرض عبر اليحلة: بدون برك ولا رائحة ولا تلامس مع الناس."],
+        ["بسيط وقليل التكلفة", "صندوق مصفاة ومحبس وأنابيب. بدون مواد كيميائية، وبالجاذبية إن أمكن."],
+        ["نظيف وآمن", "لا يدخل فيه ماء المراحيض. ويبقى تحت الأرض في أنبوب مثقّب: بدون برك ولا رائحة ولا تلامس مع الناس."],
         ["قريب من قلوب الناس", "ماء العبادة يسقي أشجار الحي. وفي الرياض أيّد حوالي 90٪ من المصلين استخدامه للري."],
       ]
     : [
         ["Water that already exists", "Used for wudu five times a day, then sent down the drain. No pumping from the well, no desalination."],
         ["Far more than AC water", "One busy mosque can produce enough for dozens of young palms; the AC drain is a small bonus on the same pipe."],
-        ["Simple and cheap", "A settling box, a filter, a pipe and a clay pot. No chemicals, and gravity where the site allows."],
-        ["Clean and safe by design", "No toilet water goes in. It stays underground through the clay pot: no puddles, no smell, no contact with people."],
+        ["Simple and cheap", "A trap box, a valve and some pipes. No chemicals, and gravity where the site allows."],
+        ["Clean and safe by design", "No toilet water goes in. It stays underground in a pipe with holes: no puddles, no smell, no contact with people."],
         ["Close to people’s hearts", "Water used for worship waters the neighbourhood’s trees. In Riyadh about 90% of worshippers supported using it for irrigation."],
       ];
   return (
@@ -106,8 +108,8 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
           <h2 className={H}>{ar ? "الفكرة" : "The idea"}</h2>
           <p className="mt-3 text-[18px] leading-relaxed">
             {ar
-              ? "كل يوم ينزل ماء الوضوء في المسجد إلى المجاري، ومعه ماء تصريف المكيّفات. نجمعهما في صندوق ترسيب وفلتر بسيط، ثم نوصلهما بأنبوب تحت الأرض إلى يحلة مدفونة بجانب فسائل النخيل وأشجار الغاف قرب المسجد. ونقيس كل لتر."
-              : "Every day, wudu water at the mosque goes down the drain, together with the AC drip. We collect both in a simple settling box and filter, then send them through an underground pipe to clay pots buried next to young palms and Ghaf trees beside the mosque. And we measure every litre."}
+              ? "كل يوم ينزل ماء الوضوء في المسجد إلى المجاري. بدل ذلك يمر بصندوق مصفاة، ثم بمحبس يرسله بالدور إلى صفوف الفسائل وأشجار الغاف على كل جهة من المسجد، عبر أنبوب مثقّب مدفون تحت الأشجار. والمزرعة المجاورة يمكن أن تكون جهة إضافية."
+              : "Every day, wudu water at the mosque goes down the drain. Instead, it passes a trap box, then a valve sends it in turn to rows of young palms and Ghaf trees on each side of the mosque, through a buried pipe with holes under the trees. The farm next door can be one more side."}
           </p>
         </div>
       </section>
@@ -131,6 +133,35 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
         </div>
       </section>
 
+      {/* who gets the water: turns + the farm next door */}
+      <section className="grid gap-6 md:grid-cols-2">
+        <div className="rounded-[18px] border-2 border-indigo/15 p-5">
+          <h2 className="font-display text-[26px] text-indigo">{ar ? "من يأخذ الماء؟ الجهات بالدور" : "Who gets the water? The sides take turns"}</h2>
+          {list(
+            ar
+              ? [
+                  "بدون تقنية: القائم على المسجد يحوّل المحبس للجهة التالية مرة في اليوم. كل جهة تأخذ رية عميقة كل 3 أو 4 أيام.",
+                  "بعدّاد ذكي: العدّاد يعدّ اللترات، والمحبس يرسل الماء للجهة التي أخذت أقل اليوم. حصة متساوية كل يوم، وكل لتر محسوب.",
+                  "الدور يعني عدلاً بين الأشجار، وتربة تجف بين الريّات، وبقايا صابون أقل في مكان واحد.",
+                ]
+              : [
+                  "No tech: the caretaker turns the valve to the next side once a day. Each side gets a deep soak every 3 or 4 days.",
+                  "Smart meter: the meter counts the litres and the valve sends the water to whichever side has had the least today. An equal share every day, every litre counted.",
+                  "Turns mean fairness between trees, soil that dries between waterings, and less soap residue in one spot.",
+                ],
+          )}
+        </div>
+        <div className="rounded-[18px] bg-saffron/15 p-5">
+          <h2 className="font-display text-[26px] text-indigo">{ar ? "والمزرعة المجاورة؟" : "And the farm next door?"}</h2>
+          <p className="mt-3 text-[17px] leading-relaxed">
+            {ar
+              ? `تصبح جهة إضافية إذا كانت قريبة ولا يقطع الأنبوب شارعاً. بصراحة: مسجد مزدحم يكفي ${Math.round(1500 / PALM)}–${Math.round(2000 / PALM)} فسيلة صغيرة، لكن فقط ${Math.floor(1500 / GROWN_PALM[1])}–${Math.floor(2000 / GROWN_PALM[0])} نخلة كبيرة في ذروة الصيف. لذلك نرسله لفسائل المزرعة الجديدة، حيث يُحدث فرقاً.`
+              : `It becomes one more side if it is close and the pipe needs no road crossing. Honestly: a busy mosque is enough for ${Math.round(1500 / PALM)}–${Math.round(2000 / PALM)} young palms, but only ${Math.floor(1500 / GROWN_PALM[1])}–${Math.floor(2000 / GROWN_PALM[0])} grown palms at the summer peak. So it goes to the farm’s new young palms, where it makes a difference.`}
+          </p>
+          <p className="mt-2 text-[13px] text-ink/75">ICBA date palm guideline (2023): 130–190 L per grown palm per day in summer</p>
+        </div>
+      </section>
+
       {/* clean and allowed */}
       <section className="grid gap-6 md:grid-cols-2">
         <div className="rounded-[18px] bg-mist p-5">
@@ -140,12 +171,12 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
               ? [
                   "من أنظف أنواع المياه الرمادية: يدين ووجه وقدمين، وغالباً بدون صابون، وبدون ماء المراحيض.",
                   "في عُمان، فلتر رملي مع كلور جعله مطابقاً لمعايير الري. وفي الرياض سقى 117 شجرة بالتنقيط.",
-                  "اليحلة المدفونة تُبقي الماء تحت الأرض، فلا يلمسه أحد. (هذا منطقي لكنه لم يُختبر بعد مع ماء الوضوء تحديداً.)",
+                  "الأنبوب المثقّب المدفون في الحصى يُبقي الماء تحت الأرض، فلا يلمسه أحد ولا تتكوّن برك.",
                 ]
               : [
                   "One of the cleanest kinds of greywater: hands, face and feet, mostly without soap, and no toilet water.",
                   "In Oman a sand filter plus chlorine met irrigation standards. In Riyadh it drip-irrigates 117 trees.",
-                  "The buried clay pot keeps the water underground, so nobody touches it. (This is reasoned, not yet tested with wudu water specifically.)",
+                  "The buried pipe in gravel keeps the water underground, so nobody touches it and no puddles form.",
                 ],
           )}
         </div>
@@ -181,14 +212,14 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
             ar
               ? [
                   "نسخة بسيطة للمساجد الصغيرة في الظفرة: بدون كيماويات، وبالجاذبية أو بمضخة صغيرة فقط.",
-                  "اليحلة المدفونة بجانب الفسائل وأشجار الغاف بدل شبكات التنقيط.",
-                  "قياس كل لتر، ودمج ماء المكيّفات مع ماء الوضوء في نفس الخط.",
+                  "جهات المسجد تأخذ دورها: باليد مرة في اليوم، أو بعدّاد يرسل الماء للجهة التي أخذت أقل.",
+                  "المزرعة المجاورة جهة إضافية، وكل لتر لكل جهة محسوب.",
                   "لم نجد تجربة منشورة لإعادة استخدام ماء الوضوء في مساجد أبوظبي: نقترحها كتجربة مع الأوقاف.",
                 ]
               : [
                   "A simple version for small Al Dhafra mosques: no chemicals, gravity or just a small pump.",
-                  "Buried clay pots next to young palms and Ghaf trees instead of drip networks.",
-                  "Every litre measured, with AC water joining the wudu water on the same line.",
+                  "The sides of the mosque take turns: by hand once a day, or by a meter that sends water to whichever side has had least.",
+                  "The farm next door as one more side, and every litre counted for every side.",
                   "We found no published wudu-water pilot at Abu Dhabi mosques: we propose one with Awqaf.",
                 ],
           )}
@@ -215,17 +246,17 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
           ar
             ? [
                 "المساجد في أبوظبي تحت إشراف الهيئة العامة للشؤون الإسلامية والأوقاف: لا تعديل على الأنابيب بدون موافقتهم، وقواعد إعادة استخدام المياه الرمادية في أبوظبي تحتاج تأكيداً.",
-                "الفلتر واليحلة قد ينسدّان: صندوق ترسيب، وتنظيف شهري من القائم على المسجد.",
+                "المصفاة والأنبوب المثقّب قد ينسدّان: يُفرّغ صندوق المصفاة أسبوعياً، ويُغسل الأنبوب كل بضعة أشهر.",
                 "تصريف الوضوء عند مستوى الأرض والأنبوب تحتها: الأشجار في حوض أخفض، أو مضخة صغيرة.",
                 "الكمية تتغيّر: أكثر يوم الجمعة وفي رمضان، والأشجار تحتاج أكثر في الصيف.",
-                "للري فقط، وليس للشرب أبداً. وماء المكيّف أقل في ليوا الداخلية.",
+                "للري فقط، وليس للشرب أبداً. والمزرعة المجاورة تأخذ إضافة صغيرة، لا تكفي نخلها الكبير.",
               ]
             : [
                 "Abu Dhabi mosques are run by the General Authority of Islamic Affairs and Endowments (Awqaf): no plumbing changes without them, and Abu Dhabi’s rules on reusing greywater still need confirming.",
-                "Filters and clay pots can clog: a settling box, and a monthly clean by the mosque caretaker.",
+                "The trap and the pipe holes can clog: the caretaker empties the trap box weekly, and the pipe is flushed every few months.",
                 "The wudu drain sits at floor level with the pipe below it: plant the trees in a lower bed, or use a small pump.",
                 "Supply varies: more on Fridays and in Ramadan, while trees need most in summer.",
-                "For irrigation only, never for drinking. AC water is lower in inland Liwa.",
+                "For irrigation only, never for drinking. The farm next door gets a small top-up, not enough for its grown palms.",
               ],
         )}
       </section>
@@ -235,8 +266,8 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
         <h2 className="font-display text-[30px]">{ar ? "كيف نركّبها" : "How it’s built"}</h2>
         <ol className="grid gap-3 sm:grid-cols-5">
           {(ar
-            ? ["تصريف مكان الوضوء (ويُضاف إليه تصريف المكيّف)", "صندوق ترسيب يحبس الرمل", "فلتر بسيط يُنظّف شهرياً", "أنبوب تحت الأرض إلى حوض أخفض", "يحلة مدفونة بجانب كل فسيلة"]
-            : ["The wudu area drain (plus the AC drain)", "A settling box that traps sand", "A simple filter, cleaned monthly", "An underground pipe to a lower bed", "A clay pot buried by each young tree"]
+            ? ["تصريف مكان الوضوء (ويمكن إضافة تصريف المكيّف)", "صندوق مصفاة يحبس الشعر والرمل، يُفرّغ أسبوعياً", "محبس يوزّع بالدور: باليد أو بعدّاد ذكي", "أنبوب مثقّب في الحصى تحت كل صف أشجار", "المزرعة المجاورة جهة إضافية، إن كانت قريبة"]
+            : ["The wudu area drain (the AC drain can join)", "A trap box for hair and sand, emptied weekly", "A valve that takes turns: by hand or a smart meter", "A buried pipe with holes, in gravel, under each row of trees", "The farm next door as one more side, if it is close"]
           ).map((step, i) => (
             <li key={i} className="rounded-[14px] bg-indigo-soft p-4">
               <span className="grid place-items-center h-10 w-10 rounded-full bg-turq text-indigo font-display text-[22px]">{i + 1}</span>
@@ -254,8 +285,8 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
         ) : (
           <p className="text-[18px]">
             {ar
-              ? "لم نبدأ القياس بعد. أول اختبار: سطل تحت تصريف مكيّف لمدة ساعة، وطلب إذن الأوقاف لقياس ماء الوضوء في مسجد واحد."
-              : "Not measured yet. First tests: a bucket under an AC drain for one hour, and a request to Awqaf to measure the wudu water at one mosque."}
+              ? "لم نبدأ القياس بعد. أول اختبار: طلب إذن الأوقاف، ثم سطل وعدّاد على تصريف الوضوء في مسجد واحد بعد صلاة الظهر، وعدّ المصلين."
+              : "Not measured yet. First test: ask Awqaf, then a bucket and a meter on the wudu drain at one mosque after Dhuhr, counting the worshippers."}
           </p>
         )}
       </section>
@@ -269,6 +300,7 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
         <p>Low-cost greywater treatment in Oman (Middle East Institute): mei.edu/publication/low-cost-methods-treat-greywater-case-study-oman</p>
         <p>Qatar Awqaf ablution-water pilots (The Peninsula, June 2025); Khalifa Al Tajer green mosque, Dubai (Khaleej Times)</p>
         <p>Jordan Iftaa Board Resolution 217 (2015); AlGhamdi et al. (2024) AC condensate, Jeddah; Al-Humaid &amp; Kassem (2005)</p>
+        <p>ICBA date palm irrigation guideline (2023), peak use 130–190 L per palm per day: iiqp.biosaline.org/sites/default/files/2023-11/date-palm-guideline.pdf</p>
       </section>
     </div>
   );

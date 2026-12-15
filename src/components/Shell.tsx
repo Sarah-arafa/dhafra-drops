@@ -9,9 +9,9 @@ import { useStore } from "@/lib/store";
 
 const TEAM = [
   { href: "/team", label: "Overview" },
-  { href: "/farms", label: "Farms" },
+  { href: "/drops", label: "Mosque water" },
+  { href: "/farms", label: "Farms (league, paused)" },
   { href: "/league", label: "League" },
-  { href: "/drops", label: "Mosque & AC water" },
   { href: "/tips", label: "Worker tips" },
 ];
 const isTeam = (p: string) => TEAM.some((t) => (t.href === "/team" ? p.startsWith("/team") : p.startsWith(t.href)));
@@ -64,7 +64,7 @@ function PublicShell({ children, ready }: { children: React.ReactNode; ready: bo
           </span>
           <span className="flex flex-wrap gap-x-5">
             <Link href="/partners" className="inline-flex items-center min-h-11 underline underline-offset-4">
-              {lang === "ar" ? "لأصحاب المزارع" : "For farm owners"}
+              {lang === "ar" ? "للمساجد والمزارع المجاورة" : "For mosques and farms nearby"}
             </Link>
             <Link href="/join" className="inline-flex items-center min-h-11 underline underline-offset-4 font-semibold text-saffron">
               {lang === "ar" ? "انضم للتجربة" : "Join the pilot"}

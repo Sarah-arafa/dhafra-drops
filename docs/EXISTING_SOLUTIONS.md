@@ -19,7 +19,7 @@
 - **Comparison farms built in.** Matched farms that do not get the card let us measure the effect honestly, as the Colorado/Kansas trial did.
 - **Friendly tiers, no shaming.** A league of tiers rewards improvement. This matters because the US studies found smaller or uneven effects among low users [8, 10].
 - **No sensors needed.** We start from the well meter readings farms already have or can easily get, with no soil probes required.
-- **Mosque water + yihlah together.** Wudu water (the main source, about 30 times one AC) plus AC drip go through a settling box and simple filter to buried clay pots beside young palms and Ghaf trees: no chemicals, gravity or a small pump, water kept underground. A low-tech version for small Al Dhafra mosques, proposed as a first pilot with Awqaf.
+- **Mosque sides that take turns.** Wudu water (the main source, about 30 times one AC) goes through a trap box to a valve that waters each side of the mosque in turn: by hand once a day (no tech), or by a meter that sends water to whichever side has had the least today. Buried pipes with holes in gravel keep it underground. The farm next door can be one more side. A low-tech version for small Al Dhafra mosques, proposed as a first pilot with Awqaf.
 - **Local language and crop.** Arabic-first and made for date palms in Al Dhafra.
 
 ## What we borrow from it

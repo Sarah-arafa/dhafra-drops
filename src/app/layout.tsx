@@ -9,10 +9,10 @@ const ui = Alexandria({ variable: "--font-ui", subsets: ["latin", "arabic"] });
 
 export const metadata: Metadata = {
   title: "قطرات الظفرة · Dhafra Drops",
-  description: "ضخ أقل، آبار أعذب: بطاقة ماء أسبوعية لمزارع الظفرة على واتساب، وماء الوضوء والمكيّفات من المسجد للفسائل. Less pumping, fresher wells: a weekly water card for Al Dhafra farms.",
+  description: "كل وضوء يسقي شجرة: ماء الوضوء يسقي الفسائل وأشجار الغاف حول مساجد الظفرة، كل جهة بدورها. Every wudu waters a tree: wudu water waters young palms and Ghaf trees around Al Dhafra mosques, side by side in turn.",
   openGraph: {
     title: "قطرات الظفرة · Dhafra Drops",
-    description: "انضم للتجربة مجاناً · Join the free pilot: one meter photo a week, a simple card back.",
+    description: "كل وضوء يسقي شجرة · Every wudu waters a tree. Free pilot for Al Dhafra mosques.",
     locale: "ar_AE",
     type: "website",
   },

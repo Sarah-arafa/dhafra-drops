@@ -7,10 +7,10 @@ export type Lang = "en" | "ar";
 // Public pages only (story, my farm, how it works). The team console stays English.
 const dict = {
   name: { en: "Dhafra Drops", ar: "قطرات الظفرة" },
-  headline: { en: "Less pumping. Fresher wells.", ar: "ضخ أقل، آبار أعذب." },
+  headline: { en: "Every wudu waters a tree.", ar: "كل وضوء يسقي شجرة." },
   sub: {
-    en: "Two simple tools for Al Dhafra: a weekly water card for date farms on WhatsApp, and free water at the mosque (wudu and AC) for young palms.",
-    ar: "أداتان بسيطتان للظفرة: بطاقة ماء أسبوعية لمزارع النخيل على واتساب، وماء مجاني من المسجد (الوضوء والمكيّفات) للفسائل الصغيرة.",
+    en: "Wudu water goes down the drain five times a day. In Al Dhafra it can water young palms and Ghaf trees around the mosque instead, with each side taking its turn, and the farm next door too.",
+    ar: "ماء الوضوء يذهب للمجاري خمس مرات في اليوم. في الظفرة يمكن أن يسقي الفسائل وأشجار الغاف حول المسجد، كل جهة بدورها، والمزرعة المجاورة أيضاً.",
   },
   why: {
     en: "Farms here water date palms from wells. Pumping too much makes the well water salty. Every litre saved keeps it sweet.",

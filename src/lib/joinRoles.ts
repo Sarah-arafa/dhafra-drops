@@ -1,6 +1,6 @@
-// Who can join the pilot, shown on /join.
+// Who can join the pilot, shown on /join. The mosque comes first: it is the whole idea.
 export const ROLES = [
-  { id: "farm", en: ["Date farm", "Send one photo of your water meter each week for 2 weeks. Get a simple card back (some farms get theirs at the end, so we can compare)."], ar: ["مزرعة نخيل", "أرسل صورة عدّاد الماء مرة في الأسبوع لمدة أسبوعين، وتصلك بطاقة بسيطة (بعض المزارع تصلها في النهاية حتى نقارن)."], tone: "bg-palm text-cream" },
-  { id: "ac", en: ["Mosque, majlis or place with ACs", "Let us measure the wudu or AC drain water for one hour. For mosques we ask Awqaf first."], ar: ["مسجد أو مجلس أو مكان فيه مكيّفات", "اسمح لنا بقياس ماء الوضوء أو تصريف المكيّف لمدة ساعة. للمساجد نطلب إذن الأوقاف أولاً."], tone: "bg-turq text-indigo" },
-  { id: "nursery", en: ["Plant nursery", "Show a clay-pot kit next to the young palms you sell."], ar: ["مشتل", "اعرض طقم اليحلة بجانب الفسائل التي تبيعها."], tone: "bg-saffron text-indigo" },
+  { id: "mosque", en: ["Mosque", "Let us measure the wudu water for one hour. Later, maybe, water trees around your mosque. Nothing happens without Awqaf’s approval."], ar: ["مسجد", "اسمح لنا بقياس ماء الوضوء لمدة ساعة. وبعدها ربما نسقي أشجاراً حول مسجدكم. لا شيء يبدأ بدون موافقة الأوقاف."], tone: "bg-turq text-indigo" },
+  { id: "farm", en: ["Farm next to a mosque", "Take a share of the mosque’s wudu water for your young palms or shade trees."], ar: ["مزرعة بجانب مسجد", "خذ حصة من ماء الوضوء لفسائلك الصغيرة أو أشجار الظل."], tone: "bg-palm text-cream" },
+  { id: "nursery", en: ["Plant nursery", "Supply young palms or Ghaf saplings for the first mosque’s rows of trees."], ar: ["مشتل", "وفّر فسائل نخيل أو شتلات غاف لصفوف الأشجار في أول مسجد."], tone: "bg-saffron text-indigo" },
 ] as const;
