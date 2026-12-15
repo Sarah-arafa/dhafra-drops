@@ -12,10 +12,10 @@ export default function Partners() {
     ? [
         ["ما هو؟", "ماء الوضوء يذهب للمجاري كل يوم. نقترح أن يسقي فسائل نخيل وأشجار غاف حول المسجد بدلاً من ذلك: صندوق مصفاة، ومحبس يوزّع الماء على جهات المسجد بالدور، وأنبوب مثقّب مدفون تحت الأشجار."],
         ["الخطوة الأولى", "قياس فقط: سطل وعدّاد على تصريف الوضوء لمدة ساعة بعد صلاة الظهر، وعدّ المصلين. لا تعديل على الأنابيب."],
-        ["الأوقاف", "المساجد تحت إشراف الهيئة العامة للشؤون الإسلامية والأوقاف. لا يبدأ شيء في أي مسجد قبل موافقتها."],
+        ["الأوقاف", "المساجد تحت إشراف الهيئة العامة للشؤون الإسلامية والأوقاف والزكاة. لا يبدأ شيء في أي مسجد قبل موافقتها."],
         ["كم يكلّف المسجد؟", "لا شيء. نحضر السطل والعدّاد بأنفسنا."],
         ["ماذا يلتزم به المسجد لاحقاً؟", "إذا جرّبنا جهة واحدة: تفريغ صندوق المصفاة مرة في الأسبوع. وفي النسخة بدون تقنية: تحويل المحبس مرة في اليوم."],
-        ["هل هو نظيف وجائز؟", "ماء الوضوء من أنظف المياه الرمادية، وبدون ماء المراحيض. ويبقى تحت الأرض. وهو طاهر عند جمهور العلماء، وفي الرياض أيّد حوالي 90٪ من المصلين استخدامه للري."],
+        ["هل هو نظيف وجائز؟", "ماء الوضوء من أنظف المياه الرمادية، وبدون ماء المراحيض. ويبقى تحت الأرض. وهو طاهر (لكن لا يُتوضأ به مرة أخرى) عند جمهور العلماء، وفي استبيان لـ 388 من سكان الرياض أيّد حوالي 90٪ استخدامه للري."],
         ["المزرعة المجاورة", "إذا كانت مزرعة ملاصقة للمسجد، يمكن أن تأخذ حصة لفسائلها الصغيرة، كجهة إضافية في الدور."],
         ["الخصوصية", "لا نصوّر أشخاصاً أبداً. لا يُذكر اسم المسجد أو المزرعة علناً بدون إذن. تستطيع طلب حذف كل شيء."],
         ["كيف أتوقف؟", "أرسل «أوقف» على واتساب. هذا كل شيء."],
@@ -24,10 +24,10 @@ export default function Partners() {
     : [
         ["What is it?", "Wudu water goes down the drain every day. The idea: let it water young palms and Ghaf trees around the mosque instead, with a trap box, a valve that sends water to each side of the mosque in turn, and a buried pipe with holes under the trees."],
         ["The first step", "Measuring only: a bucket and a meter on the wudu drain for one hour after Dhuhr, counting the worshippers. No changes to any pipes."],
-        ["Awqaf", "Mosques are run by the General Authority of Islamic Affairs and Endowments. Nothing starts at any mosque before Awqaf approves."],
+        ["Awqaf", "Mosques are run by the General Authority of Islamic Affairs, Endowments and Zakat. Nothing starts at any mosque before Awqaf approves."],
         ["What does it cost the mosque?", "Nothing. We bring the bucket and the meter."],
         ["What would the mosque do later?", "If one side is trialled: empty the trap box once a week. In the no-tech version, also turn the valve once a day."],
-        ["Is it clean, and is it allowed?", "Wudu water is one of the cleanest kinds of greywater, with no toilet water, and it stays underground. It is pure (tahir) in the majority scholarly view, and in Riyadh about 90% of worshippers supported using it for irrigation."],
+        ["Is it clean, and is it allowed?", "Wudu water is one of the cleanest kinds of greywater, with no toilet water, and it stays underground. It is pure (tahir), though not usable for another wudu, in the majority scholarly view, and in a 2026 survey of 388 Riyadh residents about 90% supported using it for irrigation."],
         ["The farm next door", "If a farm is right next to the mosque, it can take a share for its young palms, as one more side in the turns."],
         ["Privacy", "We never photograph people. The mosque or farm is never named publicly without permission. You can ask for everything to be deleted."],
         ["How do I stop?", "Send “STOP” on WhatsApp. That’s it."],
@@ -53,7 +53,7 @@ export default function Partners() {
           {ar ? "اسأل على واتساب" : "Ask a question on WhatsApp"}
         </a>
       )}
-      <Link href="/mosque" className="inline-flex items-center min-h-11 underline underline-offset-4 text-turq-text">
+      <Link href="/#how" className="inline-flex items-center min-h-11 underline underline-offset-4 text-turq-text">
         {ar ? "شاهد كيف يعمل، بالرسم والأرقام" : "See how it works, with the drawing and numbers"}
       </Link>
     </div>

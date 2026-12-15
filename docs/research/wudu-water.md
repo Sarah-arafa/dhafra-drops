@@ -36,5 +36,16 @@ Collected 15 Dec 2026 for Dhafra Drops Tool 2, "Free water at the mosque". Each 
 
 ## Grown vs young palms (for the farm next door)
 - Young date palm: ~51 L/day (Al-Humaid & Kassem 2005).
-- Grown date palm, summer peak: ~130–190 L/day per tree (ICBA date palm guideline, 2023: https://iiqp.biosaline.org/sites/default/files/2023-11/date-palm-guideline.pdf; multi-year ICBA study cited by TNO 2026). Farmers often apply ~300 L/day, more than the need.
-- So 1,500–2,000 L/day from a busy mosque ≈ 29–39 young palms, or ≈ 7–15 grown palms in summer.
+- Grown date palm, summer peak: ~180 L/day per tree (ICBA / EAD study, The National 2022). Farmers often apply ~300 L/day, more than the need.
+- So ~1,300–2,000 L/day from a busy mosque (modelled) ≈ 25–38 young palms, or ≈ 7–11 grown palms in summer.
+
+## Fact-check corrections (15 Dec 2026)
+- Riyadh 1.5–2.0 m³/day was **modelled**, not measured ("the loop is unmetered, so volumes are modelled"): median 1.62 m³/day, 90% interval 1.26–2.01. The site now says ~1,300–2,000 L, modelled.
+- RTI's 53% wudu share is an **estimate** by elimination (2-minute wudu, 15.2 L/min taps); data from 498 mosques, 2017–18. With a 1-minute wudu it is 46.8%.
+- The ~90% support figure is from **388 Riyadh residents** (convenience sample), not worshippers at the case mosque.
+- Grown date palm: the ICBA guideline PDF now returns 404; its text gave a peak of ~180 L/day. Use ~180 L/day (The National, 2022, ICBA/EAD study). The earlier "130–190" range had no source and was removed.
+- Riyadh filter: fully fouled after ~12–18 months unchanged (planned cycle 3–6 months).
+- Oman 2006 was itself a low-cost unit for small and medium mosques, so "simple" is not the novelty claim.
+- Awqaf's current name: General Authority of Islamic Affairs, Endowments and Zakat.
+- New local number: mature Ghaf at Madinat Zayed uses ~24 L/day (Jan) to ~53 L/day (Jul) (Al Yamani et al. 2018).
+- Groundwater: EAD (2021) says ~60% of water used; reserves 3% fresh, 18% brackish, 79% highly saline; agriculture 84% and forests 12% of groundwater use.

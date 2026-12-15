@@ -2,13 +2,12 @@
 
 import { m } from "motion/react";
 import { ease } from "@/lib/motion";
-import { GROWN_PALM } from "@/lib/rotation";
+import { BUSY_MOSQUE, grownPalms, youngPalms } from "@/lib/rotation";
 
 // "Every wudu waters a tree": wudu (ablution) water → trap box → a valve that takes turns → buried pipes with holes under the trees
 // around the mosque (and the farm next door). AC drip can join as a small bonus.
 // Every number is labelled MEASURED (published study) or ESTIMATE (our arithmetic). Sources are listed at the end.
 
-const PALM = 51.3; // young date palm, litres/day (Al-Humaid & Kassem 2005)
 
 function Fact({ big, unit, text, source, tag }: { big: string; unit: string; text: string; source: string; tag: string }) {
   return (
@@ -29,12 +28,12 @@ function Fact({ big, unit, text, source, tag }: { big: string; unit: string; tex
 function Compare({ lang }: { lang: "en" | "ar" }) {
   const ar = lang === "ar";
   const rows = [
-    { en: "One AC unit (Jeddah)", ar: "مكيّف واحد (جدة)", lo: 56, hi: 56, tag: ar ? "مقاس" : "measured" },
-    { en: "Wudu water, one busy mosque (Riyadh)", ar: "ماء الوضوء، مسجد مزدحم (الرياض)", lo: 1500, hi: 2000, tag: ar ? "مقاس" : "measured" },
+    { en: "One split AC (Jeddah, yearly average)", ar: "مكيّف سبليت واحد (جدة، معدل سنوي)", lo: 56, hi: 56, tag: ar ? "دراسة" : "study" },
+    { en: "Wudu water, one busy mosque (Riyadh)", ar: "ماء الوضوء، مسجد مزدحم (الرياض)", lo: BUSY_MOSQUE[0], hi: BUSY_MOSQUE[1], tag: ar ? "تقدير من نموذج" : "modelled" },
   ];
   const max = 2000;
   return (
-    <div className="space-y-4" role="img" aria-label={ar ? "مقارنة: مكيّف واحد 56 لتراً يومياً، ماء الوضوء في مسجد مزدحم 1500 إلى 2000 لتر يومياً" : "Comparison: one AC 56 litres a day; wudu water at one busy mosque 1,500 to 2,000 litres a day"}>
+    <div className="space-y-4" role="img" aria-label={ar ? "مقارنة: مكيّف واحد 56 لتراً يومياً، ماء الوضوء في مسجد مزدحم 1300 إلى 2000 لتر يومياً" : "Comparison: one AC 56 litres a day; wudu water at one busy mosque 1,300 to 2,000 litres a day"}>
       {rows.map((r, i) => (
         <div key={r.en}>
           <p className="font-semibold text-[16px] mb-1">
@@ -57,7 +56,7 @@ function Compare({ lang }: { lang: "en" | "ar" }) {
           </div>
           <p className="text-[14px] text-ink/80 mt-1">
             {ar ? "يكفي حوالي " : "Enough for about "}
-            <b dir="ltr">{r.lo === r.hi ? Math.round(r.lo / PALM) : `${Math.round(r.lo / PALM)}–${Math.round(r.hi / PALM)}`}</b>
+            <b dir="ltr">{r.lo === r.hi ? Math.max(1, youngPalms(r.lo)) : `${youngPalms(r.lo)}–${youngPalms(r.hi)}`}</b>
             {ar ? " فسيلة صغيرة (تقدير)" : " young palm(s) (estimate)"}
           </p>
         </div>
@@ -66,7 +65,8 @@ function Compare({ lang }: { lang: "en" | "ar" }) {
   );
 }
 
-export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres: number; days: number }) {
+/** The story as separate blocks, so the one-page site can place each under its own tab. Plain function: no hooks. */
+export function storyParts(lang: "en" | "ar", litres: number, days: number) {
   const ar = lang === "ar";
   const H = "font-display text-[32px] text-indigo leading-tight";
   const list = (xs: string[]) => (
@@ -82,27 +82,26 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
         ["أكثر بكثير من المكيّف", "مسجد مزدحم واحد قد ينتج ماءً يكفي عشرات الفسائل، وتصريف المكيّف إضافة صغيرة على نفس الأنبوب."],
         ["بسيط وقليل التكلفة", "صندوق مصفاة ومحبس وأنابيب. بدون مواد كيميائية، وبالجاذبية إن أمكن."],
         ["نظيف وآمن", "لا يدخل فيه ماء المراحيض. ويبقى تحت الأرض في أنبوب مثقّب: بدون برك ولا رائحة ولا تلامس مع الناس."],
-        ["قريب من قلوب الناس", "ماء العبادة يسقي أشجار الحي. وفي الرياض أيّد حوالي 90٪ من المصلين استخدامه للري."],
+        ["قريب من قلوب الناس", "ماء العبادة يسقي أشجار الحي. وفي استبيان لـ 388 من سكان الرياض (2026) أيّد حوالي 90٪ استخدامه للري."],
       ]
     : [
         ["Water that already exists", "Used for wudu five times a day, then sent down the drain. No pumping from the well, no desalination."],
         ["Far more than AC water", "One busy mosque can produce enough for dozens of young palms; the AC drain is a small bonus on the same pipe."],
         ["Simple and cheap", "A trap box, a valve and some pipes. No chemicals, and gravity where the site allows."],
         ["Clean and safe by design", "No toilet water goes in. It stays underground in a pipe with holes: no puddles, no smell, no contact with people."],
-        ["Close to people’s hearts", "Water used for worship waters the neighbourhood’s trees. In Riyadh about 90% of worshippers supported using it for irrigation."],
+        ["Close to people’s hearts", "Water used for worship waters the neighbourhood’s trees. In a 2026 survey of 388 Riyadh residents, about 90% supported using it for irrigation."],
       ];
-  return (
-    <div className="space-y-14">
-      {/* problem + idea */}
+  return {
+    idea: (
       <section className="grid gap-6 md:grid-cols-2 items-start">
         <div>
           <h2 className={H}>{ar ? "المشكلة" : "The problem"}</h2>
           <p className="mt-3 text-[18px] leading-relaxed">
             {ar
-              ? "المياه الجوفية تغطي حوالي 71٪ من احتياجات إمارة أبوظبي، وحوالي 97٪ منها مالحة أصلاً. والأشجار الجديدة في الأحياء والمزارع تُسقى غالباً من الآبار أو بماء محلّى غالٍ."
-              : "Groundwater meets about 71% of Abu Dhabi emirate’s water needs, and about 97% of it is already saline. New trees in neighbourhoods and farms are usually watered from wells or with costly desalinated water."}
+              ? "المياه الجوفية حوالي 60٪ من المياه المستخدمة في إمارة أبوظبي، و3٪ فقط من مخزونها عذب. والمزارع والغابات تستخدم 96٪ منها. وفي الإمارة حوالي 1,900 مسجد عام يذهب ماء وضوئها للمجاري."
+              : "Groundwater is about 60% of the water used in Abu Dhabi emirate, and only 3% of its reserves are fresh. Farms and forests use 96% of it. Meanwhile the emirate’s ~1,900 public mosques send their wudu water down the drain."}
           </p>
-          <p className="mt-2 text-[13px] text-ink/75">EAD Climate Change Adaptation Plan, via Gulf Today (2025)</p>
+          <p className="mt-2 text-[13px] text-ink/75">EAD groundwater feature (2021); RTI International, Water use in mosques (2020)</p>
         </div>
         <div>
           <h2 className={H}>{ar ? "الفكرة" : "The idea"}</h2>
@@ -113,27 +112,27 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
           </p>
         </div>
       </section>
-
-      {/* how much */}
+    ),
+    howMuch: (
       <section className="space-y-6">
         <h2 className={H}>{ar ? "كم ماء؟" : "How much water?"}</h2>
         <div className="grid gap-4 sm:grid-cols-3">
-          <Fact tag={ar ? "مقاس" : "Measured"} big="3–7" unit={ar ? "لتر لكل وضوء" : "L per wudu"} text={ar ? "في حوالي 40 مسجداً في السعودية، ونحو 5–7 لتر في عُمان وماليزيا" : "across about 40 Saudi mosques; about 5–7 L in Oman and Malaysia"} source="Abu Rozaiza (Saudi Arabia); Qatar Univ. (Oman); UiTM (Malaysia)" />
-          <Fact tag={ar ? "مقاس" : "Measured"} big="~53%" unit={ar ? "من ماء المسجد" : "of a mosque’s water"} text={ar ? "يذهب للوضوء في مساجد أبوظبي (حتى 70٪ في المساجد الكبيرة)" : "goes to wudu in Abu Dhabi mosques (up to 70% in large ones)"} source="RTI International, study of ~500 Abu Dhabi mosques (2020)" />
-          <Fact tag={ar ? "مقاس" : "Measured"} big="~51" unit={ar ? "لتر يومياً" : "L a day"} text={ar ? "تحتاجها فسيلة نخل صغيرة" : "is what one young date palm needs"} source="Al-Humaid & Kassem (2005)" />
+          <Fact tag={ar ? "مقاس" : "Measured"} big="3–7" unit={ar ? "لتر لكل وضوء" : "L per wudu"} text={ar ? "في حوالي 40 مسجداً في السعودية، ونحو 5–7 لتر في عُمان وماليزيا" : "across about 40 Saudi mosques; about 5–7 L in Oman and Malaysia"} source="Abu Rozaiza, via Zaied (2016); Al Alawi (2023, Oman); Built Environment Journal (2025, Malaysia)" />
+          <Fact tag={ar ? "تقدير" : "Estimate"} big="~53%" unit={ar ? "من ماء المسجد" : "of a mosque’s water"} text={ar ? "يذهب للوضوء في مساجد أبوظبي، تقديراً (حتى 70٪ في المساجد الكبيرة)" : "goes to wudu in Abu Dhabi mosques, estimated (up to 70% in large ones)"} source="RTI International, data from 498 mosques, 2017–18 (published 2020)" />
+          <Fact tag={ar ? "دراسة" : "Study"} big="~51" unit={ar ? "لتر يومياً" : "L a day"} text={ar ? "تحتاجها فسيلة نخل صغيرة (دراسة حقلية في القصيم)" : "is what one young date palm (offshoot) needs, field study in Qassim, Saudi Arabia"} source="Al-Humaid & Kassem (2005)" />
         </div>
         <div className="rounded-[18px] border-2 border-indigo/15 p-5">
           <p className="font-semibold text-[18px] mb-4">{ar ? "لترات يومياً: مكيّف واحد مقابل ماء الوضوء في مسجد واحد" : "Litres a day: one AC vs the wudu water of one mosque"}</p>
           <Compare lang={lang} />
           <p className="mt-4 text-[16px]">
             {ar
-              ? "ماء الوضوء في مسجد مزدحم أكثر بحوالي 30 مرة من مكيّف واحد. لم نجد قياساً منشوراً لمسجد في الظفرة، لذلك قياسنا الأول هو الخطوة القادمة."
-              : "The wudu water of one busy mosque is about 30 times what one AC drips. We found no published figure for an Al Dhafra mosque, so our own measurement is the next step."}
+              ? "ماء الوضوء في مسجد مزدحم أكثر بحوالي 30 مرة من مكيّف واحد. وحتى المسجد «الصغير» في أبوظبي قد يعطي حتى ~2,500 لتر وضوء يومياً (تقدير من بيانات 2016). لم نجد قياساً منشوراً لمسجد في الظفرة، لذلك قياسنا الأول هو الخطوة القادمة."
+              : "The wudu water of one busy mosque is about 30 times what one AC drips. Even a “small” Abu Dhabi mosque may give up to ~2,500 L of wudu water a day (our estimate from 2016 data). We found no published figure for an Al Dhafra mosque, so our own measurement is the next step."}
           </p>
         </div>
       </section>
-
-      {/* who gets the water: turns + the farm next door */}
+    ),
+    turns: (
       <section className="grid gap-6 md:grid-cols-2">
         <div className="rounded-[18px] border-2 border-indigo/15 p-5">
           <h2 className="font-display text-[26px] text-indigo">{ar ? "من يأخذ الماء؟ الجهات بالدور" : "Who gets the water? The sides take turns"}</h2>
@@ -155,14 +154,14 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
           <h2 className="font-display text-[26px] text-indigo">{ar ? "والمزرعة المجاورة؟" : "And the farm next door?"}</h2>
           <p className="mt-3 text-[17px] leading-relaxed">
             {ar
-              ? `تصبح جهة إضافية إذا كانت قريبة ولا يقطع الأنبوب شارعاً. بصراحة: مسجد مزدحم يكفي ${Math.round(1500 / PALM)}–${Math.round(2000 / PALM)} فسيلة صغيرة، لكن فقط ${Math.floor(1500 / GROWN_PALM[1])}–${Math.floor(2000 / GROWN_PALM[0])} نخلة كبيرة في ذروة الصيف. لذلك نرسله لفسائل المزرعة الجديدة، حيث يُحدث فرقاً.`
-              : `It becomes one more side if it is close and the pipe needs no road crossing. Honestly: a busy mosque is enough for ${Math.round(1500 / PALM)}–${Math.round(2000 / PALM)} young palms, but only ${Math.floor(1500 / GROWN_PALM[1])}–${Math.floor(2000 / GROWN_PALM[0])} grown palms at the summer peak. So it goes to the farm’s new young palms, where it makes a difference.`}
+              ? `تصبح جهة إضافية إذا كانت قريبة ولا يقطع الأنبوب شارعاً. بصراحة: مسجد مزدحم يكفي ${youngPalms(BUSY_MOSQUE[0])}–${youngPalms(BUSY_MOSQUE[1])} فسيلة صغيرة، لكن فقط ${grownPalms(BUSY_MOSQUE[0])}–${grownPalms(BUSY_MOSQUE[1])} نخلة كبيرة في ذروة الصيف. لذلك نرسله لفسائل المزرعة الجديدة، حيث يُحدث فرقاً.`
+              : `It becomes one more side if it is close and the pipe needs no road crossing. Honestly: a busy mosque is enough for ${youngPalms(BUSY_MOSQUE[0])}–${youngPalms(BUSY_MOSQUE[1])} young palms, but only ${grownPalms(BUSY_MOSQUE[0])}–${grownPalms(BUSY_MOSQUE[1])} grown palms at the summer peak. So it goes to the farm’s new young palms, where it makes a difference.`}
           </p>
-          <p className="mt-2 text-[13px] text-ink/75">ICBA date palm guideline (2023): 130–190 L per grown palm per day in summer</p>
+          <p className="mt-2 text-[13px] text-ink/75">Grown palm ~180 L a day at the summer peak: ICBA / EAD study (The National, 2022)</p>
         </div>
       </section>
-
-      {/* clean and allowed */}
+    ),
+    clean: (
       <section className="grid gap-6 md:grid-cols-2">
         <div className="rounded-[18px] bg-mist p-5">
           <h2 className="font-display text-[26px] text-indigo">{ar ? "هل هو نظيف بما يكفي؟" : "Is it clean enough?"}</h2>
@@ -170,12 +169,14 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
             ar
               ? [
                   "من أنظف أنواع المياه الرمادية: يدين ووجه وقدمين، وغالباً بدون صابون، وبدون ماء المراحيض.",
-                  "في عُمان، فلتر رملي مع كلور جعله مطابقاً لمعايير الري. وفي الرياض سقى 117 شجرة بالتنقيط.",
+                  "في عُمان (2006) أوصل فلتر رخيص من الرمل والكربون مع أقراص الكلور ماء الوضوء إلى حدود الري. وفي الرياض يسقي ماء الوضوء المفلتر 117 شجرة شارع بالتنقيط.",
+                  "ماء الوضوء غير المعالج يحمل بكتيريا (في الرياض فوق حدود إعادة الاستخدام السعودية)، لذلك يبقى عندنا تحت الأرض ولا يلمسه أحد.",
                   "الأنبوب المثقّب المدفون في الحصى يُبقي الماء تحت الأرض، فلا يلمسه أحد ولا تتكوّن برك.",
                 ]
               : [
                   "One of the cleanest kinds of greywater: hands, face and feet, mostly without soap, and no toilet water.",
-                  "In Oman a sand filter plus chlorine met irrigation standards. In Riyadh it drip-irrigates 117 trees.",
+                  "In Oman (2006), a low-cost sand-and-carbon filter with chlorine tablets brought wudu water within irrigation limits. In Riyadh, filtered wudu water drip-irrigates 117 street trees.",
+                  "Untreated wudu water still carries bacteria (in Riyadh, above Saudi reuse limits), which is why ours stays underground and never touches people.",
                   "The buried pipe in gravel keeps the water underground, so nobody touches it and no puddles form.",
                 ],
           )}
@@ -185,39 +186,39 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
           {list(
             ar
               ? [
-                  "ماء الوضوء المستعمل طاهر عند جمهور العلماء.",
+                  "ماء الوضوء المستعمل طاهر (لكن لا يُتوضأ به مرة أخرى) عند جمهور العلماء.",
                   "أجاز مجلس الإفتاء الأردني (2015) الري بمياه الصرف المعالجة، وهي أقل نظافة بكثير.",
-                  "في الرياض أيّد حوالي 90٪ من المصلين استخدامه لري الأشجار.",
+                  "في استبيان لـ 388 من سكان الرياض (2026) أيّد حوالي 90٪ استخدامه للري.",
                 ]
               : [
-                  "Used wudu water is pure (tahir) in the majority scholarly view.",
+                  "Used wudu water is pure (tahir), though not usable for another wudu, in the majority scholarly view.",
                   "Jordan’s Iftaa Board (2015) allows irrigation with treated wastewater, which is far less clean.",
-                  "In Riyadh about 90% of worshippers supported using it to water trees.",
+                  "In a 2026 survey of 388 Riyadh residents, about 90% supported using it for irrigation.",
                 ],
           )}
         </div>
       </section>
-
-      {/* done elsewhere + what is different */}
+    ),
+    doneBefore: (
       <section className="space-y-4">
         <h2 className={H}>{ar ? "هل جُرّبت الفكرة من قبل؟" : "Has this been done before?"}</h2>
         <p className="text-[18px] leading-relaxed">
           {ar
-            ? "نعم، وهذا دليل أنها تعمل: عُمان (2006)، و«المسجد الأخضر» في دبي (حوالي 2014)، والبحرين، وتجارب الأوقاف في قطر (2025–2026)، ومسجد في الرياض (2026). معظمها أنظمة مكلفة في مساجد كبيرة أو جديدة، بمضخات ومعالجة كيميائية."
-            : "Yes, which shows it works: Oman (2006), Dubai’s ‘green mosque’ (about 2014), Bahrain, Awqaf pilots in Qatar (2025–2026) and a Riyadh mosque (2026). Most are costly systems in large or new mosques, with pumps and chemical treatment."}
+            ? "نعم، وهذا دليل أنها تعمل. عُمان جرّبت وحدة رخيصة للمساجد الصغيرة والمتوسطة (2006). و«المسجد الأخضر» في دبي (2014)، والبحرين (قواعد للمساجد الجديدة وتجربتان، حوالي 2020)، وتجارب الأوقاف في مسجدين في قطر (منذ يونيو 2025)، ومسجد في الرياض (2026) تستخدم مضخات ومعالجة."
+            : "Yes, which shows it works. Oman tested a low-cost unit for small and medium mosques (2006). Dubai’s green mosque (2014), Bahrain (new-mosque rules and two pilots, about 2020), Qatar Awqaf pilots at two mosques (from June 2025) and a Riyadh mosque (2026) use pumps and treatment."}
         </p>
         <div className="rounded-[18px] bg-turq/15 p-5">
           <p className="font-display text-[22px] text-indigo">{ar ? "ما الجديد في قطرات الظفرة" : "What is new in Dhafra Drops"}</p>
           {list(
             ar
               ? [
-                  "نسخة بسيطة للمساجد الصغيرة في الظفرة: بدون كيماويات، وبالجاذبية أو بمضخة صغيرة فقط.",
+                  "بدون كيماويات: صندوق مصفاة وأنابيب مدفونة، وبالجاذبية أو بمضخة صغيرة.",
                   "جهات المسجد تأخذ دورها: باليد مرة في اليوم، أو بعدّاد يرسل الماء للجهة التي أخذت أقل.",
                   "المزرعة المجاورة جهة إضافية، وكل لتر لكل جهة محسوب.",
                   "لم نجد تجربة منشورة لإعادة استخدام ماء الوضوء في مساجد أبوظبي: نقترحها كتجربة مع الأوقاف.",
                 ]
               : [
-                  "A simple version for small Al Dhafra mosques: no chemicals, gravity or just a small pump.",
+                  "No chemicals: a trap box and buried pipes, with gravity or a small pump.",
                   "The sides of the mosque take turns: by hand once a day, or by a meter that sends water to whichever side has had least.",
                   "The farm next door as one more side, and every litre counted for every side.",
                   "We found no published wudu-water pilot at Abu Dhabi mosques: we propose one with Awqaf.",
@@ -225,8 +226,8 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
           )}
         </div>
       </section>
-
-      {/* why good */}
+    ),
+    whyGood: (
       <section>
         <h2 className={H}>{ar ? "لماذا هي فكرة جيدة" : "Why it’s good"}</h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -238,21 +239,21 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
           ))}
         </ul>
       </section>
-
-      {/* honest limits */}
+    ),
+    limits: (
       <section className="rounded-[18px] bg-saffron/15 p-5">
         <h2 className="font-display text-[26px] text-indigo">{ar ? "حدودها بصراحة" : "Honest limits"}</h2>
         {list(
           ar
             ? [
-                "المساجد في أبوظبي تحت إشراف الهيئة العامة للشؤون الإسلامية والأوقاف: لا تعديل على الأنابيب بدون موافقتهم، وقواعد إعادة استخدام المياه الرمادية في أبوظبي تحتاج تأكيداً.",
+                "المساجد في أبوظبي تحت إشراف الهيئة العامة للشؤون الإسلامية والأوقاف والزكاة: لا تعديل على الأنابيب بدون موافقتهم، وقواعد إعادة استخدام المياه الرمادية في أبوظبي تحتاج تأكيداً.",
                 "المصفاة والأنبوب المثقّب قد ينسدّان: يُفرّغ صندوق المصفاة أسبوعياً، ويُغسل الأنبوب كل بضعة أشهر.",
                 "تصريف الوضوء عند مستوى الأرض والأنبوب تحتها: الأشجار في حوض أخفض، أو مضخة صغيرة.",
                 "الكمية تتغيّر: أكثر يوم الجمعة وفي رمضان، والأشجار تحتاج أكثر في الصيف.",
                 "للري فقط، وليس للشرب أبداً. والمزرعة المجاورة تأخذ إضافة صغيرة، لا تكفي نخلها الكبير.",
               ]
             : [
-                "Abu Dhabi mosques are run by the General Authority of Islamic Affairs and Endowments (Awqaf): no plumbing changes without them, and Abu Dhabi’s rules on reusing greywater still need confirming.",
+                "Abu Dhabi mosques are run by the General Authority of Islamic Affairs, Endowments and Zakat (Awqaf): no plumbing changes without them, and Abu Dhabi’s rules on reusing greywater still need confirming.",
                 "The trap and the pipe holes can clog: the caretaker empties the trap box weekly, and the pipe is flushed every few months.",
                 "The wudu drain sits at floor level with the pipe below it: plant the trees in a lower bed, or use a small pump.",
                 "Supply varies: more on Fridays and in Ramadan, while trees need most in summer.",
@@ -260,8 +261,8 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
               ],
         )}
       </section>
-
-      {/* how it's built + our measurements */}
+    ),
+    built: (
       <section className="rounded-[18px] bg-indigo text-cream p-6 space-y-6">
         <h2 className="font-display text-[30px]">{ar ? "كيف نركّبها" : "How it’s built"}</h2>
         <ol className="grid gap-3 sm:grid-cols-5">
@@ -290,18 +291,20 @@ export function MosqueStory({ lang, litres, days }: { lang: "en" | "ar"; litres:
           </p>
         )}
       </section>
-
-      {/* sources */}
+    ),
+    sources: (
       <section className="text-[13px] text-ink/80 space-y-1">
         <p className="font-semibold text-[15px] text-ink">{ar ? "المصادر" : "Sources"}</p>
-        <p>Applied Water Science review of mosque ablution water (Springer, 2016): link.springer.com/article/10.1007/s13201-016-0407-2</p>
-        <p>RTI International, Water use in mosques (Abu Dhabi, 2020): rti.org/rti-press-publication/water-use-mosques</p>
-        <p>Riyadh mosque ablution-water reuse, Sustainability 18(23) 12048 (MDPI, 2026): mdpi.com/2071-1050/18/23/12048</p>
-        <p>Low-cost greywater treatment in Oman (Middle East Institute): mei.edu/publication/low-cost-methods-treat-greywater-case-study-oman</p>
-        <p>Qatar Awqaf ablution-water pilots (The Peninsula, June 2025); Khalifa Al Tajer green mosque, Dubai (Khaleej Times)</p>
-        <p>Jordan Iftaa Board Resolution 217 (2015); AlGhamdi et al. (2024) AC condensate, Jeddah; Al-Humaid &amp; Kassem (2005)</p>
-        <p>ICBA date palm irrigation guideline (2023), peak use 130–190 L per palm per day: iiqp.biosaline.org/sites/default/files/2023-11/date-palm-guideline.pdf</p>
+        <p>Zaied (2016), Applied Water Science 7:2329, citing Abu Rozaiza (≈40 Saudi mosques): link.springer.com/article/10.1007/s13201-016-0407-2</p>
+        <p>Marinshaw &amp; Qawasmeh, Water use in mosques, RTI International (2020; 498 Abu Dhabi mosques): rti.org/rti-press-publication/water-use-mosques</p>
+        <p>Kotbi, Al-Muqbil &amp; Kotbi (2026), Sustainability 18(23) 12048, Riyadh mosque (volumes modelled; survey of 388 residents): mdpi.com/2071-1050/18/23/12048</p>
+        <p>Prathapar et al. (2006), Int. J. Environmental Studies 63(3), Oman: doi.org/10.1080/00207230600773257</p>
+        <p>Khaleej Times (2014) Dubai green mosque; Zawya (~2020) Bahrain; The Peninsula (June 2025) Qatar Awqaf pilots</p>
+        <p>Jordan Iftaa Board Resolution 217 (2015); islamweb fatwa 468985 (used water: pure, not purifying)</p>
+        <p>Al-Humaid &amp; Kassem (2005), young date palm 51.3 L/day; Al Yamani et al. (2018), Agricultural Water Management 203, Ghaf at Madinat Zayed</p>
+        <p>The National (25 Feb 2022), ICBA / EAD date palm study: ~180 L/day at summer peak; EAD groundwater feature (2021)</p>
+        <p>AlGhamdi et al. (2024), Sustainable Water Resources Management, AC condensate in Jeddah (yearly average)</p>
       </section>
-    </div>
-  );
+    ),
+  };
 }

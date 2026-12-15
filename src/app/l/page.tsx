@@ -103,7 +103,7 @@ function MyFarm() {
         {(
           [
             ["/how", lang === "ar" ? "كيف نعرف أنها تنجح" : "How we know it works", true],
-            ["/mosque", lang === "ar" ? "كل وضوء يسقي شجرة" : "Every wudu waters a tree", false],
+            ["/#idea", lang === "ar" ? "كل وضوء يسقي شجرة" : "Every wudu waters a tree", false],
             ["/", lang === "ar" ? "العودة للقصة" : "Back to the story", false],
           ] as const
         ).map(([href, label, main]) => (

@@ -4,17 +4,33 @@ import Link from "next/link";
 import { m } from "motion/react";
 import { SaduBand } from "@/components/Motifs";
 import { MosqueWaterHero } from "@/components/drops/MosqueWaterHero";
-import { WellSection } from "@/components/drops/WellSection";
+import { SectionTabs } from "@/components/SectionTabs";
+import { storyParts } from "@/components/MosqueStory";
+import { useStore } from "@/lib/store";
 import { useLang } from "@/lib/i18n";
 import { ease } from "@/lib/motion";
-import { BUSY_MOSQUE, GROWN_PALM, YOUNG_PALM } from "@/lib/rotation";
+import { BUSY_MOSQUE, grownPalms, youngPalms } from "@/lib/rotation";
 
-// Home: "Every wudu waters a tree." The farm meter-photo league still lives at /l, /how and /team, but is no longer on the public story.
+// One page, tabs on top: the idea → how it works → numbers → farm next door → clean & allowed → join.
+// The parked farm meter-photo league still lives at /l, /how and /team.
 export default function Story() {
   const { t, lang } = useLang();
   const ar = lang === "ar";
+  const s = useStore();
+  const litres = s.drops.reduce((a, d) => a + d.litres, 0);
+  const days = new Set(s.drops.map((d) => d.date)).size;
+  const story = storyParts(lang, litres, days);
+  const tabs = [
+    { id: "idea", label: ar ? "الفكرة" : "The idea" },
+    { id: "how", label: ar ? "كيف يعمل" : "How it works" },
+    { id: "numbers", label: ar ? "الأرقام" : "The numbers" },
+    { id: "farm", label: ar ? "المزرعة المجاورة" : "Farm next door" },
+    { id: "ok", label: ar ? "نظيف وجائز؟" : "Clean & allowed?" },
+    { id: "join", label: ar ? "انضم" : "Join" },
+  ];
   const H2 = "font-display text-[34px] sm:text-[38px] text-indigo leading-tight";
-  const rise = (i: number) => ({ initial: { opacity: 0, y: 14 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { delay: i * 0.08, duration: 0.35, ease: ease.out } });
+  // content is visible by default: no fade-ins that leave blank gaps
+  const rise = (i: number) => ({ "data-i": i });
 
   const steps = ar
     ? [
@@ -25,7 +41,7 @@ export default function Story() {
       ]
     : [
         ["Wudu water", "drains from the wudu area floor. No toilet water."],
-        ["A trap box", "a mesh catches hair and sand. Emptied once a week."],
+        ["A trap box", "a mesh catches hair, sand and any soap residue. Emptied once a week."],
         ["A valve that takes turns", "each side of the mosque gets its turn, and the farm next door if it wants."],
         ["A buried pipe with holes", "laid in gravel under the trees, so water reaches the roots with no puddles."],
       ];
@@ -81,28 +97,24 @@ export default function Story() {
         ["عدل", "كل شجرة تأخذ نصيبها، ولا تُنسى جهة."],
         ["لا غرق", "التربة تجف بين الريّات، فلا تبقى مبللة وحامضة."],
         ["صابون أقل في مكان واحد", "بقايا الصابون لا تنزل كل يوم على نفس الجذور."],
-        ["كل لتر محسوب", "العدّاد يقول: «الجهة أ أخذت 375 لتراً اليوم»."],
+        ["كل لتر محسوب", "العدّاد يقول: «الجهة أ أخذت 250 لتراً اليوم»."],
       ]
     : [
         ["Fair", "Every tree gets its share; no side is forgotten."],
         ["No waterlogging", "Soil dries a little between turns, so it doesn’t stay wet and sour."],
         ["Less soap in one spot", "Soap residue doesn’t land on the same roots every day."],
-        ["Every litre counted", "The meter can say: “Side A got 375 L today.”"],
+        ["Every litre counted", "The meter can say: “Side A got 250 L today.”"],
       ];
 
   const lo = BUSY_MOSQUE[0];
   const hi = BUSY_MOSQUE[1];
-  const facts = [
-    ["3–7 L", ar ? "لكل وضوء (مقاس في السعودية وعُمان وماليزيا)" : "per wudu (measured in Saudi Arabia, Oman, Malaysia)"],
-    ["~53%", ar ? "من ماء مساجد أبوظبي يذهب للوضوء (دراسة ~500 مسجد)" : "of Abu Dhabi mosques’ water goes to wudu (study of ~500 mosques)"],
-    [`${lo.toLocaleString("en-US")}–${hi.toLocaleString("en-US")} L`, ar ? "يومياً من مسجد مزدحم واحد (مقاس، الرياض)" : "a day from one busy mosque (measured, Riyadh)"],
-    [`≈ ${Math.round(lo / YOUNG_PALM)}–${Math.round(hi / YOUNG_PALM)}`, ar ? "فسيلة صغيرة يمكن سقيها (تقدير)" : "young palms it could water (estimate)"],
-  ] as const;
 
   return (
     <>
+      <SectionTabs tabs={tabs} dark />
+
       {/* 1. the idea in five words + the live drawing */}
-      <section className="bg-indigo text-cream overflow-hidden">
+      <section id="idea" className="bg-indigo text-cream overflow-hidden scroll-mt-12">
         <div className="mx-auto max-w-6xl px-5 pt-6 lg:pt-10 pb-12 grid gap-6 lg:gap-8 lg:grid-cols-[1fr_1.15fr] items-center">
           <div>
             <m.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: ease.out }} className="hidden lg:block font-display text-[68px] leading-[1] [text-wrap:balance]">
@@ -120,12 +132,9 @@ export default function Story() {
               ))}
             </ol>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/mosque" className="press inline-flex items-center min-h-[52px] px-6 rounded-full bg-saffron text-indigo font-bold text-[17px]">
-                {ar ? "القصة الكاملة بالأرقام" : "The full story, with numbers"}
-              </Link>
-              <Link href="/partners" className="press inline-flex items-center min-h-[52px] px-5 rounded-full bg-palm text-cream font-semibold text-[16px]">
+              <a href="#join" className="press inline-flex items-center min-h-[52px] px-6 rounded-full bg-saffron text-indigo font-bold text-[17px]">
                 {ar ? "مسجد أو مزرعة قريبة؟ انضم للتجربة" : "A mosque or a farm nearby? Join the pilot"}
-              </Link>
+              </a>
             </div>
           </div>
           <div className="order-first lg:order-none">
@@ -136,35 +145,8 @@ export default function Story() {
         <SaduBand />
       </section>
 
-      {/* 2. the problem */}
-      <section className="mx-auto max-w-6xl px-5 py-14">
-        <WellSection lang={lang} />
-      </section>
-
-      {/* 3. the numbers */}
-      <section className="bg-mist">
-        <div className="mx-auto max-w-6xl px-5 py-14">
-          <h2 className={H2}>{ar ? "كم ماء يذهب للمجاري؟" : "How much water goes down the drain?"}</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {facts.map(([big, text], i) => (
-              <m.div key={big} {...rise(i)} className="rounded-[18px] bg-white p-5">
-                <p className="font-display text-[34px] leading-none text-turq-text" dir="ltr">
-                  {big}
-                </p>
-                <p className="mt-2 text-[16px] leading-snug">{text}</p>
-              </m.div>
-            ))}
-          </div>
-          <p className="mt-4 text-[16px] max-w-3xl">
-            {ar
-              ? "لم نجد قياساً منشوراً لمسجد في الظفرة، لذلك أول خطوة هي قياس ماء الوضوء في مسجد واحد، بموافقة الأوقاف."
-              : "We found no published figure for an Al Dhafra mosque, so step one is measuring the wudu water at one mosque, with Awqaf’s approval."}
-          </p>
-        </div>
-      </section>
-
-      {/* 4. two ways to run it */}
-      <section className="mx-auto max-w-6xl px-5 py-14">
+      {/* 2. how it works: two ways to run it */}
+      <section id="how" className="mx-auto max-w-6xl px-5 py-14 scroll-mt-12">
         <h2 className={H2}>{ar ? "طريقتان للتشغيل" : "Two ways to run it"}</h2>
         <p className="mt-2 text-[18px] max-w-3xl">
           {ar ? "يعمل بدون أي تقنية، ويصبح أذكى بعدّاد. أي مسجد يستطيع أن يبدأ بالبسيط." : "It works with zero tech, and gets smarter with a meter. Any mosque can start simple."}
@@ -201,8 +183,45 @@ export default function Story() {
         </div>
       </section>
 
-      {/* 6. the farm next door */}
-      <section className="mx-auto max-w-6xl px-5 py-14 grid gap-8 md:grid-cols-[1.2fr_1fr] items-start">
+      {/* fitting it to a real mosque */}
+      <section className="mx-auto max-w-6xl px-5 py-14">
+        <h2 className={H2}>{ar ? "تركيبه في مسجد حقيقي" : "Fitting it to a real mosque"}</h2>
+        <dl className="mt-6 grid gap-x-8 gap-y-5 md:grid-cols-2">
+          {(ar
+            ? [
+                ["مستوى التصريف", "إذا كان تصريف الوضوء أعلى من أحواض الأشجار، يكفي الميل. وإن لم يكن، حوض صغير ومضخة صغيرة."],
+                ["الفائض", "إذا امتلأت المصفاة أو ارتوت الأحواض، يذهب الماء للمجاري كما اليوم. لا شيء يرجع داخل المسجد."],
+                ["وقت القائم على المسجد", "دقيقتان يومياً لتحويل المحبس (بدون تقنية)، وتفريغ المصفاة مرة في الأسبوع."],
+                ["التكلفة", "تُسعَّر لكل مسجد مع سبّاك مرخّص بعد زيارة الموقع. لا نضع رقماً قبل ذلك."],
+                ["تحت الأرض دائماً", "ماء الوضوء غير صالح للشرب. يبقى في أنابيب مدفونة، فلا يلمسه أحد ولا تتكوّن برك."],
+                ["بدل ماء آخر", "كثير من أشجار المساجد تُسقى اليوم بماء البلدية أو الآبار. كل لتر وضوء يسقيها هو لتر لا يُضخ ولا يُحلّى."],
+              ]
+            : [
+                ["Drain level", "If the wudu drain sits above the tree beds, a gentle slope is enough. If not, a small sump and a small pump."],
+                ["Overflow", "If the trap is full or the beds are soaked, water goes to the sewer as it does today. Nothing backs up into the mosque."],
+                ["Caretaker time", "About two minutes a day to turn the valve (no-tech version), and emptying the trap once a week."],
+                ["Cost", "Quoted per mosque with a licensed plumber after a site visit. No figure until then."],
+                ["Always underground", "Wudu water is not for drinking. It stays in buried pipes, so nobody touches it and no puddles form."],
+                ["Replacing other water", "Many mosque trees are watered today with municipal or well water. Every litre of wudu water used is a litre not pumped or desalinated."],
+              ]
+          ).map(([k, v]) => (
+            <div key={k} className="border-t-2 border-indigo/15 pt-3">
+              <dt className="font-display text-[22px] text-indigo">{k}</dt>
+              <dd className="mt-1 text-[17px] leading-snug">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* 3. the numbers */}
+      <section id="numbers" className="bg-mist scroll-mt-12">
+        <div className="mx-auto max-w-6xl px-5 py-14 space-y-8">
+          {story.howMuch}
+        </div>
+      </section>
+
+      {/* 4. the farm next door */}
+      <section id="farm" className="mx-auto max-w-6xl px-5 py-14 scroll-mt-12 grid gap-8 md:grid-cols-[1.2fr_1fr] items-start">
         <div>
           <h2 className={H2}>{ar ? "والمزرعة المجاورة؟" : "And the farm next door?"}</h2>
           <p className="mt-3 text-[18px] leading-relaxed">
@@ -223,17 +242,64 @@ export default function Story() {
           <p className="font-display text-[24px] text-indigo">{ar ? "بصراحة، كم يساعد؟" : "Honestly, how much does it help?"}</p>
           <p className="mt-2 text-[17px] leading-relaxed">
             {ar
-              ? `مسجد مزدحم (${lo.toLocaleString("en-US")}–${hi.toLocaleString("en-US")} لتر يومياً) يكفي حوالي ${Math.round(lo / YOUNG_PALM)}–${Math.round(hi / YOUNG_PALM)} فسيلة صغيرة، لكن فقط ${Math.floor(lo / GROWN_PALM[1])}–${Math.floor(hi / GROWN_PALM[0])} نخلة كبيرة في ذروة الصيف. لمزرعة كبيرة هذه إضافة صغيرة، ولفسائلها الجديدة فرق حقيقي.`
-              : `A busy mosque (${lo.toLocaleString("en-US")}–${hi.toLocaleString("en-US")} L a day) is enough for about ${Math.round(lo / YOUNG_PALM)}–${Math.round(hi / YOUNG_PALM)} young palms, but only ${Math.floor(lo / GROWN_PALM[1])}–${Math.floor(hi / GROWN_PALM[0])} grown palms at the summer peak. For a big farm that is a small top-up; for its new young palms it is a real difference.`}
+              ? `مسجد مزدحم (حوالي ${lo.toLocaleString("en-US")}–${hi.toLocaleString("en-US")} لتر يومياً، تقدير) يكفي ${youngPalms(lo)}–${youngPalms(hi)} فسيلة صغيرة، لكن فقط ${grownPalms(lo)}–${grownPalms(hi)} نخلة كبيرة في ذروة الصيف. لمزرعة كبيرة هذه إضافة صغيرة، ولفسائلها الجديدة فرق حقيقي.`
+              : `A busy mosque (about ${lo.toLocaleString("en-US")}–${hi.toLocaleString("en-US")} L a day, modelled) is enough for ${youngPalms(lo)}–${youngPalms(hi)} young palms, but only ${grownPalms(lo)}–${grownPalms(hi)} grown palms at the summer peak. For a big farm that is a small top-up; for its new young palms it is a real difference.`}
           </p>
-          <p className="mt-2 text-[13px] text-ink/75">{ar ? "الفسيلة الصغيرة: 51 لتراً يومياً (الحميد وقاسم 2005). النخلة الكبيرة: 130–190 لتراً يومياً في الصيف (إيكبا)." : "Young palm: 51 L a day (Al-Humaid & Kassem 2005). Grown palm: 130–190 L a day in summer (ICBA)."}</p>
+          <p className="mt-2 text-[13px] text-ink/75">
+            {ar
+              ? "الفسيلة: ~51 لتراً يومياً (دراسة حقلية، القصيم، 2005). النخلة الكبيرة: ~180 لتراً يومياً في ذروة الصيف، والمزارعون يسقون غالباً ~300 (دراسة إيكبا وهيئة البيئة، ذا ناشونال 2022)."
+              : "Young palm: ~51 L a day (field study, Qassim, 2005). Grown palm: ~180 L a day at the summer peak; farmers often apply ~300 (ICBA / EAD study, The National 2022)."}
+          </p>
         </div>
       </section>
 
-      {/* 7. join */}
-      <section className="bg-mist">
-        <div className="mx-auto max-w-6xl px-5 py-12 flex flex-wrap items-center justify-between gap-6">
-          <div className="flex-1 min-w-[280px]">
+      {/* 5. clean, allowed, done before, honest limits */}
+      <section id="ok" className="bg-mist scroll-mt-12">
+        <div className="mx-auto max-w-6xl px-5 py-14 space-y-12">
+          {story.clean}
+          {story.doneBefore}
+          {story.limits}
+        </div>
+      </section>
+
+      {/* 6. join: how a pilot starts, who can join, sources */}
+      <section id="join" className="mx-auto max-w-6xl px-5 py-14 scroll-mt-12 space-y-10">
+        <div>
+          <h2 className={H2}>{ar ? "أول مسجد: خطوة بخطوة" : "The first mosque, step by step"}</h2>
+          <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {(ar
+              ? [
+                  ["خطاب للأوقاف", "نطلب الموافقة قبل أي شيء."],
+                  ["قياس ساعة واحدة", "سطل وعدّاد على تصريف الوضوء بعد الظهر، وعدّ المصلين."],
+                  ["جهة واحدة لـ 4 أسابيع", "صف واحد من الفسائل، بدون تقنية أولاً."],
+                  ["كل لتر يُسجَّل", "اللترات لكل يوم ولكل جهة، تُشارك مع المسجد والأوقاف."],
+                ]
+              : [
+                  ["A letter to Awqaf", "We ask for approval before anything else."],
+                  ["Measure for one hour", "A bucket and meter on the wudu drain after Dhuhr, counting the worshippers."],
+                  ["One side for 4 weeks", "One row of young palms, no-tech version first."],
+                  ["Every litre logged", "Litres per day and per side, shared with the mosque and Awqaf."],
+                ]
+            ).map(([title, text], i) => (
+              <li key={title} className="rounded-[18px] bg-indigo text-cream p-5">
+                <span className="grid place-items-center h-10 w-10 rounded-full bg-turq text-indigo font-display text-[22px]">{i + 1}</span>
+                <p className="mt-3 font-display text-[22px]">{title}</p>
+                <p className="mt-1 text-[16px] text-cream/90 leading-snug">{text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 text-[16px]">
+            {litres > 0
+              ? ar
+                ? `قسنا حتى الآن ${litres.toLocaleString("en-US")} لتر في ${days} يوم.`
+                : `Measured so far: ${litres.toLocaleString("en-US")} litres over ${days} day${days === 1 ? "" : "s"}.`
+              : ar
+                ? "لم نقِس أي مسجد بعد. هذه هي الخطوة الأولى."
+                : "No mosque measured yet. That is step one."}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-6 rounded-[18px] bg-mist p-6">
+          <div className="flex-1 min-w-[260px]">
             <h2 className={H2}>{ar ? "أول مسجد في الظفرة" : "The first mosque in Al Dhafra"}</h2>
             <p className="mt-2 text-[18px] max-w-2xl">
               {ar
@@ -245,11 +311,12 @@ export default function Story() {
             <Link href="/join" className="press inline-flex items-center min-h-[52px] px-6 rounded-full bg-indigo text-cream font-bold text-[17px]">
               {ar ? "انضم للتجربة" : "Join the pilot"}
             </Link>
-            <Link href="/mosque" className="press inline-flex items-center min-h-[52px] px-5 rounded-full border-2 border-indigo/30 text-indigo font-semibold text-[16px]">
-              {ar ? "هل هو نظيف؟ هل هو جائز؟" : "Is it clean? Is it allowed?"}
+            <Link href="/partners" className="press inline-flex items-center min-h-[52px] px-5 rounded-full border-2 border-indigo/30 text-indigo font-semibold text-[16px]">
+              {ar ? "لإمام المسجد: كل التفاصيل" : "For the imam: all the details"}
             </Link>
           </div>
         </div>
+        {story.sources}
       </section>
     </>
   );

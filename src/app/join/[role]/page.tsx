@@ -150,7 +150,7 @@ export default function JoinRole({ params }: { params: Promise<{ role: string }>
               </button>
             </div>
           )}
-          <Link href="/mosque" className="press flex items-center justify-center min-h-14 rounded-full bg-saffron text-indigo font-bold text-[17px]">
+          <Link href="/#how" className="press flex items-center justify-center min-h-14 rounded-full bg-saffron text-indigo font-bold text-[17px]">
             {ar ? "كيف يسقي ماء الوضوء الأشجار" : "How wudu water waters trees"}
           </Link>
           {href && (
