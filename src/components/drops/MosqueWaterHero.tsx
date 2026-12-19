@@ -490,51 +490,40 @@ export function MosqueWaterHero({ lang }: { lang: "en" | "ar" }) {
     </div>
   );
 
-  // the controls, shown after the story
+  // the controls, shown after the story: one button and one sentence first; everything else under "More options"
   function controls() {
     return (
-      <div className="rounded-[18px] bg-indigo-soft p-4 space-y-4" dir={dir}>
+      <div className="rounded-[18px] bg-indigo-soft p-4 sm:p-5 space-y-4" dir={dir}>
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[19px] font-bold">{T("Your turn: change anything.", "دورك: غيّر أي شيء.")}</p>
+          <p className="text-[19px] font-bold">{T("Your turn", "دورك")}</p>
           <button onClick={() => setStory(0)} className="text-[14px] underline text-cream/85">
             {T("Watch the story again ↻", "شاهد القصة مرة أخرى ↻")}
           </button>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full bg-indigo p-1 text-[15px] font-bold" role="radiogroup" aria-label={T("How it runs", "طريقة التشغيل")}>
-            {(
-              [
-                ["manual", T("✋ By hand", "✋ باليد")],
-                ["smart", T("⏱ Smart meter", "⏱ عدّاد ذكي")],
-              ] as const
-            ).map(([id, label]) => (
-              <button key={id} role="radio" aria-checked={mode === id} onClick={() => setMode(id)} className={`rounded-full px-4 min-h-10 ${mode === id ? "bg-turq text-indigo" : "text-cream/85"}`}>
-                {label}
-              </button>
-            ))}
-          </div>
-          {mode === "manual" && (
-            <button onClick={nextDay} className="press rounded-full bg-saffron text-indigo px-4 min-h-10 font-bold text-[15px]">
-              {T(`Day ${day + 1} · Next day ▸`, `اليوم ${day + 1} · اليوم التالي ◂`)}
-            </button>
-          )}
-          <button onClick={() => setFarm((v) => !v)} aria-pressed={farm} className={`press rounded-full px-4 min-h-10 font-bold text-[15px] border-2 ${farm ? "bg-cream text-indigo border-cream" : "border-cream/40 text-cream/90"}`}>
-            {farm ? "✓ " : "+ "}
-            {T("Farm next door", "المزرعة المجاورة")}
-          </button>
-        </div>
-        <p className="text-[16px] font-semibold text-turq">{mode === "manual" ? T("One side a day: a deep soak.", "جهة كل يوم: رية عميقة.") : T("The least-watered side goes next.", "الجهة الأقل ماءً تأخذ الدور.")}</p>
 
-        <div className="space-y-1.5" role="group" aria-label={T("Litres today per side", "لترات اليوم لكل جهة")}>
+        <p className="text-[22px] sm:text-[24px] font-bold leading-snug">
+          {mode === "manual"
+            ? T(`Day ${day + 1}: today the water goes to `, `اليوم ${day + 1}: اليوم يذهب الماء إلى `)
+            : T("The meter sends the water to the side with the least: ", "العدّاد يرسل الماء للجهة الأقل: ")}
+          <span className="text-turq">{name(now)}</span>
+        </p>
+
+        {mode === "manual" && (
+          <button onClick={nextDay} className="press w-full sm:w-auto rounded-full bg-saffron text-indigo px-6 min-h-12 font-bold text-[18px]">
+            {T("Next day ▸", "اليوم التالي ◂")}
+          </button>
+        )}
+
+        <div className="space-y-1.5" role="group" aria-label={T("Litres per side", "لترات لكل جهة")}>
           {zones.map((z) => {
             const v = tally[z] ?? 0;
             return (
-              <div key={z} className="flex items-center gap-2 text-[14px]">
-                <span className={`w-32 shrink-0 ${now === z ? "font-bold text-turq" : "text-cream/85"}`}>{name(z)}</span>
+              <div key={z} className="flex items-center gap-2 text-[15px]">
+                <span className={`w-28 sm:w-32 shrink-0 ${now === z ? "font-bold text-turq" : "text-cream/85"}`}>{name(z)}</span>
                 <div className="flex-1 h-4 rounded-full bg-indigo overflow-hidden" dir={dir}>
                   <m.div className="h-full rounded-full bg-turq" initial={false} animate={{ width: `${Math.min(100, (v / target) * 100)}%` }} transition={{ duration: 0.5, ease: ease.out }} />
                 </div>
-                <span className="w-24 text-end tabular-nums" dir={dir}>
+                <span className="w-20 text-end tabular-nums" dir={dir}>
                   {Math.round(v)} {L}
                 </span>
               </div>
@@ -542,65 +531,75 @@ export function MosqueWaterHero({ lang }: { lang: "en" | "ar" }) {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[15px] font-semibold">{T("Wudu today", "وضوء اليوم")}</span>
-          <div className="inline-flex items-center rounded-full bg-indigo" dir="ltr">
-            <button onClick={() => setWudu((w) => Math.max(50, w - 50))} className="press h-10 w-10 rounded-full text-[22px] font-bold" aria-label={T("Fewer", "أقل")}>
-              −
-            </button>
-            <span className="min-w-14 text-center font-display text-[22px] text-turq tabular-nums">{wudu}</span>
-            <button onClick={() => setWudu((w) => Math.min(800, w + 50))} className="press h-10 w-10 rounded-full text-[22px] font-bold" aria-label={T("More", "أكثر")}>
-              +
-            </button>
-          </div>
-          {(
-            [
-              [80, T("Small", "صغير")],
-              [200, T("Town", "بلدة")],
-              [400, T("Friday", "جمعة")],
-            ] as const
-          ).map(([n, label]) => (
-            <button key={n} onClick={() => setWudu(n)} className={`press rounded-full px-3 min-h-9 text-[14px] font-semibold border ${wudu === n ? "bg-cream text-indigo border-cream" : "border-cream/30 text-cream/90"}`}>
-              {label}
-            </button>
-          ))}
-        </div>
+        <p className="text-[17px] leading-snug">
+          {T(`${wudu} people make wudu → `, `${wudu} شخص يتوضأ ← `)}
+          <span className="font-bold text-turq" dir={dir}>
+            {litres.toLocaleString("en-US")} {L}
+          </span>
+          {T(" a day → water for ", " يومياً ← ماء لـ ")}
+          <span className="font-bold text-saffron" dir="ltr">
+            {unit(litres)}
+          </span>{" "}
+          {unitWord}.
+          <span className="block text-[13px] text-cream/70">{T("Example numbers, not measured yet.", "أرقام مثال، لم تُقَس بعد.")}</span>
+        </p>
 
-        <div>
-          <p className="text-[18px] leading-snug">
-            <span className="font-display text-[30px] text-turq" dir={dir}>
-              {litres.toLocaleString("en-US")} {L}
-            </span>{" "}
-            ≈{" "}
-            <span className="font-display text-[30px] text-saffron" dir="ltr">
-              {unit(litres)}
-            </span>{" "}
-            {unitWord}
-          </p>
-          <div className="mt-2 inline-flex flex-wrap rounded-full bg-indigo p-1 text-[13px] font-semibold" role="radiogroup" aria-label={T("Tree type", "نوع الشجر")}>
-            {(
-              [
-                ["young", T("🌱 Young palms", "🌱 فسائل")],
-                ["ghaf", T("🌳 Ghaf (July)", "🌳 غاف (يوليو)")],
-                ["grown", T("🌴 Grown palms (summer)", "🌴 نخل كبير (صيف)")],
-              ] as const
-            ).map(([id, label]) => (
-              <button key={id} role="radio" aria-checked={tree === id} onClick={() => setTree(id)} className={`rounded-full px-3 min-h-9 ${tree === id ? "bg-cream text-indigo" : "text-cream/85"}`}>
-                {label}
+        <details className="rounded-[14px] bg-indigo/60 px-3 py-2">
+          <summary className="cursor-pointer text-[15px] font-semibold">{T("More options", "خيارات أكثر")}</summary>
+          <div className="mt-3 space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex rounded-full bg-indigo p-1 text-[14px] font-bold" role="radiogroup" aria-label={T("How it runs", "طريقة التشغيل")}>
+                {(
+                  [
+                    ["manual", T("✋ By hand", "✋ باليد")],
+                    ["smart", T("⏱ Smart meter", "⏱ عدّاد ذكي")],
+                  ] as const
+                ).map(([id, label]) => (
+                  <button key={id} role="radio" aria-checked={mode === id} onClick={() => setMode(id)} className={`rounded-full px-4 min-h-10 ${mode === id ? "bg-turq text-indigo" : "text-cream/85"}`}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <button onClick={() => setFarm((v) => !v)} aria-pressed={farm} className={`press rounded-full px-4 min-h-10 font-bold text-[14px] border-2 ${farm ? "bg-cream text-indigo border-cream" : "border-cream/40 text-cream/90"}`}>
+                {farm ? "✓ " : "+ "}
+                {T("Farm next door", "المزرعة المجاورة")}
               </button>
-            ))}
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[14px] font-semibold">{T("Mosque size", "حجم المسجد")}</span>
+              {(
+                [
+                  [80, T("Small", "صغير")],
+                  [200, T("Town", "بلدة")],
+                  [400, T("Friday", "جمعة")],
+                ] as const
+              ).map(([n, label]) => (
+                <button key={n} onClick={() => setWudu(n)} className={`press rounded-full px-3 min-h-9 text-[14px] font-semibold border ${wudu === n ? "bg-cream text-indigo border-cream" : "border-cream/30 text-cream/90"}`}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div className="inline-flex flex-wrap rounded-full bg-indigo p-1 text-[13px] font-semibold" role="radiogroup" aria-label={T("Tree type", "نوع الشجر")}>
+              {(
+                [
+                  ["young", T("🌱 Young palms", "🌱 فسائل")],
+                  ["ghaf", T("🌳 Ghaf (July)", "🌳 غاف (يوليو)")],
+                  ["grown", T("🌴 Grown palms (summer)", "🌴 نخل كبير (صيف)")],
+                ] as const
+              ).map(([id, label]) => (
+                <button key={id} role="radio" aria-checked={tree === id} onClick={() => setTree(id)} className={`rounded-full px-3 min-h-9 ${tree === id ? "bg-cream text-indigo" : "text-cream/85"}`}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            {farm && tree === "grown" && <p className="text-[14px] text-saffron">{T("For big palms: only a small top-up.", "للنخل الكبير: إضافة صغيرة فقط.")}</p>}
+            <p className="text-[13px] text-cream/75">
+              {T(
+                "Where the numbers come from: 5 L per wudu, the middle of measured values (3–7 L). Young palm ~51 L a day (field study, Qassim, 2005). Mature Ghaf ~53 L a day in July (Madinat Zayed, 2018). Grown palm ~180 L at the summer peak (ICBA / EAD).",
+                "مصدر الأرقام: 5 لترات لكل وضوء، وسط القيم المقاسة (3–7). الفسيلة ~51 لتراً يومياً (القصيم 2005). الغاف الكبير ~53 لتراً يومياً في يوليو (مدينة زايد، 2018). النخلة الكبيرة ~180 لتراً في ذروة الصيف (إيكبا وهيئة البيئة).",
+              )}
+            </p>
           </div>
-          {farm && tree === "grown" && <p className="mt-2 text-[15px] text-saffron">{T("For big palms: only a small top-up.", "للنخل الكبير: إضافة صغيرة فقط.")}</p>}
-        </div>
-
-        <details className="text-[13px] text-cream/80">
-          <summary className="cursor-pointer font-semibold">{T("ⓘ Example numbers, not measured yet. Where from?", "ⓘ مثال، لم يُقَس بعد. من أين الأرقام؟")}</summary>
-          <p className="mt-2">
-            {T(
-              "5 L per wudu: the middle of measured values (3–7 L). Young palm ~51 L a day (field study, Qassim, 2005). Mature Ghaf ~53 L a day in July (Madinat Zayed, 2018). Grown palm ~180 L at the summer peak (ICBA / EAD). By hand, litres are estimated and bucket-checked.",
-              "5 لترات لكل وضوء: وسط القيم المقاسة (3–7). الفسيلة ~51 لتراً يومياً (دراسة حقلية، القصيم 2005). الغاف الكبير ~53 لتراً يومياً في يوليو (مدينة زايد، 2018). النخلة الكبيرة ~180 لتراً في ذروة الصيف (إيكبا وهيئة البيئة). باليد: الكمية تقدير، ونتحقق بالسطل.",
-            )}
-          </p>
         </details>
       </div>
     );

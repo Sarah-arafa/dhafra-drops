@@ -93,7 +93,7 @@ export default function Story() {
         <div className="mx-auto max-w-4xl px-5 py-14">
           <h2 className={ar ? "font-sans font-bold text-[30px] leading-snug" : "font-display text-[36px] leading-tight"}>{T("The first mosque", "أول مسجد")}</h2>
           <ol className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {(ar ? ["خطاب للأوقاف", "قياس ساعة", "جهة واحدة، 4 أسابيع", "تسجيل كل لتر"] : ["Ask Awqaf", "Measure 1 hour", "One side, 4 weeks", "Log every litre"]).map((x, i) => (
+            {(ar ? ["خطاب للأوقاف", "قياس ساعة", "سقي جهة واحدة 4 أسابيع", "تسجيل كل لتر"] : ["Ask Awqaf", "Measure 1 hour", "Water one side for 4 weeks", "Log every litre"]).map((x, i) => (
               <li key={x} className="flex items-center gap-3 rounded-[14px] bg-indigo-soft px-3 py-3">
                 <span className="grid place-items-center h-9 w-9 shrink-0 rounded-full bg-turq text-indigo font-display text-[20px]">{i + 1}</span>
                 <span className="font-semibold text-[16px] leading-tight">{x}</span>
