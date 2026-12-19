@@ -11,9 +11,9 @@
   "dependencies": {
     "html-to-image": "^1.11.11",
     "motion": "^15.0.2",
-    "next": "15.1.6",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "next": "^15.1.12",
+    "react": "^19.0.9",
+    "react-dom": "^19.0.9"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -21,7 +21,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.1.6",
+    "eslint-config-next": "^15.1.12",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
