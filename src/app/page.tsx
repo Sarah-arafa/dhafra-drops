@@ -37,10 +37,7 @@ export default function Story() {
           <div className="text-center max-w-3xl mx-auto">
             <h1 className={ar ? "font-sans font-bold text-[36px] sm:text-[48px] leading-[1.3]" : "font-display text-[40px] sm:text-[58px] leading-[1.05] [text-wrap:balance]"}>{T("Mosque wudu water, reused to grow trees.", "ماء وضوء المسجد، يُعاد استخدامه لزراعة الأشجار.")}</h1>
           </div>
-          <figure className="mt-6 mx-auto w-full max-w-[300px]">
-            <video src="/video/story.mp4" poster="/video/story.jpg" controls playsInline preload="metadata" className="w-full aspect-[9/16] rounded-[18px] bg-black shadow-lg" />
-            <figcaption className="mt-2 text-center text-[14px] text-cream/75">{T("1-minute story (illustration; numbers are examples)", "قصة في دقيقة (رسوم توضيحية؛ الأرقام أمثلة)")}</figcaption>
-          </figure>
+          <StoryVideo lang={lang} />
           <p className="mt-8 text-center text-[18px] sm:text-[20px] text-cream/85">{T("See it step by step ↓", "شاهدها خطوة بخطوة ↓")}</p>
           <div className="mt-4 max-w-4xl mx-auto">
             <MosqueWaterHero lang={lang} />
@@ -198,5 +195,35 @@ function Timeline({ ar }: { ar: boolean }) {
       </div>
       <p className="mt-2 text-center text-[16px] font-semibold text-indigo">{items[i][2]}</p>
     </div>
+  );
+}
+
+const STORY_VIDEOS = [
+  { id: "3d", src: "/video/story-3d.mp4", poster: "/video/story-3d.jpg", en: "New video", ar: "الفيديو الجديد" },
+  { id: "clay", src: "/video/story.mp4", poster: "/video/story.jpg", en: "Clay version", ar: "نسخة الصلصال" },
+] as const;
+
+function StoryVideo({ lang }: { lang: "en" | "ar" }) {
+  const [pick, setPick] = useState<(typeof STORY_VIDEOS)[number]["id"]>("3d");
+  const T = (en: string, ar: string) => (lang === "ar" ? ar : en);
+  const v = STORY_VIDEOS.find((x) => x.id === pick)!;
+  return (
+    <figure className="mt-6 mx-auto w-full max-w-[300px]">
+      <div role="tablist" aria-label={T("Story videos", "فيديوهات القصة")} className="mb-3 flex justify-center gap-2">
+        {STORY_VIDEOS.map((x) => (
+          <button
+            key={x.id}
+            role="tab"
+            aria-selected={pick === x.id}
+            onClick={() => setPick(x.id)}
+            className={`rounded-full px-4 py-1.5 text-[15px] font-semibold transition-colors ${pick === x.id ? "bg-cream text-indigo" : "border border-cream/40 text-cream/85 hover:bg-cream/10"}`}
+          >
+            {T(x.en, x.ar)}
+          </button>
+        ))}
+      </div>
+      <video key={v.id} src={v.src} poster={v.poster} controls playsInline preload="metadata" className="w-full aspect-[9/16] rounded-[18px] bg-black shadow-lg" />
+      <figcaption className="mt-2 text-center text-[14px] text-cream/75">{T("1-minute story (illustration; numbers are examples)", "قصة في دقيقة (رسوم توضيحية؛ الأرقام أمثلة)")}</figcaption>
+    </figure>
   );
 }
