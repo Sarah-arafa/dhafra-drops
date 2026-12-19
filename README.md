@@ -4,16 +4,16 @@
 
 **Every wudu waters a tree.** Wudu (ablution) water goes down the drain five times a day. In Al Dhafra it can water young palms and Ghaf trees around the mosque instead, with each side of the mosque taking its turn, and the farm next door too. Every litre is logged per side. (Nothing has been measured at a real mosque yet: step one needs Awqaf's approval.)
 
-🎬 **[Demo video: the working site, 1 min 43 s](video/dhafra-drops-demo.mp4)**: a screen recording of the real app (opens and ends with a few seconds of the story illustration).
+🎬 **[Watch the 1-minute story video](video/dhafra-drops-story.mp4)** (story illustration; figures are examples). It also plays at the top of the home page.
 
-🎞️ [1-minute story video](video/dhafra-drops-story.mp4) (AI story illustration, not a recording of the app; figures are examples).
+🎥 **Real test:** a worshipper made wudu with a bucket under the tap, recorded how much water was caught, and watered a tree with it. See the **Real test** tab on the home page (video sped up 2×, shared with his permission).
 
 ## Submission checklist
 
 | Required | Where |
 |---|---|
 | Working MVP (code) | this repo · run it below · live link: _add after Vercel deploy_ |
-| Demo video (≤ 3 min) | [`video/dhafra-drops-demo.mp4`](video/dhafra-drops-demo.mp4) |
+| Demo video (≤ 3 min) | [`video/dhafra-drops-story.mp4`](video/dhafra-drops-story.mp4) · real bucket test: [`public/video/bucket-test.mp4`](public/video/bucket-test.mp4) |
 | What already exists, and how it differs | [`docs/EXISTING_SOLUTIONS.md`](docs/EXISTING_SOLUTIONS.md) |
 | Proof of partnership (optional bonus) | [`partnership/`](partnership/) |
 | Proof it works in real life | [`proof/`](proof/) |

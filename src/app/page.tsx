@@ -22,6 +22,7 @@ export default function Story() {
   const H2 = ar ? "font-sans font-bold text-[30px] text-indigo leading-snug" : "font-display text-[36px] text-indigo leading-tight";
   const tabs = [
     { id: "see", label: T("See it", "شاهِد") },
+    { id: "test", label: T("🎥 Real test", "🎥 تجربة حقيقية") },
     { id: "questions", label: T("Questions", "أسئلة") },
     { id: "join", label: T("Join", "انضم") },
   ];
@@ -35,13 +36,34 @@ export default function Story() {
         <div className="mx-auto max-w-6xl px-5 pt-8 pb-12">
           <div className="text-center max-w-3xl mx-auto">
             <h1 className={ar ? "font-sans font-bold text-[36px] sm:text-[48px] leading-[1.3]" : "font-display text-[40px] sm:text-[58px] leading-[1.05] [text-wrap:balance]"}>{T("Mosque wudu water, reused to grow trees.", "ماء وضوء المسجد، يُعاد استخدامه لزراعة الأشجار.")}</h1>
-            <p className="mt-3 text-[18px] sm:text-[20px] text-cream/85">{T("Watch how it works ↓", "شاهد كيف يعمل ↓")}</p>
           </div>
-          <div className="mt-6 max-w-4xl mx-auto">
+          <figure className="mt-6 mx-auto w-full max-w-[300px]">
+            <video src="/video/story.mp4" poster="/video/story.jpg" controls playsInline preload="metadata" className="w-full aspect-[9/16] rounded-[18px] bg-black shadow-lg" />
+            <figcaption className="mt-2 text-center text-[14px] text-cream/75">{T("1-minute story (illustration; numbers are examples)", "قصة في دقيقة (رسوم توضيحية؛ الأرقام أمثلة)")}</figcaption>
+          </figure>
+          <p className="mt-8 text-center text-[18px] sm:text-[20px] text-cream/85">{T("See it step by step ↓", "شاهدها خطوة بخطوة ↓")}</p>
+          <div className="mt-4 max-w-4xl mx-auto">
             <MosqueWaterHero lang={lang} />
           </div>
         </div>
         <SaduBand />
+      </section>
+
+      {/* a real try with a bucket, filmed by a tester */}
+      <section id="test" className="bg-cream scroll-mt-12">
+        <div className="mx-auto max-w-4xl px-5 py-12 grid sm:grid-cols-[300px_1fr] gap-6 items-center">
+          <video src="/video/bucket-test.mp4" poster="/video/bucket-test.jpg" controls playsInline preload="metadata" className="w-full max-w-[300px] mx-auto aspect-[478/850] rounded-[18px] bg-black shadow-lg" />
+          <div>
+            <p className="inline-block rounded-full bg-indigo text-cream px-3 py-1 text-[13px] font-bold">{T("🎥 Real test", "🎥 تجربة حقيقية")}</p>
+            <h2 className={`mt-3 ${H2}`}>{T("A real test with a bucket", "تجربة حقيقية بسطل")}</h2>
+            <ol className="mt-4 space-y-2 text-[17px] leading-snug list-decimal ps-5">
+              <li>{T("A worshipper made wudu with a bucket under the tap.", "توضأ أحد المصلين ووضع سطلاً تحت الصنبور.")}</li>
+              <li>{T("He recorded how much water was caught.", "سجّل كمية الماء التي جُمعت.")}</li>
+              <li>{T("He carried it outside and watered a tree with it.", "حملها إلى الخارج وسقى بها شجرة.")}</li>
+            </ol>
+            <p className="mt-4 text-[14px] text-ink/70">{T("No pipes were changed: just a bucket. The video is sped up 2×. Shared with his permission.", "لم تُغيَّر أي أنابيب: سطل فقط. الفيديو مُسرّع مرتين. يُعرض بإذنه.")}</p>
+          </div>
+        </div>
       </section>
 
       {/* what is new, in three lines */}

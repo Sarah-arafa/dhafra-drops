@@ -29,7 +29,7 @@ export default function Partners() {
         ["What would the mosque do later?", "If one side is trialled: empty the trap box once a week. In the no-tech version, also turn the valve once a day."],
         ["Is it clean, and is it allowed?", "Wudu water is one of the cleanest kinds of greywater, with no toilet water, and it stays underground. It is pure (tahir), though not usable for another wudu, in the majority scholarly view, and in a 2026 survey of 388 Riyadh residents about 90% supported using it for irrigation."],
         ["The farm next door", "If a farm is right next to the mosque, it can take a share for its young palms, as one more side in the turns."],
-        ["Privacy", "I never photograph people. The mosque or farm is never named publicly without permission. You can ask for everything to be deleted."],
+        ["Privacy", "I never film or photograph people without their permission. The mosque or farm is never named publicly without permission. You can ask for everything to be deleted."],
         ["How do I stop?", "Send “STOP” on WhatsApp. That’s it."],
         ["Who runs it?", BUILDER.en],
       ];
