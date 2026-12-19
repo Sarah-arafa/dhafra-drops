@@ -4,7 +4,7 @@
 
 **Every wudu waters a tree.** Wudu (ablution) water goes down the drain five times a day. In Al Dhafra it can water young palms and Ghaf trees around the mosque instead, with each side of the mosque taking its turn, and the farm next door too. Every litre is logged per side. (Nothing has been measured at a real mosque yet: step one needs Awqaf's approval.)
 
-🎬 **[Demo video: the working site, 1 min 47 s](video/dhafra-drops-demo.mp4)**: a screen recording of the real app (opens and ends with a few seconds of the story illustration).
+🎬 **[Demo video: the working site, 1 min 43 s](video/dhafra-drops-demo.mp4)**: a screen recording of the real app (opens and ends with a few seconds of the story illustration).
 
 🎞️ [1-minute story video](video/dhafra-drops-story.mp4) (AI story illustration, not a recording of the app; figures are examples).
 
