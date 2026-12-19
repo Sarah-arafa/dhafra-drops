@@ -52,7 +52,7 @@ export default function Story() {
       {/* a real try with a bucket, filmed by a tester */}
       <section id="test" className="bg-cream scroll-mt-12">
         <div className="mx-auto max-w-4xl px-5 py-12 grid sm:grid-cols-[300px_1fr] gap-6 items-center">
-          <video src="/video/bucket-test.mp4" poster="/video/bucket-test.jpg" controls playsInline preload="metadata" className="w-full max-w-[300px] mx-auto aspect-[478/850] rounded-[18px] bg-black shadow-lg" />
+          <video src="/video/bucket-test.mp4" poster="/video/bucket-test.jpg" controls muted playsInline preload="metadata" className="w-full max-w-[300px] mx-auto aspect-[478/850] rounded-[18px] bg-black shadow-lg" />
           <div>
             <p className="inline-block rounded-full bg-indigo text-cream px-3 py-1 text-[13px] font-bold">{T("🎥 Real test", "🎥 تجربة حقيقية")}</p>
             <h2 className={`mt-3 ${H2}`}>{T("A real test with a bucket", "تجربة حقيقية بسطل")}</h2>
@@ -61,7 +61,7 @@ export default function Story() {
               <li>{T("He recorded how much water was caught.", "سجّل كمية الماء التي جُمعت.")}</li>
               <li>{T("He carried it outside and watered a tree with it.", "حملها إلى الخارج وسقى بها شجرة.")}</li>
             </ol>
-            <p className="mt-4 text-[14px] text-ink/70">{T("No pipes were changed: just a bucket. The video is sped up 2×. Shared with his permission.", "لم تُغيَّر أي أنابيب: سطل فقط. الفيديو مُسرّع مرتين. يُعرض بإذنه.")}</p>
+            <p className="mt-4 text-[14px] text-ink/70">{T("No pipes were changed: just a bucket. The video is sped up 2× and has no sound. Shared with his permission.", "لم تُغيَّر أي أنابيب: سطل فقط. الفيديو مُسرّع مرتين وبدون صوت. يُعرض بإذنه.")}</p>
           </div>
         </div>
       </section>
