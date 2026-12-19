@@ -10,9 +10,6 @@ import { useStore } from "@/lib/store";
 const TEAM = [
   { href: "/team", label: "Overview" },
   { href: "/drops", label: "Mosque water" },
-  { href: "/farms", label: "Farms (league, paused)" },
-  { href: "/league", label: "League" },
-  { href: "/tips", label: "Worker tips" },
 ];
 const isTeam = (p: string) => TEAM.some((t) => (t.href === "/team" ? p.startsWith("/team") : p.startsWith(t.href)));
 

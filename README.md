@@ -2,7 +2,7 @@
 
 **Tatweer Hackathon 2026 · Track 1: Environment – "Protecting Al Dhafra's water and nature" · Al Dhafra Region, Abu Dhabi**
 
-**Every wudu waters a tree.** Wudu (ablution) water goes down the drain five times a day. In Al Dhafra it can water young palms and Ghaf trees around the mosque instead, with each side of the mosque taking its turn, and the farm next door too. Every litre is measured.
+**Every wudu waters a tree.** Wudu (ablution) water goes down the drain five times a day. In Al Dhafra it can water young palms and Ghaf trees around the mosque instead, with each side of the mosque taking its turn, and the farm next door too. Every litre is logged per side. (Nothing has been measured at a real mosque yet: step one needs Awqaf's approval.)
 
 🎬 **[Watch the 1-minute story video](video/dhafra-drops-story.mp4)** (story illustration; figures are examples).
 
@@ -12,8 +12,7 @@
 |---|---|
 | Working MVP (code) | this repo · run it below · live link: _add after Vercel deploy_ |
 | Demo video (≤ 3 min) | [`video/`](video/) |
-| Pitch deck (≤ 8 slides) | [`pitch/`](pitch/) |
-| What already exists, and how we differ | [`docs/EXISTING_SOLUTIONS.md`](docs/EXISTING_SOLUTIONS.md) |
+| What already exists, and how it differs | [`docs/EXISTING_SOLUTIONS.md`](docs/EXISTING_SOLUTIONS.md) |
 | Proof of partnership (optional bonus) | [`partnership/`](partnership/) |
 | Proof it works in real life | [`proof/`](proof/) |
 
@@ -54,9 +53,11 @@ Why turns: fairness between trees, soil dries between waterings (no waterlogging
 - One split AC in Jeddah: ~56 L/day as a yearly average (AlGhamdi et al. 2024; paywalled, not yet checked against the full text). About 30 times less than a busy mosque's wudu water, so AC is only a bonus.
 - In a 2026 survey of **388 Riyadh residents**, about 90 % supported using wudu water for irrigation.
 - No published figure exists for an Al Dhafra mosque. Step one is a one-hour measurement at one mosque, with Awqaf's approval.
+- Not yet approved: on-site greywater reuse at a mosque needs written approval from Awqaf and Abu Dhabi's water regulator (DoE) before anything is built.
+- In the demo, the smart meter is simulated in code and the litre log is saved in your own browser (localStorage).
 
 ## Has it been done?
-Yes. Oman tested a low-cost unit for small and medium mosques (2006). Dubai's green mosque (2014), Bahrain (~2020), Qatar Awqaf pilots (from June 2025) and Riyadh (2026) use pumps and treatment. New here: no chemicals, sides that take turns (by hand or by meter), the farm next door as one more side, and every litre counted per side. See `docs/EXISTING_SOLUTIONS.md`.
+Yes. Oman tested a low-cost unit for small and medium mosques (2006). In Abu Dhabi, a 2012 student team proposed it (Green Wudhu), and Masdar City's two new mosques (2024, 2026) were built with a treatment unit. Dubai's green mosque (2014), Bahrain (~2020), Qatar Awqaf pilots (from June 2025) and Riyadh (2026) use pumps and treatment. New here: a low-cost add-on for an existing small mosque, no chemicals, sides that take turns (by hand or by meter), the farm next door as one more side, and every litre counted per side. See `docs/EXISTING_SOLUTIONS.md`.
 
 ## Pages
 | Page | Who it's for | What it shows |

@@ -126,8 +126,8 @@ export function storyParts(lang: "en" | "ar", litres: number, days: number) {
           <Compare lang={lang} />
           <p className="mt-4 text-[16px]">
             {ar
-              ? "ماء الوضوء في مسجد مزدحم أكثر بحوالي 30 مرة من مكيّف واحد. وحتى المسجد «الصغير» في أبوظبي قد يعطي حتى ~2,500 لتر وضوء يومياً (تقدير من بيانات 2016). لم نجد قياساً منشوراً لمسجد في الظفرة، لذلك قياسنا الأول هو الخطوة القادمة."
-              : "The wudu water of one busy mosque is about 30 times what one AC drips. Even a “small” Abu Dhabi mosque may give up to ~2,500 L of wudu water a day (our estimate from 2016 data). We found no published figure for an Al Dhafra mosque, so our own measurement is the next step."}
+              ? "ماء الوضوء في مسجد مزدحم أكثر بحوالي 30 مرة من مكيّف واحد. وحتى المسجد «الصغير» في أبوظبي قد يعطي حتى ~2,500 لتر وضوء يومياً (تقدير من بيانات 2016). لم أجد قياساً منشوراً لمسجد في الظفرة، لذلك قياسي الأول هو الخطوة القادمة."
+              : "The wudu water of one busy mosque is about 30 times what one AC drips. Even a “small” Abu Dhabi mosque may give up to ~2,500 L of wudu water a day (my estimate from 2016 data). I found no published figure for an Al Dhafra mosque, so my own measurement is the next step."}
           </p>
         </div>
       </section>
@@ -215,13 +215,13 @@ export function storyParts(lang: "en" | "ar", litres: number, days: number) {
                   "بدون كيماويات: صندوق مصفاة وأنابيب مدفونة، وبالجاذبية أو بمضخة صغيرة.",
                   "جهات المسجد تأخذ دورها: باليد مرة في اليوم، أو بعدّاد يرسل الماء للجهة التي أخذت أقل.",
                   "المزرعة المجاورة جهة إضافية، وكل لتر لكل جهة محسوب.",
-                  "لم نجد تجربة منشورة لإعادة استخدام ماء الوضوء في مساجد أبوظبي: نقترحها كتجربة مع الأوقاف.",
+                  "في أبوظبي توجد مساجد جديدة مبنية مع وحدة معالجة (مدينة مصدر). لم أجد إضافة رخيصة لمسجد صغير قائم: أقترحها كتجربة مع الأوقاف.",
                 ]
               : [
                   "No chemicals: a trap box and buried pipes, with gravity or a small pump.",
                   "The sides of the mosque take turns: by hand once a day, or by a meter that sends water to whichever side has had least.",
                   "The farm next door as one more side, and every litre counted for every side.",
-                  "We found no published wudu-water pilot at Abu Dhabi mosques: we propose one with Awqaf.",
+                  "Abu Dhabi has new mosques built with a treatment unit (Masdar City). I found no low-cost add-on for an existing small mosque: I propose one with Awqaf.",
                 ],
           )}
         </div>

@@ -25,11 +25,11 @@ export default function Partners() {
         ["What is it?", "Wudu water goes down the drain every day. The idea: let it water young palms and Ghaf trees around the mosque instead, with a trap box, a valve that sends water to each side of the mosque in turn, and a buried pipe with holes under the trees."],
         ["The first step", "Measuring only: a bucket and a meter on the wudu drain for one hour after Dhuhr, counting the worshippers. No changes to any pipes."],
         ["Awqaf", "Mosques are run by the General Authority of Islamic Affairs, Endowments and Zakat. Nothing starts at any mosque before Awqaf approves."],
-        ["What does it cost the mosque?", "Nothing. We bring the bucket and the meter."],
+        ["What does it cost the mosque?", "Nothing. I bring the bucket and the meter."],
         ["What would the mosque do later?", "If one side is trialled: empty the trap box once a week. In the no-tech version, also turn the valve once a day."],
         ["Is it clean, and is it allowed?", "Wudu water is one of the cleanest kinds of greywater, with no toilet water, and it stays underground. It is pure (tahir), though not usable for another wudu, in the majority scholarly view, and in a 2026 survey of 388 Riyadh residents about 90% supported using it for irrigation."],
         ["The farm next door", "If a farm is right next to the mosque, it can take a share for its young palms, as one more side in the turns."],
-        ["Privacy", "We never photograph people. The mosque or farm is never named publicly without permission. You can ask for everything to be deleted."],
+        ["Privacy", "I never photograph people. The mosque or farm is never named publicly without permission. You can ask for everything to be deleted."],
         ["How do I stop?", "Send “STOP” on WhatsApp. That’s it."],
         ["Who runs it?", BUILDER.en],
       ];

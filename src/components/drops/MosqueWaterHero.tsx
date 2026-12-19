@@ -242,7 +242,7 @@ export function MosqueWaterHero({ lang }: { lang: "en" | "ar" }) {
   const lines = [
     T("Every day, people make wudu at the mosque.", "كل يوم، يتوضأ الناس في المسجد."),
     T("Today, all that water goes straight down the drain.", "اليوم، كل هذا الماء يذهب مباشرة إلى المجاري."),
-    T("Instead, we catch it. A simple filter takes out hair and sand.", "بدلاً من ذلك، نجمعه. ومصفاة بسيطة تزيل الشعر والرمل."),
+    T("Instead, it is caught. A simple filter takes out hair and sand.", "بدلاً من ذلك، يُجمع. ومصفاة بسيطة تزيل الشعر والرمل."),
     T("A valve sends it to one side of the mosque. Each day, the next side.", "محبس يرسله إلى جهة من المسجد. وكل يوم، الجهة التالية."),
     T("A pipe under the ground waters the trees’ roots. No puddles.", "أنبوب تحت الأرض يسقي جذور الأشجار. بدون برك."),
     T(`${wudu} people a day ≈ ${litres.toLocaleString("en-US")} L ≈ water for ${youngPalms(litres)} young palms.`, `${wudu} شخص يومياً ≈ ${litres.toLocaleString("en-US")} لتر ≈ ماء ${youngPalms(litres)} فسيلة صغيرة.`),

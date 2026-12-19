@@ -1,6 +1,6 @@
 # Dhafra Drops: what already exists and how it differs
 
-**Summary.** Reusing mosque wudu (ablution) water is not new: Oman tested a low-cost unit in 2006, and Dubai, Bahrain, Qatar and Riyadh have run systems since [1–6]. In Abu Dhabi, Awqaf's mosque water work so far has been low-flow taps, not reuse [7]. No published wudu-reuse pilot at an Abu Dhabi or Al Dhafra mosque was found. Dhafra Drops does not claim to invent wudu reuse. What is new is how the water is shared and counted: the sides of the mosque take turns, the farm next door can be one more side, and every litre is logged per side.
+**Summary.** Reusing mosque wudu (ablution) water is not new: Oman tested a low-cost unit in 2006, and Dubai, Bahrain, Qatar and Riyadh have run systems since [1–6]. In Abu Dhabi, a 2012 student team (Green Wudhu, Sila Abu Dhabi) proposed irrigating mosque gardens with wudu water [12], and Masdar City's two new mosques (opened 2024 and 2026) were built with a treatment unit that reuses greywater for their gardens [13–14]. Awqaf's wider mosque water work has been low-flow taps [7]. I found no low-cost add-on for an existing small mosque in Al Dhafra. Dhafra Drops does not claim to invent wudu reuse. What is new is how the water is shared and counted: the sides of the mosque take turns, the farm next door can be one more side, and every litre is logged per side.
 
 | What exists | Who / where | What it does | Gap for Al Dhafra |
 |---|---|---|---|
@@ -9,6 +9,8 @@
 | New-mosque rules and pilots | Bahrain, ~2020 [3] | New mosques must include wudu-water recycling; pilots at two mosques | Rules for new builds |
 | Awqaf pilots | Qatar, two mosques, from June 2025 [4] | Wudu water for green areas and toilets | No published volumes yet |
 | Riyadh mosque loop | Riyadh, 2026 [5] | Filtered (5 µm) wudu water drip-irrigates 117 street trees, about 12 L per tree per day. Volumes are modelled (median ~1.6 m³/day). The filter clogged completely after ~12–18 months unchanged | Pumps and filters; the paper itself flags maintenance as the weak point |
+| Green Wudhu | Student team (NYUAD, KU, ZU, Sorbonne AD, ADU), Sila Abu Dhabi workshop, 2012 [12] | Proposal to collect wudu water at one mosque and irrigate its gardens; won first place and seed funding | A proposal; I found no published results or volumes |
+| Masdar City mosques | Estidama mosque (opened Jan 2024) and net-zero mosque (opened 2026), Abu Dhabi [13–14] | New buildings designed with a greywater treatment unit; recycled ablution water irrigates the mosque gardens | Built into new, high-spec buildings in Masdar City, not added to small existing mosques |
 | Mosque water efficiency | Abu Dhabi, RTI study of 498 mosques (2017–18) [7] | Estimated that ~53% of mosque water goes to wudu (up to 70% in large mosques); taps retrofitted at 800+ mosques | Saves water at the tap; the used water still goes to the sewer |
 | Recycled Water Policy | Abu Dhabi DoE, 2019 [8] | Aims to raise recycled-water use to 100% by 2030 | City-scale treated wastewater, not on-site reuse at small mosques |
 
@@ -24,7 +26,7 @@
 - Abu Dhabi's rules for on-site greywater reuse at mosques still need confirming with DoE and Awqaf.
 - Supply varies (Fridays, Ramadan). A grown palm needs ~180 L/day at the summer peak [11], so for the farm next door this is a top-up for young palms, not a fix.
 
-## What we borrow
+## What I borrow
 - From Oman [1]: keep it low-cost and low-maintenance, and size it for small and medium mosques.
 - From Riyadh [5]: plan the cleaning schedule from day one (the trap box is emptied weekly), and measure volumes instead of modelling them.
 - From RTI [7]: mosque water use in Abu Dhabi can be measured from meters, so one-hour drain tests can be checked against them.
@@ -41,3 +43,6 @@
 9. Al-Humaid & Kassem (2005), Arab Universities J. Agric. Sci. 13(3):581–607 (young date palm 51.3 L/day). https://agris.fao.org/search/en/records/67598a42c7a957febdfb7adb
 10. Al Yamani et al. (2018), Agricultural Water Management 203:105–114 (Ghaf, Madinat Zayed). https://ideas.repec.org/a/eee/agiwat/v203y2018icp105-114.html
 11. The National (25 Feb 2022), ICBA / EAD date palm irrigation study. https://www.thenationalnews.com/uae/environment/2022/02/25/software-could-help-to-save-up-to-80-per-cent-of-water-used-on-uae-farms
+12. NYU Abu Dhabi (Nov 2012), Green Wudhu solution takes first place in student workshop Sila Abu Dhabi. https://nyuad.nyu.edu/en/news/latest-news/honors-and-awards/2012/november/green-wudhu-solution-takes-first-place-in-student-workshop-sila-abu-dhabi.html
+13. Masdar City (21 Feb 2024), Masdar City opens its first mosque. https://masdarcity.ae/news-and-media/news/2024/02/21/masdar-city-opens-its-first-mosque-with-a-focus-on-community-and-the-environment
+14. Gulf News (2026), Abu Dhabi's first net-zero mosque opens as Ramadan begins. https://gulfnews.com/uae/abu-dhabis-first-net-zero-mosque-opens-as-ramadan-begins-1.500447462

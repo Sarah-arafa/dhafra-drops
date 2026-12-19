@@ -113,7 +113,7 @@ export default function JoinRole({ params }: { params: Promise<{ role: string }>
           <div className="rounded-[16px] bg-mist p-4">
             <p className="font-semibold">{ar ? "ما توافق عليه:" : "What you agree to:"}</p>
             <p className="mt-1 text-[16px] leading-relaxed">{c[lang]}</p>
-            {role === "mosque" && <p className="mt-2 text-[15px] font-semibold text-palm">{ar ? "نحضر السطل والعدّاد بأنفسنا. لا تكلفة على المسجد." : "We bring the bucket and meter. No cost to the mosque."}</p>}
+            {role === "mosque" && <p className="mt-2 text-[15px] font-semibold text-palm">{ar ? "نحضر السطل والعدّاد بأنفسنا. لا تكلفة على المسجد." : "I bring the bucket and meter. No cost to the mosque."}</p>}
           </div>
           <label className="flex items-start gap-3 text-[16px]">
             <input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} className="mt-1 h-6 w-6 accent-[#1B2559]" />

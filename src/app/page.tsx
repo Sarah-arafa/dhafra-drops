@@ -2,15 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { m, useReducedMotion } from "motion/react";
 import { SaduBand } from "@/components/Motifs";
 import { MosqueWaterHero } from "@/components/drops/MosqueWaterHero";
 import { SectionTabs } from "@/components/SectionTabs";
 import { storyParts } from "@/components/MosqueStory";
 import { useStore } from "@/lib/store";
 import { useLang } from "@/lib/i18n";
-import { ease } from "@/lib/motion";
-import { BUSY_MOSQUE, PER_AC } from "@/lib/rotation";
 
 // One page, three tabs: see it → questions → join. As few words as possible: the scene explains, taps reveal the rest.
 // Every number here is sourced in the collapsed "Sources" list (src/components/MosqueStory.tsx) and docs/research/wudu-water.md.
@@ -47,10 +44,22 @@ export default function Story() {
         <SaduBand />
       </section>
 
-      {/* the one comparison worth remembering */}
+      {/* what is new, in three lines */}
       <section className="bg-mist">
         <div className="mx-auto max-w-4xl px-5 py-12">
-          <Compare ar={ar} />
+          <h2 className={H2}>{T("What’s new", "ما الجديد")}</h2>
+          <ol className="mt-5 grid sm:grid-cols-3 gap-3">
+            {(ar
+              ? [["يُضاف لمسجد قائم", "مسجد صغير موجود، بدون بناء جديد."], ["بلا مواد كيميائية ولا محطة معالجة", "مصفاة بسيطة ومحبس وأنبوب مدفون، وبالجاذبية حيث أمكن."], ["الجهات تتناوب، وكل لتر يُسجَّل", "والمزرعة المجاورة تصبح جهة إضافية."]]
+              : [["Fits an existing mosque", "A small mosque that is already there. No new building."], ["No chemicals, no treatment plant", "A simple filter, a valve and a buried pipe. Gravity where possible."], ["Sides take turns, every litre logged", "A farm next door can be one more side."]]
+            ).map(([t, d], i) => (
+              <li key={t} className="rounded-[16px] bg-white px-4 py-4">
+                <span className="grid place-items-center h-9 w-9 rounded-full bg-indigo text-cream font-display text-[20px]">{i + 1}</span>
+                <p className="mt-2 font-bold text-[18px] text-indigo leading-snug">{t}</p>
+                <p className="mt-1 text-[15px] text-ink/75 leading-snug">{d}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -64,10 +73,11 @@ export default function Story() {
           <Q q={T("Is it allowed?", "هل هو جائز؟")}>
             <p>{T("Used wudu water is pure (tahir), though not for another wudu, in the majority scholarly view.", "ماء الوضوء المستعمل طاهر (لا يُتوضأ به مرة أخرى) عند جمهور العلماء.")}</p>
             <p className="mt-1 text-[14px] text-ink/70">{T("~90% of 388 Riyadh residents supported using it for irrigation (2026 survey).", "~90٪ من 388 من سكان الرياض أيّدوا استخدامه للري (استبيان 2026).")}</p>
+            <p className="mt-1 text-[14px] text-ink/70">{T("Still needed: written approval from Awqaf and the water regulator before anything is built.", "ما زال مطلوباً: موافقة مكتوبة من الأوقاف والجهة المنظِّمة للمياه قبل أي تركيب.")}</p>
           </Q>
           <Q q={T("Has it been done before?", "هل جُرّب من قبل؟")}>
             <Timeline ar={ar} />
-            <p className="mt-3">{T("Others use pumps and treatment. No published pilot in Abu Dhabi yet.", "غيرنا يستخدم مضخات ومعالجة. لا تجربة منشورة في أبوظبي بعد.")}</p>
+            <p className="mt-3">{T("In Abu Dhabi: a 2012 student design (Green Wudhu) and Masdar City’s two new mosques (2024, 2026), built with a treatment unit from the start. I found none that adds a low-cost filter and valve to an existing small mosque.", "في أبوظبي: تصميم طلابي عام 2012 (الوضوء الأخضر) ومسجدا مدينة مصدر الجديدان (2024، 2026) المبنيّان مع وحدة معالجة من البداية. لم أجد ما يضيف مصفاة ومحبساً رخيصين لمسجد صغير قائم.")}</p>
           </Q>
           <Q q={T("What can go wrong?", "ماذا قد يحدث خطأ؟")}>
             {T("The filter clogs: it is emptied weekly. If beds are full, water overflows to the sewer, as today.", "المصفاة تنسد: تُفرّغ أسبوعياً. وإذا ارتوت الأحواض يذهب الفائض للمجاري كما اليوم.")}
@@ -93,7 +103,7 @@ export default function Story() {
           <p className="mt-4 text-[16px] text-cream/90">
             {litres > 0
               ? T(`Measured so far: ${litres.toLocaleString("en-US")} L over ${days} day${days === 1 ? "" : "s"}.`, `قسنا حتى الآن: ${litres.toLocaleString("en-US")} لتر في ${days} يوم.`)
-              : T("Measured so far: 0 L. That’s step one.", "قسنا حتى الآن: 0 لتر. هذه الخطوة الأولى.")}
+              : T("Measured at a real mosque so far: 0 L. The 1-hour measurement starts once Awqaf says yes.", "قسنا في مسجد حقيقي حتى الآن: 0 لتر. يبدأ قياس الساعة بعد موافقة الأوقاف.")}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/join" className="press inline-flex items-center min-h-[52px] px-6 rounded-full bg-saffron text-indigo font-bold text-[17px]">
@@ -128,66 +138,24 @@ function Q({ q, children }: { q: string; children: React.ReactNode }) {
   );
 }
 
-/** One AC against one busy mosque: tap and watch the mosque bar shoot past. */
-function Compare({ ar }: { ar: boolean }) {
-  const reduce = !!useReducedMotion();
-  const [go, setGo] = useState(false);
-  const max = BUSY_MOSQUE[1];
-  const rows = [
-    { label: ar ? "مكيّف واحد" : "One AC", note: ar ? "جدة الرطبة؛ أقل في الداخل" : "humid Jeddah; less inland", lo: PER_AC, hi: PER_AC, tone: "bg-saffron" },
-    { label: ar ? "مسجد مزدحم" : "One busy mosque", note: ar ? "تقدير، مسجد في الرياض" : "modelled, one Riyadh mosque", lo: BUSY_MOSQUE[0], hi: BUSY_MOSQUE[1], tone: "bg-turq" },
-  ];
-  return (
-    <m.div onViewportEnter={() => setGo(true)} viewport={{ once: true, amount: 0.6 }}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className={ar ? "font-sans font-bold text-[26px] text-indigo" : "font-display text-[30px] text-indigo leading-tight"}>{ar ? "مسجد مزدحم ≈ 30 ضعف مكيّف واحد" : "One busy mosque ≈ 30× one AC"}</p>
-        <button onClick={() => {
-            setGo(false);
-            setTimeout(() => setGo(true), 350);
-          }} className="press rounded-full bg-indigo text-cream px-5 min-h-11 font-bold text-[15px]">
-          {ar ? "أعد التشغيل ↻" : "Play again ↻"}
-        </button>
-      </div>
-      <div className="mt-4 space-y-3">
-        {rows.map((r, i) => (
-          <div key={r.label}>
-            <div className="flex items-baseline justify-between gap-2 text-[15px]">
-              <span className="font-semibold">
-                {r.label} <span className="text-ink/60 text-[13px]">· {r.note}</span>
-              </span>
-              <span className="tabular-nums font-bold">
-                {r.lo === r.hi ? r.lo : `${r.lo.toLocaleString("en-US")}–${r.hi.toLocaleString("en-US")}`} {ar ? "لتر/يوم" : "L/day"}
-              </span>
-            </div>
-            <div className="mt-1 h-6 rounded-full bg-white overflow-hidden" dir={ar ? "rtl" : "ltr"}>
-              <m.div
-                className={`h-full rounded-full ${r.tone}`}
-                initial={false}
-                animate={{ width: go || reduce ? `${Math.max(2, (r.hi / max) * 100)}%` : "0%" }}
-                transition={{ duration: reduce ? 0 : 1.2, delay: reduce ? 0 : i * 0.5, ease: ease.out }}
-              />
-            </div>
-          </div>
-        ))}
-      </div>
-    </m.div>
-  );
-}
-
-/** Done before: five tappable dots. */
+/** Done before: tappable dots. */
 function Timeline({ ar }: { ar: boolean }) {
   const items = ar
     ? [
         ["2006", "عُمان", "وحدة رخيصة للمساجد الصغيرة"],
+        ["2012", "أبوظبي", "«الوضوء الأخضر»، تصميم طلابي"],
         ["2014", "دبي", "«المسجد الأخضر»"],
         ["~2020", "البحرين", "قواعد للمساجد الجديدة"],
+        ["2024", "أبوظبي", "مسجدا مدينة مصدر، بناء جديد"],
         ["2025", "قطر", "الأوقاف: مسجدان"],
         ["2026", "الرياض", "117 شجرة بالتنقيط"],
       ]
     : [
         ["2006", "Oman", "A low-cost unit for small mosques"],
+        ["2012", "Abu Dhabi", "‘Green Wudhu’, a student design"],
         ["2014", "Dubai", "The ‘green mosque’"],
         ["~2020", "Bahrain", "Rules for new mosques"],
+        ["2024", "Abu Dhabi", "Masdar City mosques, new builds"],
         ["2025", "Qatar", "Awqaf pilots at 2 mosques"],
         ["2026", "Riyadh", "117 trees on drip"],
       ];
