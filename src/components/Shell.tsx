@@ -76,7 +76,7 @@ function PublicShell({ children, ready }: { children: React.ReactNode; ready: bo
 function TeamShell({ children, ready }: { children: React.ReactNode; ready: boolean }) {
   const path = usePathname();
   const s = useStore();
-  const hasDemo = s.farms.some((f) => f.demo);
+  const hasDemo = s.farms.some((f) => f.demo) && /^\/(farms|league|tips)/.test(path); // the farm league is paused: only its own pages show the example-farms note
   return (
     <div className="min-h-dvh flex flex-col bg-white">
       <header className="bg-indigo text-cream">
