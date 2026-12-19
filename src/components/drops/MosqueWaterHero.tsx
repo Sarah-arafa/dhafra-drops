@@ -503,7 +503,7 @@ export function MosqueWaterHero({ lang }: { lang: "en" | "ar" }) {
 
         <p className="text-[22px] sm:text-[24px] font-bold leading-snug">
           {mode === "manual"
-            ? T(`Day ${day + 1}: today the water goes to `, `اليوم ${day + 1}: اليوم يذهب الماء إلى `)
+            ? T(`Day ${day + 1}: today the water goes to `, `اليوم ${day + 1}: الماء يذهب إلى `)
             : T("The meter sends the water to the side with the least: ", "العدّاد يرسل الماء للجهة الأقل: ")}
           <span className="text-turq">{name(now)}</span>
         </p>
