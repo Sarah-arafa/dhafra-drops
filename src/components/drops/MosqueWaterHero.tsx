@@ -29,7 +29,7 @@ const BED: Record<Zone, { x: number; y: number; w: number; h: number; palms: num
   A: { x: 34, y: 60, w: 86, h: 320, palms: [[77, 100], [77, 180], [77, 260], [77, 336]], pipe: "M77 372 V70", label: [77, 404] },
   B: { x: 362, y: 60, w: 86, h: 320, palms: [[405, 100], [405, 180], [405, 260], [405, 336]], pipe: "M405 372 V70", label: [405, 404] },
   C: { x: 140, y: 392, w: 200, h: 40, palms: [[172, 412], [240, 412], [308, 412]], pipe: "M150 412 H330", label: [300, 452] },
-  farm: { x: 492, y: 64, w: 82, h: 366, palms: [[533, 104], [533, 184], [533, 264], [533, 344], [533, 412]], pipe: "M533 422 V70", label: [533, 452] },
+  farm: { x: 492, y: 64, w: 82, h: 366, palms: [[533, 104], [533, 184], [533, 264], [533, 344], [533, 412]], pipe: "M533 422 V70", label: [512, 452] },
 };
 const PALM_H = 44;
 const PEOPLE = 6;
@@ -170,7 +170,7 @@ export function MosqueWaterHero({ lang }: { lang: "en" | "ar" }) {
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setK(e.contentRect.width / 800));
+    const ro = new ResizeObserver(([e]) => setK(e.contentRect.width / (e.contentRect.width < 560 ? 880 : 800))); // a little smaller on phones so edge labels stay inside
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -410,7 +410,7 @@ export function MosqueWaterHero({ lang }: { lang: "en" | "ar" }) {
               {/* labels: side names once built; the part being talked about is highlighted */}
               {built &&
                 zones.map((z) => (
-                  <Tag key={z} k={k} dir={dir} x={BED[z].label[0]} y={BED[z].label[1]} z={8} tone={f === "farm" && z === "farm" ? "focus" : now === z ? "strong" : "plain"}>
+                  <Tag key={z} k={k} dir={dir} x={BED[z].label[0]} y={BED[z].label[1]} z={z === "farm" ? 52 : 8} tone={f === "farm" && z === "farm" ? "focus" : now === z ? "strong" : "plain"}>
                     {name(z)}
                   </Tag>
                 ))}
@@ -433,7 +433,7 @@ export function MosqueWaterHero({ lang }: { lang: "en" | "ar" }) {
                 </Tag>
               )}
               {f === "pipe" && (
-                <Tag k={k} dir={dir} x={BED[now].label[0]} y={BED[now].label[1] - 120} z={14} tone="focus">
+                <Tag k={k} dir={dir} x={BED[now].label[0]} y={BED[now].label[1] - 120} z={58} tone="focus">
                   {T("Buried pipe", "أنبوب مدفون")}
                 </Tag>
               )}

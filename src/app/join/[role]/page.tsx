@@ -62,7 +62,12 @@ export default function JoinRole({ params }: { params: Promise<{ role: string }>
   const [ok, setOk] = useState(false);
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
-  if (!meta || !fields) return <p className="py-16 text-center">{ar ? "الصفحة غير موجودة." : "Page not found."}</p>;
+  if (!meta || !fields) return (
+      <div className="py-16 text-center space-y-3">
+        <p className="text-[18px]">{ar ? "لم نجد هذا النوع. اختر من القائمة:" : "That option doesn’t exist. Pick one from the list:"}</p>
+        <Link href="/join" className="underline font-semibold">{ar ? "انضم للتجربة" : "Join the pilot"}</Link>
+      </div>
+    );
   const c = COMMIT[role];
   const ready = ok && fields.every((f) => !f.required || (v[f.key] ?? "").trim());
   const lines = fields.filter((f) => (v[f.key] ?? "").trim()).map((f) => `${f.en} / ${f.ar}: ${v[f.key]}`);

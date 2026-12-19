@@ -8,10 +8,9 @@ import { LangProvider, useLang } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
 
 const TEAM = [
-  { href: "/team", label: "Overview" },
   { href: "/drops", label: "Mosque water" },
 ];
-const isTeam = (p: string) => TEAM.some((t) => (t.href === "/team" ? p.startsWith("/team") : p.startsWith(t.href)));
+const isTeam = (p: string) => p.startsWith("/team") || TEAM.some((t) => p.startsWith(t.href));
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
@@ -81,7 +80,7 @@ function TeamShell({ children, ready }: { children: React.ReactNode; ready: bool
     <div className="min-h-dvh flex flex-col bg-white">
       <header className="bg-indigo text-cream">
         <div className="mx-auto max-w-6xl px-5 pt-4 flex flex-wrap items-center justify-between gap-3">
-          <Link href="/team" className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-3">
             <Logo light />
             <span className="rounded-full bg-saffron text-indigo text-[13px] font-bold px-2.5 py-1">TEAM</span>
           </Link>
