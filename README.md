@@ -2,13 +2,17 @@
 
 **Tatweer Hackathon 2026 · Track 1: Environment – "Protecting Al Dhafra's water and nature" · Al Dhafra Region, Abu Dhabi**
 
-**Every wudu waters a tree.** Wudu (ablution) water goes down the drain five times a day. In Al Dhafra it can water young palms and Ghaf trees around the mosque instead, with each side of the mosque taking its turn, and the farm next door too. Every litre is logged per side. (Nothing has been measured at a real mosque yet: step one needs Awqaf's approval.)
+**Every wudu waters a tree.** Wudu (ablution) water goes down the drain five times a day. In Al Dhafra it can water young palms and Ghaf trees around the mosque instead, with each side of the mosque taking its turn, and the farm next door too. Every litre is logged per side. (So far only one informal test: a worshipper caught one wudu in a bucket and watered a tree with it. The 1-hour measurement at a mosque needs Awqaf's approval.)
 
 🌐 **Try it live: [dhafra-drops.vercel.app](https://dhafra-drops.vercel.app)** (works on a phone)
 
 🎬 **[Watch the 1-minute story video](public/video/story-3d.mp4)** (story illustration; figures are examples). It plays at the top of the home page; the first clay version is one tap away there and in [`video/dhafra-drops-story.mp4`](video/dhafra-drops-story.mp4).
 
 🎥 **Real test:** a worshipper made wudu with a bucket under the tap, recorded how much water was caught, and watered a tree with it. See the **Real test** tab on the home page (video sped up 2×, shared with his permission).
+
+## Feedback from real people
+- **2 worshippers** (Muslims who make wudu daily): I asked what they thought and how much water they usually use per wudu. Both said watering the trees next to the mosque with wudu water is a smart idea, and that they would love to see more nature next to mosques.
+- **Real test:** one of them made wudu with a bucket under the tap, recorded how much water was caught, and watered a tree with it (the Real test video above; no sound, shared with his permission).
 
 ## Submission checklist
 

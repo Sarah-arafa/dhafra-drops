@@ -122,7 +122,7 @@ export default function Story() {
           <p className="mt-4 text-[16px] text-cream/90">
             {litres > 0
               ? T(`Measured so far: ${litres.toLocaleString("en-US")} L over ${days} day${days === 1 ? "" : "s"}.`, `قسنا حتى الآن: ${litres.toLocaleString("en-US")} لتر في ${days} يوم.`)
-              : T("Measured at a real mosque so far: 0 L. The 1-hour measurement starts once Awqaf says yes.", "قسنا في مسجد حقيقي حتى الآن: 0 لتر. يبدأ قياس الساعة بعد موافقة الأوقاف.")}
+              : T("So far: one informal test (one wudu caught in a bucket, see Real test). The 1-hour measurement starts once Awqaf says yes.", "حتى الآن: تجربة غير رسمية واحدة (وضوء واحد في سطل، انظر التجربة الحقيقية). يبدأ قياس الساعة بعد موافقة الأوقاف.")}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/join" className="press inline-flex items-center min-h-[52px] px-6 rounded-full bg-saffron text-indigo font-bold text-[17px]">
